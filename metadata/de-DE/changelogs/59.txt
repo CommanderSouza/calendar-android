@@ -1,3 +1,0 @@
-- Unterstützung für den iCalendar-Ereignis-STATUS
-- Fehlerbehebungen
-

@@ -1,10 +1,15 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.ec4j.editorconfig)
 }
 
-editorconfig {
-	excludes = listOf("metadata/**", "**/*.xml", "**/*.webp")
+// The release key lives outside the repo and the cloud: ~/.secrets/calendar-android.jks, its
+// password in calendar-android.pass. Without them, release builds come out unsigned.
+val secrets = File(System.getProperty("user.home"), ".secrets")
+val releaseKey = File(secrets, "calendar-android.jks")
+val releasePassword = File(secrets, "calendar-android.pass")
+
+base {
+    archivesName = "calendar"
 }
 
 kotlin {
@@ -19,32 +24,25 @@ android {
 	defaultConfig {
 		minSdk = 24
 		targetSdk = 37
-		versionCode = 59
-		versionName = "1.0.59"
-		applicationId = "ws.xsoh.etar"
+		versionCode = project.property("VERSION_CODE").toString().toInt()
+		versionName = project.property("VERSION_NAME").toString()
+		applicationId = project.property("APP_ID").toString()
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 	}
 
 	buildTypes {
 		release {
-			// TODO: could be enabled for ProGuard minimization
-			isMinifyEnabled = false
-			resValue(
-				"string",
-				"search_authority",
-				defaultConfig.applicationId + ".CalendarRecentSuggestionsProvider"
-			)
+			isMinifyEnabled = true
+			isShrinkResources = true
+			proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+			resValue("string", "search_authority", defaultConfig.applicationId + ".CalendarRecentSuggestionsProvider")
+			signingConfig = signingConfigs.findByName("release")
 		}
 
 		debug {
-			isMinifyEnabled = false
-
+			// Installs beside the release, never over it.
 			applicationIdSuffix = ".debug"
-			resValue(
-				"string",
-				"search_authority",
-				defaultConfig.applicationId + ".debug.CalendarRecentSuggestionsProvider"
-			)
+			resValue("string", "search_authority", defaultConfig.applicationId + ".debug.CalendarRecentSuggestionsProvider")
 		}
 	}
 
@@ -54,44 +52,16 @@ android {
 		resValues = true
 	}
 
-	/*
-	 * To sign release build, create file gradle.properties in ~/.gradle/ with this content:
-	 *
-	 * signingStoreLocation=/home/key.store
-	 * signingStorePassword=xxx
-	 * signingKeyAlias=alias
-	 * signingKeyPassword=xxx
-	 */
-	val signingStoreLocation: String? by project
-	val signingStorePassword: String? by project
-	val signingKeyAlias: String? by project
-	val signingKeyPassword: String? by project
-
-	if (
-		signingStoreLocation != null &&
-		signingStorePassword != null &&
-		signingKeyAlias != null &&
-		signingKeyPassword != null
-	) {
-		println("Found sign properties in gradle.properties! Signing build…")
-
-		signingConfigs {
-            register("release") {
-				storeFile = File(signingStoreLocation!!)
-				storePassword = signingStorePassword
-				keyAlias = signingKeyAlias
-				keyPassword = signingKeyPassword
+	signingConfigs {
+		if (releaseKey.exists() && releasePassword.exists()) {
+			create("release") {
+				storeFile = releaseKey
+				storePassword = releasePassword.readText().trim()
+				keyAlias = "calendar"
+				keyPassword = storePassword
 			}
 		}
-
-        buildTypes.named("release") {
-            signingConfig = signingConfigs.getByName("release")
-        }
-    } else {
-        buildTypes.named("release") {
-            signingConfig = null
-        }
-    }
+	}
 
 	lint {
 		lintConfig = file("lint.xml")
@@ -108,6 +78,10 @@ android {
 
 	useLibrary("android.test.base")
 	useLibrary("android.test.mock")
+
+	dependenciesInfo {
+		includeInApk = false
+	}
 
 	androidResources {
 		generateLocaleConfig = true

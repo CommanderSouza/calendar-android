@@ -14,5 +14,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Etar-Calendar"
+rootProject.name = "Calendar"
 include(":app")

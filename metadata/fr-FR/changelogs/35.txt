@@ -1,3 +1,0 @@
-- Champ URL ajouté
-- Correction de bugs
-- Nouvelles traductions
