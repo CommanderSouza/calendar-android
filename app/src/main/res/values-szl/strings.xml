@@ -81,7 +81,6 @@
     </string>
     <string name="preferences_default_snooze_delay_dialog">Wychodno dugość drzymki</string>
     <string name="preferences_issues">Zgłoś problym</string>
-    <string name="preferences_black_theme">Czorny</string>
     <plurals name="Nmins">
         <item quantity="one">1 min</item>
         <item quantity="other">

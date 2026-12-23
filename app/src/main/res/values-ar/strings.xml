@@ -307,7 +307,6 @@
     <string name="preferences_theme">المظهر</string>
     <string name="preferences_light_theme">فاتح</string>
     <string name="preferences_dark_theme">داكن</string>
-    <string name="preferences_black_theme">أسود</string>
     <string name="preferences_color">اللون الأساسي</string>
     <string name="preferences_color_pick">اللون الأساسي</string>
     <string name="preferences_days_per_week_title">أيام في الأسبوع</string>
@@ -390,7 +389,6 @@
     <string name="preferences_alerts_custom_snooze_delay_title">اسال عن وقت تاخير الغفوة</string>
     <string name="default_start_last">عرض مستخم سابقا</string>
     <string name="maximum_number_of_lines">أقصى عدد أسطر للحدث</string>
-    <string name="preferences_pure_black_night_mode">وضع الليلي النقي الداكن</string>
     <string name="preferences_system_theme">إعدادات النظام</string>
     <string name="preferences_month_view_landscape">العرض الشهري (عرضي)</string>
     <string name="preferences_month_view_portrait">العرض الشهري (طولي)</string>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Every colour and corner the app draws with. EscaleLook replaces the escale_* values at run time
+  with the launcher's palette and roundness, so they must have no variants for other configurations.
+-->
+<resources>
+    <color name="escale_primary">@color/device_primary</color>
+    <color name="escale_on_primary">@color/device_on_primary</color>
+    <color name="escale_primary_container">@color/device_primary_container</color>
+    <color name="escale_on_primary_container">@color/device_on_primary_container</color>
+    <color name="escale_secondary">@color/device_secondary</color>
+    <color name="escale_on_secondary">@color/device_on_secondary</color>
+    <color name="escale_secondary_container">@color/device_secondary_container</color>
+    <color name="escale_on_secondary_container">@color/device_on_secondary_container</color>
+    <color name="escale_tertiary">@color/device_tertiary</color>
+    <color name="escale_on_tertiary">@color/device_on_tertiary</color>
+    <color name="escale_tertiary_container">@color/device_tertiary_container</color>
+    <color name="escale_on_tertiary_container">@color/device_on_tertiary_container</color>
+    <color name="escale_error">@color/device_error</color>
+    <color name="escale_on_error">@color/device_on_error</color>
+    <color name="escale_error_container">@color/device_error_container</color>
+    <color name="escale_on_error_container">@color/device_on_error_container</color>
+    <color name="escale_surface">@color/device_surface</color>
+    <color name="escale_on_surface">@color/device_on_surface</color>
+    <color name="escale_on_surface_variant">@color/device_on_surface_variant</color>
+    <color name="escale_outline">@color/device_outline</color>
+    <color name="escale_outline_variant">@color/device_outline_variant</color>
+    <color name="escale_inverse_surface">@color/device_inverse_surface</color>
+    <color name="escale_inverse_on_surface">@color/device_inverse_on_surface</color>
+    <color name="escale_inverse_primary">@color/device_inverse_primary</color>
+    <color name="escale_surface_dim">@color/device_surface_dim</color>
+    <color name="escale_surface_bright">@color/device_surface_bright</color>
+    <color name="escale_surface_container_lowest">@color/device_surface_container_lowest</color>
+    <color name="escale_surface_container_low">@color/device_surface_container_low</color>
+    <color name="escale_surface_container">@color/device_surface_container</color>
+    <color name="escale_surface_container_high">@color/device_surface_container_high</color>
+    <color name="escale_surface_container_highest">@color/device_surface_container_highest</color>
+    <color name="escale_surface_variant">@color/device_surface_variant</color>
+    <color name="escale_background">@color/device_background</color>
+    <color name="escale_on_background">@color/device_on_background</color>
+
+    <dimen name="escale_corner_extra_small">4dp</dimen>
+    <dimen name="escale_corner_small">8dp</dimen>
+    <dimen name="escale_corner_medium">12dp</dimen>
+    <dimen name="escale_corner_large">16dp</dimen>
+    <dimen name="escale_corner_extra_large">28dp</dimen>
+
+</resources>

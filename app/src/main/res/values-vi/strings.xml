@@ -304,10 +304,8 @@
     <string name="display_time">Hiển thị thời gian</string>
     <string name="display_options">Tuỳ chọn hiển thị</string>
     <string name="default_start_title">Hiển thị mặc định</string>
-    <string name="preferences_pure_black_night_mode">Chế độ ban đêm đen thuần tuý</string>
     <string name="preferences_color_pick">Màu chính</string>
     <string name="preferences_color">Màu chính</string>
-    <string name="preferences_black_theme">Đen</string>
     <string name="preferences_dark_theme">Tối</string>
     <string name="preferences_light_theme">Sáng</string>
     <string name="preferences_system_theme">Mặc định hệ thống</string>

@@ -269,7 +269,6 @@
     <string name="preferences_theme">ערכת נושא</string>
     <string name="preferences_light_theme">בהירה</string>
     <string name="preferences_dark_theme">כהה</string>
-    <string name="preferences_black_theme">שחורה</string>
     <string name="preferences_color">צבע עיקרי</string>
     <string name="preferences_color_pick">צבע עיקרי</string>
     <string name="preferences_days_per_week_title">ימים בשבוע</string>
@@ -362,7 +361,6 @@
     <string name="preferences_calendar_color_warning_message">החלפת הצבע עלולה להתחלף בחזרה עם הסנכרון הבא של לוח השנה.
 \n
 \nב־DAVx⁵ ניתן להשבית ‚ניהול צבעי לוח שנה’ כדי למנוע זאת.</string>
-    <string name="preferences_pure_black_night_mode">מצב לילה שחור טהור</string>
     <string name="no_reminder_label">ללא</string>
     <plurals name="Nweeks">
         <item quantity="one">שבוע</item>

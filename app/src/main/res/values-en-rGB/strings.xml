@@ -312,7 +312,6 @@
     <string name="default_start_title">Default view</string>
     <string name="preferences_color_pick">Primary colour</string>
     <string name="preferences_color">Primary colour</string>
-    <string name="preferences_black_theme">Black</string>
     <string name="preferences_dark_theme">Dark</string>
     <string name="preferences_light_theme">Light</string>
     <string name="preferences_theme">Theme</string>
@@ -333,7 +332,6 @@
     <string name="three_days">3 days</string>
     <string name="two_days">2 days</string>
     <string name="preferences_system_theme">System default</string>
-    <string name="preferences_pure_black_night_mode">Pure black night mode</string>
     <string name="no_reminder_label">None</string>
     <string name="after_start_of_event">after start of event</string>
     <string name="preferences_real_event_colors">Use real event colours</string>

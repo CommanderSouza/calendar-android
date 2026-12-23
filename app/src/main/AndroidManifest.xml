@@ -35,6 +35,10 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 
     <queries>
+        <!-- Escale, the launcher, whose palette Calendar wears -->
+        <package android:name="local.escale.android" />
+        <package android:name="local.escale.android.debug" />
+
         <intent>
             <action android:name="android.content.SyncAdapter" />
         </intent>
@@ -379,6 +383,16 @@
             android:permission="android.permission.BIND_REMOTEVIEWS" />
 
         <service android:name="com.android.calendar.AsyncQueryServiceHelper" />
+
+        <!-- Escale tells apps its palette or roundness changed -->
+        <receiver
+            android:name="local.escale.theme.EscaleLookReceiver"
+            android:exported="true"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="local.escale.THEME_CHANGED" />
+            </intent-filter>
+        </receiver>
 
     </application>
 </manifest>

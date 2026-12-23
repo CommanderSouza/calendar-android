@@ -224,7 +224,6 @@
     <string name="snooze_delay_dialog_title">スヌーズ遅延を設定</string>
     <string name="preferences_default_snooze_delay_title">デフォルトのスヌーズ遅延時間</string>
     <string name="preferences_default_snooze_delay_dialog">デフォルトのスヌーズ遅延</string>
-    <string name="preferences_black_theme">ブラック</string>
     <string name="preferences_dark_theme">ダーク</string>
     <string name="preferences_light_theme">ライト</string>
     <string name="preferences_system_theme">システムのデフォルト</string>
@@ -254,7 +253,6 @@
     <string name="preferences_default_event_duration_title">デフォルトの予定の期間</string>
     <string name="preferences_color">メインの色</string>
     <string name="preferences_real_event_colors">実際の予定の色で表示する</string>
-    <string name="preferences_pure_black_night_mode">ピュアブラックのナイトモード</string>
     <string name="default_start_title">起動時の表示</string>
     <string name="display_options">表示設定</string>
     <string name="display_time">時刻表示</string>

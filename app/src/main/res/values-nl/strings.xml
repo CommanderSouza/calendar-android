@@ -246,7 +246,6 @@
     <string name="preferences_theme">Thema</string>
     <string name="preferences_light_theme">Licht</string>
     <string name="preferences_dark_theme">Donker</string>
-    <string name="preferences_black_theme">Zwart</string>
     <string name="preferences_color">Primaire kleur</string>
     <string name="preferences_color_pick">Primaire kleur</string>
     <string name="preferences_days_per_week_title">Dagen per week</string>
@@ -324,7 +323,6 @@
     <string name="source_code">Broncode</string>
     <string name="license">Licentie</string>
     <string name="authors">Auteurs</string>
-    <string name="preferences_pure_black_night_mode">Nachtmodus zuiver zwart</string>
     <string name="preferences_system_theme">Systeemthema</string>
     <string name="preferences_list_add_offline_cancel">Annuleren</string>
     <string name="preferences_list_add_offline_name">Naam</string>

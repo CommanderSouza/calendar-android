@@ -108,7 +108,6 @@
     <string name="preferences_theme">Tema</string>
     <string name="preferences_light_theme">Claro</string>
     <string name="preferences_dark_theme">Escuro</string>
-    <string name="preferences_black_theme">Preto</string>
     <string name="preferences_color">Cor principal</string>
     <string name="preferences_color_pick">Cor principal</string>
     <string name="preferences_reminder_title">Notificações e lembretes</string>
@@ -285,7 +284,6 @@
     <string name="license">Licença</string>
     <string name="authors">Autores</string>
     <string name="maximum_number_of_lines">Número máximo de linhas em um evento</string>
-    <string name="preferences_pure_black_night_mode">Modo escuro em preto puro</string>
     <string name="preferences_system_theme">Padrão do sistema</string>
     <string name="foreground_notification_channel_description">Notificações necessárias para sincronização interna. Você pode ocultar este canal com segurança.</string>
     <string name="foreground_notification_channel_name">Tarefas em segundo plano</string>

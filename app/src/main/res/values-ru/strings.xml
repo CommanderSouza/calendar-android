@@ -271,7 +271,6 @@
     <string name="preferences_theme">Тема</string>
     <string name="preferences_light_theme">Светлая</string>
     <string name="preferences_dark_theme">Тёмная</string>
-    <string name="preferences_black_theme">Чёрная</string>
     <string name="preferences_color">Основной цвет</string>
     <string name="preferences_color_pick">Основной цвет</string>
     <string name="preferences_days_per_week_title">Дней в неделе</string>
@@ -358,7 +357,6 @@
     <string name="preferences_system_theme">Системная</string>
     <string name="preferences_list_add_remote_etesync">Добавить календарь EteSync</string>
     <string name="preferences_list_add_remote">Добавить календарь CalDAV</string>
-    <string name="preferences_pure_black_night_mode">Чёрный ночной режим</string>
     <string name="no_reminder_label">Нет</string>
     <plurals name="Nweeks">
         <item quantity="one"><xliff:g id="count">%d</xliff:g> неделя</item>

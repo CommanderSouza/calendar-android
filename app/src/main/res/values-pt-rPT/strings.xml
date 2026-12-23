@@ -261,7 +261,6 @@
     <string name="preferences_theme">Tema</string>
     <string name="preferences_light_theme">Claro</string>
     <string name="preferences_dark_theme">Escuro</string>
-    <string name="preferences_black_theme">Preto</string>
     <string name="preferences_color">Cor principal</string>
     <string name="preferences_color_pick">Cor principal</string>
     <string name="default_start_title">Vista predefinida</string>
@@ -349,7 +348,6 @@
     <string name="four_days">4 dias</string>
     <string name="preferences_list_add_remote_etesync">Adicionar calendário EteSync</string>
     <string name="preferences_list_add_remote">Adicionar calendário CalDAV</string>
-    <string name="preferences_pure_black_night_mode">Modo escuro em preto puro</string>
     <string name="no_reminder_label">Nenhum</string>
     <plurals name="Nweeks">
         <item quantity="one">1 semana</item>

@@ -304,7 +304,6 @@
     <string name="default_start_title">Alapértelmezett nézet</string>
     <string name="preferences_color_pick">Elsődleges szín</string>
     <string name="preferences_color">Elsődleges szín</string>
-    <string name="preferences_black_theme">Fekete</string>
     <string name="preferences_dark_theme">Sötét</string>
     <string name="preferences_light_theme">Világos</string>
     <string name="preferences_system_theme">Rendszer alapértelmezése</string>
@@ -329,7 +328,6 @@
     <string name="changelog">Változásnapló</string>
     <string name="preferences_days_per_week_dialog">Hét napjainak száma</string>
     <string name="preferences_days_per_week_title">Hét napjainak száma</string>
-    <string name="preferences_pure_black_night_mode">Teljesen fekete éjszakai mód</string>
     <string name="preferences_month_view_landscape">Havi nézet (fekvő)</string>
     <string name="no_map">Nincs telepített térképalkalmazás</string>
     <string name="foreground_notification_channel_description">A belső szinkronizáláshoz kapcsolódó értesítések. Biztonságosan elrejtheti ezt a csatornát.</string>

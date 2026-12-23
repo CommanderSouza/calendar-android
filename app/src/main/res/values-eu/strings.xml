@@ -112,7 +112,6 @@
     <string name="preferences_theme">Gaia</string>
     <string name="preferences_light_theme">Argia</string>
     <string name="preferences_dark_theme">Iluna</string>
-    <string name="preferences_black_theme">Beltza</string>
     <string name="preferences_color">Kolore nagusia</string>
     <string name="preferences_color_pick">Kolore Nagusia</string>
     <string name="preferences_reminder_title">Jakinarazpenak eta abisuak</string>
@@ -314,7 +313,6 @@
     <string name="four_days">4 egun</string>
     <string name="three_days">3 egun</string>
     <string name="two_days">2 egun</string>
-    <string name="preferences_pure_black_night_mode">Gau beltzeko modua</string>
     <string name="preferences_system_theme">Sistemaren lehenetsia</string>
     <string name="no_reminder_label">Bat ere ez</string>
     <string name="foreground_notification_title">Gogorarazle berriak planifikatzen…</string>

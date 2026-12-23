@@ -267,7 +267,6 @@
     <string name="five_days">5 dni</string>
     <string name="menu_info">Informacije</string>
     <string name="foreground_notification_channel_name">Opravila v ozadju</string>
-    <string name="preferences_pure_black_night_mode">Popolnoma črn nočni način</string>
     <string name="default_start_title">Privzeti pogled</string>
     <string name="maximum_number_of_lines">Največje število vrstic v dogodku</string>
     <string name="three_days">3 dni</string>
@@ -284,7 +283,6 @@
     <string name="preferences_theme">Tema</string>
     <string name="preferences_system_theme">Sistemsko privzeto</string>
     <string name="preferences_dark_theme">Temna</string>
-    <string name="preferences_black_theme">Črna</string>
     <string name="preferences_color">Osnovna barva</string>
     <string name="preferences_color_pick">Osnovna barva</string>
     <string name="display_options">Možnosti prikaza</string>

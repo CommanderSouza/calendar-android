@@ -2,46 +2,59 @@
 
 <resources>
 
-    <!-- Base application theme. -->
+    <!-- Escale's palette and roundness: the escale_* values are put in by EscaleLook at run time. -->
     <style name="BaseTheme" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorAccent">@color/colorAccent</item>
-        <item name="colorPrimary">@color/colorAccent</item>
-        <item name="colorSecondaryContainer">@color/colorSecondaryContainer</item>
-        <item name="android:statusBarColor">?android:colorBackground</item>
-        <item name="android:navigationBarColor">?android:colorBackground</item>
-    </style>
-
-    <!-- Inherit base theme to allow overriding Light Theme as per API levels -->
-    <style name="Theme.Calendar" parent="BaseTheme">
-        <item name="android:windowLightStatusBar">true</item>
-    </style>
-
-    <style name="CalendarAppThemeLightTeal" parent="Theme.AppCompat.Light.NoActionBar">
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccent</item>
-        <item name="android:itemBackground">@android:color/white</item>
+        <item name="colorPrimary">@color/escale_primary</item>
+        <item name="colorOnPrimary">@color/escale_on_primary</item>
+        <item name="colorPrimaryContainer">@color/escale_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/escale_on_primary_container</item>
+        <item name="colorSecondary">@color/escale_secondary</item>
+        <item name="colorOnSecondary">@color/escale_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/escale_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/escale_on_secondary_container</item>
+        <item name="colorTertiary">@color/escale_tertiary</item>
+        <item name="colorOnTertiary">@color/escale_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/escale_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/escale_on_tertiary_container</item>
+        <item name="colorError">@color/escale_error</item>
+        <item name="colorOnError">@color/escale_on_error</item>
+        <item name="colorErrorContainer">@color/escale_error_container</item>
+        <item name="colorOnErrorContainer">@color/escale_on_error_container</item>
+        <item name="colorSurface">@color/escale_surface</item>
+        <item name="colorOnSurface">@color/escale_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/escale_on_surface_variant</item>
+        <item name="colorOutline">@color/escale_outline</item>
+        <item name="colorOutlineVariant">@color/escale_outline_variant</item>
+        <item name="colorSurfaceInverse">@color/escale_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/escale_inverse_on_surface</item>
+        <item name="colorPrimaryInverse">@color/escale_inverse_primary</item>
+        <item name="colorSurfaceDim">@color/escale_surface_dim</item>
+        <item name="colorSurfaceBright">@color/escale_surface_bright</item>
+        <item name="colorSurfaceContainerLowest">@color/escale_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/escale_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/escale_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/escale_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/escale_surface_container_highest</item>
+        <item name="colorSurfaceVariant">@color/escale_surface_variant</item>
+        <item name="android:colorBackground">@color/escale_background</item>
+        <item name="colorOnBackground">@color/escale_on_background</item>
+        <item name="colorPrimaryDark">@color/escale_surface</item>
+        <item name="colorAccent">@color/escale_primary</item>
+        <item name="android:statusBarColor">@color/escale_surface</item>
+        <item name="android:navigationBarColor">@color/escale_surface_container</item>
+        <item name="shapeCornerSizeExtraSmall">@dimen/escale_corner_extra_small</item>
+        <item name="shapeCornerSizeSmall">@dimen/escale_corner_small</item>
+        <item name="shapeCornerSizeMedium">@dimen/escale_corner_medium</item>
+        <item name="shapeCornerSizeLarge">@dimen/escale_corner_large</item>
+        <item name="shapeCornerSizeExtraLarge">@dimen/escale_corner_extra_large</item>
+        <item name="android:windowBackground">@color/escale_background</item>
+        <item name="android:forceDarkAllowed">false</item>
         <item name="autoCompleteTextViewStyle">@style/actionbar_cursor</item>
         <item name="calendarSpinnerDisabledTextColor">@color/calendar_item_disabled</item>
     </style>
 
-    <style name="CalendarAppThemeDarkTeal" parent="Theme.AppCompat.NoActionBar">
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccent</item>
-        <item name="android:windowBackground">@color/bg_dark</item>
-        <item name="actionBarPopupTheme">@style/ThemeOverlay.AppCompat.Dark</item>
-        <item name="android:itemBackground">@color/bg_dark</item>
-        <item name="calendarSpinnerDisabledTextColor">@color/calendar_item_disabled_dark</item>
-    </style>
-
-    <style name="CalendarAppThemeBlackTeal" parent="Theme.AppCompat.NoActionBar">
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/bg_black</item>
-        <item name="colorAccent">@color/colorAccent</item>
-        <item name="android:windowBackground">@color/bg_black</item>
-        <item name="android:itemBackground">@color/bg_black</item>
-        <item name="calendarSpinnerDisabledTextColor">@color/calendar_item_disabled_black</item>
+    <style name="Theme.Calendar" parent="BaseTheme">
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 
 </resources>

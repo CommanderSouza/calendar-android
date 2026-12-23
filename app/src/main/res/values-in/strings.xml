@@ -224,7 +224,6 @@
     <string name="preferences_theme">Tema</string>
     <string name="preferences_light_theme">Terang</string>
     <string name="preferences_dark_theme">Gelap</string>
-    <string name="preferences_black_theme">Hitam</string>
     <string name="preferences_color">Warna utama</string>
     <string name="preferences_color_pick">Warna utama</string>
     <string name="preferences_days_per_week_title">Hari per minggu</string>
@@ -315,7 +314,6 @@
     <string name="two_days">2 hari</string>
     <string name="preferences_system_theme">Bawaan sistem</string>
     <string name="preferences_list_add_remote_etesync">Tambah kalender EteSync</string>
-    <string name="preferences_pure_black_night_mode">Mode malam hitam pekat</string>
     <string name="foreground_notification_channel_name">Proses latar belakang</string>
     <string name="foreground_notification_channel_description">Notifikasi dibutuhkan untuk penyinkronan internal. Anda dapat menyembunyikan kanal ini.</string>
     <string name="no_reminder_label">Tak Satu Pun</string>

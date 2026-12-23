@@ -249,7 +249,6 @@
     <string name="rsvp_declined">Получен отговор „не“.</string>
     <string name="foreground_notification_channel_name">Фонови задачи</string>
     <string name="no_map">Няма инсталирано приложение за карти</string>
-    <string name="preferences_pure_black_night_mode">Чисто черен нощен режим</string>
     <string name="preferences_alerts_custom_snooze_delay_title">Повторно напомняне</string>
     <string name="menu_info">Информация</string>
     <string name="foreground_notification_title">Насрочват се нови напомняния…</string>
@@ -262,7 +261,6 @@
     <string name="preferences_system_theme">Система по подразбиране</string>
     <string name="preferences_light_theme">Светла</string>
     <string name="preferences_dark_theme">Тъмна</string>
-    <string name="preferences_black_theme">Черна</string>
     <string name="preferences_color">Основен цвят</string>
     <string name="default_start_title">Изглед по подразбиране</string>
     <string name="display_location">Показване на местоположението</string>

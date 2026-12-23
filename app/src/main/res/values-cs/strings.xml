@@ -292,7 +292,6 @@
     <string name="preferences_list_add_offline_name">Název</string>
     <string name="preferences_list_add_offline_cancel">Zrušit</string>
     <string name="offline_account_name">Offline kalendář</string>
-    <string name="preferences_pure_black_night_mode">Čistě černý noční režim</string>
     <string name="preferences_days_per_week_title">Dnů v týdnu</string>
     <string name="four_days">4 dny</string>
     <string name="three_days">3 dny</string>
@@ -344,7 +343,6 @@
     <string name="source_code">Zdroj</string>
     <string name="preferences_color_pick">Základní barva</string>
     <string name="preferences_color">Základní barva</string>
-    <string name="preferences_black_theme">Černý</string>
     <string name="preferences_dark_theme">Tmavý</string>
     <string name="preferences_light_theme">Světlý</string>
     <string name="preferences_system_theme">Výchozí systémový</string>

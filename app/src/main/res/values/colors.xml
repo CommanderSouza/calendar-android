@@ -19,12 +19,12 @@
 -->
 <resources>
 
-    <color name="colorPrimary">#41c3b1</color>
-    <color name="colorPrimaryDark">#388d7f</color>
-    <color name="colorSecondaryContainer">#90eee2</color>
-    <color name="colorAccent">#1dc1ab</color>
-    <color name="titleTextColor">@android:color/white</color>
-    <color name="app_bar">@color/colorPrimary</color>
+    <color name="colorPrimary">@color/escale_primary</color>
+    <color name="colorPrimaryDark">@color/escale_surface</color>
+    <color name="colorSecondaryContainer">@color/escale_secondary_container</color>
+    <color name="colorAccent">@color/escale_primary</color>
+    <color name="titleTextColor">@color/escale_on_primary</color>
+    <color name="app_bar">@color/escale_surface</color>
 
     <color name="pressed">#330066ff</color>
 
@@ -33,72 +33,72 @@
     <color name="today_highlight_color">#0033b5e5</color>
 
     <!-- The app wide background color -->
-    <color name="background_color">#fafafa</color>
+    <color name="background_color">@color/escale_surface</color>
     <color name="event_background">#ffc3d9ff</color>
     <color name="panel_text_foreground">#ffffffff</color>
     <color name="calendar_event_text_color">#ffFFFFFF</color>
     <color name="staggered_event_shadow_color">#f0141414</color>
 
-    <color name="calendar_owner_text_color">#777777</color>
+    <color name="calendar_owner_text_color">@color/escale_on_surface_variant</color>
     <color name="calendar_date_range_color">#80000000</color>
 
 
     <color name="week_today">#802979ff</color>
     <color name="week_saturday">#80333333</color>
     <color name="week_sunday">#80333333</color>
-    <color name="calendar_future_bg_color">#ffffffff</color>
-    <color name="calendar_hour_label">#ff666666</color>
-    <color name="calendar_hour_background">#ffEEEEEE</color>
+    <color name="calendar_future_bg_color">@color/escale_surface</color>
+    <color name="calendar_hour_label">@color/escale_on_surface_variant</color>
+    <color name="calendar_hour_background">@color/escale_surface</color>
 
-    <color name="calendar_date_banner_background">#eeeeee</color>
+    <color name="calendar_date_banner_background">@color/escale_surface_container</color>
 
-    <color name="calendar_date_banner_text_color">#ff666666</color>
+    <color name="calendar_date_banner_text_color">@color/escale_on_surface_variant</color>
 
     <color name="calendar_grid_area_selected">#e633b5e5</color>
 
 
-    <color name="calendar_grid_line_inner_horizontal_color">#FFCCCCCC</color>
-    <color name="calendar_grid_line_inner_vertical_color">#FFCCCCCC</color>
-    <color name="calendar_grid_line_highlight_color">#ff707070</color>
+    <color name="calendar_grid_line_inner_horizontal_color">@color/escale_outline_variant</color>
+    <color name="calendar_grid_line_inner_vertical_color">@color/escale_outline_variant</color>
+    <color name="calendar_grid_line_highlight_color">@color/escale_outline</color>
 
-    <color name="mini_month_bg_color">#FFFFFFFF</color>
+    <color name="mini_month_bg_color">@color/escale_surface</color>
     <color name="mini_month_today_outline_color">#FF000000</color>
 
-    <color name="month_day_number">#FF555555</color>
+    <color name="month_day_number">@color/escale_on_surface</color>
     <color name="month_mini_day_number">#FF000000</color>
-    <color name="month_day_number_other">#FF999999</color>
-    <color name="month_week_num_color">#41c3b1</color>
-    <color name="month_day_names_color">#757575</color>
+    <color name="month_day_number_other">@color/escale_outline</color>
+    <color name="month_week_num_color">@color/escale_primary</color>
+    <color name="month_day_names_color">@color/escale_on_surface_variant</color>
     <color name="month_today_number">#FF555555</color>
-    <color name="month_widget_today_bg">#FF3F51B5</color>
-    <color name="month_widget_today_text">#FFFFFFFF</color>
-    <color name="month_event_color">#FF333333</color>
-    <color name="month_event_extra_color">#FF666666</color>
-    <color name="month_event_other_color">#FF666666</color>
+    <color name="month_widget_today_bg">@color/escale_primary</color>
+    <color name="month_widget_today_text">@color/escale_on_primary</color>
+    <color name="month_event_color">@color/escale_on_surface</color>
+    <color name="month_event_extra_color">@color/escale_on_surface_variant</color>
+    <color name="month_event_other_color">@color/escale_on_surface_variant</color>
     <color name="month_event_extra_other_color">#4C999999</color>
     <color name="month_saturday">#80333333</color>
     <color name="month_sunday">#80333333</color>
-    <color name="month_grid_lines">#ffdedede</color>
-    <color name="month_other_month_day_number">#ff939497</color>
+    <color name="month_grid_lines">@color/escale_outline_variant</color>
+    <color name="month_other_month_day_number">@color/escale_outline</color>
 
     <!-- Background Color of the selected week for the mini calendar on the tablet size -->
-    <color name="month_selected_week_bgcolor">#FFDDDDDD</color>
+    <color name="month_selected_week_bgcolor">@color/escale_secondary_container</color>
     <color name="month_today_bgcolor">#25a2ff00</color>
-    <color name="month_focus_month_bgcolor">#FFFFFFFF</color>
-    <color name="month_bgcolor">#FFF2F2F2</color>
-    <color name="month_other_bgcolor">#FFEEEEEE</color>
+    <color name="month_focus_month_bgcolor">@color/escale_surface</color>
+    <color name="month_bgcolor">@color/escale_surface</color>
+    <color name="month_other_bgcolor">@color/escale_surface_container_low</color>
 
     <color name="month_dna_conflict_time_color">#FF333333</color>
 
     <color name="event_center">#ff6bd697</color>
     <color name="edit_event_separator">#FF555555</color>
-    <color name="edit_event_small">#000000</color>
+    <color name="edit_event_small">@color/escale_on_surface</color>
 
-    <color name="calendar_visible">#ff000000</color>
-    <color name="calendar_hidden">#ff808080</color>
-    <color name="calendar_secondary_visible">#ff323232</color>
-    <color name="calendar_secondary_hidden">#ff808080</color>
-    <color name="calendar_item_disabled">#61000000</color>
+    <color name="calendar_visible">@color/escale_on_surface</color>
+    <color name="calendar_hidden">@color/escale_outline</color>
+    <color name="calendar_secondary_visible">@color/escale_on_surface_variant</color>
+    <color name="calendar_secondary_hidden">@color/escale_outline</color>
+    <color name="calendar_item_disabled">@color/escale_outline</color>
 
     <!-- Text color of the date in the Calendar widget -->
 
@@ -106,27 +106,27 @@
     <!-- Text color of declined events in agenda view -->
     <color name="agenda_item_declined_color">#66333333</color>
     <!-- Text color of non-declined events in agenda view -->
-    <color name="agenda_item_standard_color">#FF333333</color>
+    <color name="agenda_item_standard_color">@color/escale_on_surface</color>
     <!-- Background Color of present/future events in agenda view  -->
-    <color name="agenda_day_bar_background_color">#FFFFFFFF</color>
+    <color name="agenda_day_bar_background_color">@color/escale_surface_container</color>
     <!-- Background Color of past events in agenda view  -->
-    <color name="agenda_past_days_bar_background_color">#FFDDDDDD</color>
+    <color name="agenda_past_days_bar_background_color">@color/escale_surface_container_high</color>
     <!-- Color of the separator between the past and the present/future in agenda view  -->
     <color name="agenda_past_present_separator_color">#b2ff0000</color>
     <!-- General background color in agenda view  -->
-    <color name="agenda_general_background_color">#FFEEEEEE</color>
+    <color name="agenda_general_background_color">@color/escale_surface</color>
     <!-- Agenda day item text color  -->
-    <color name="agenda_day_item_text_color">#FF666666</color>
+    <color name="agenda_day_item_text_color">@color/escale_on_surface_variant</color>
     <!-- Color of the event location's text in an agenda item  -->
-    <color name="agenda_item_where_text_color">#FF666666</color>
+    <color name="agenda_item_where_text_color">@color/escale_on_surface_variant</color>
     <!-- Color of the event location's text in an agenda item  -->
     <color name="agenda_item_where_declined_text_color">#66666666</color>
     <!-- Color of text in the calendar view selection menu -->
-    <color name="calendar_view_switch_menu_text_color">#FF666666</color>
+    <color name="calendar_view_switch_menu_text_color">@color/escale_on_surface_variant</color>
     <!-- Light color of text in the calendar view selection menu -->
     <color name="calendar_view_switch_menu_text_color_light">#FF888888</color>
     <!-- Color of the separator between items in the agenda list -->
-    <color name="agenda_list_separator_color">#FFBBBBBB</color>
+    <color name="agenda_list_separator_color">@color/escale_outline_variant</color>
     <!-- Text color of a selected items in the agenda list - trumps all other text colors -->
     <color name="agenda_selected_background_color">@android:color/holo_blue_dark</color>
     <!-- Background color of a selected items in the agenda list -->
@@ -146,17 +146,17 @@
     <color name="event_info_headline_transparent_color">#B3FFFFFF</color>
     <color name="event_info_headline_link_color">#FFFFFFFF</color>
     <color name="event_info_organizer_color">#99000000</color>
-    <color name="event_info_description_color">#FF666666</color>
-    <color name="event_info_body_color">#FF666666</color>
-    <color name="event_info_label_color">#FF999999</color>
-    <color name="event_info_label_background_color">#FFDDDDDD</color>
+    <color name="event_info_description_color">@color/escale_on_surface_variant</color>
+    <color name="event_info_body_color">@color/escale_on_surface_variant</color>
+    <color name="event_info_label_color">@color/escale_on_surface_variant</color>
+    <color name="event_info_label_background_color">@color/escale_surface_container_high</color>
 
     <!-- Create event colors -->
-    <color name="edit_event_color">#fafafa</color>
-    <color name="create_event_date_color">#FF000000</color>
+    <color name="edit_event_color">@color/escale_surface</color>
+    <color name="create_event_date_color">@color/escale_on_surface</color>
     <color name="create_event_more_details_color">#FF888888</color>
-    <color name="create_event_divider_color">#FFDDDDDD</color>
-    <color name="spinner_privacy_popupBackground">#ffffff</color>
+    <color name="create_event_divider_color">@color/escale_outline_variant</color>
+    <color name="spinner_privacy_popupBackground">@color/escale_surface</color>
 
     <color name="text_shadow_color">#4D000000</color>
 
@@ -183,17 +183,17 @@
     <color name="appwidget_no_events">#ffffffff</color>
     <color name="appwidget_scrollbar">#99A5A5A5</color>
 
-    <color name="recurrence_picker_background">#fff2f2f2</color>
+    <color name="recurrence_picker_background">@color/escale_surface</color>
     <color name="recurrence_bubble_text_normal">#ff737373</color>
 
     <!-- Chips specific colors -->
     <color name="chips_dropdown_background_activated">#4285f4</color>
     <color name="chips_dropdown_background_pressed">#ededed</color>
 
-    <color name="autocomplete_divider_color">#cccccc</color>
+    <color name="autocomplete_divider_color">@color/escale_outline_variant</color>
     <color name="autocomplete_bottom_shadow_start">#40000000</color>
 
-    <color name="chip_background">@color/colorAccent</color>
+    <color name="chip_background">@color/escale_primary_container</color>
     <color name="chip_background_invalid">#db4437</color>
 
     <color name="chips_dropdown_text_default">#ffffff</color>
@@ -201,218 +201,134 @@
     <color name="chips_dropdown_permission_text">#4285f4</color>
 
     <!-- Tablet specific colors -->
-    <color name="divider_select_calendars">#DEDEDE</color>
+    <color name="divider_select_calendars">@color/escale_outline_variant</color>
 
-    <!--
-        Black (AMOLED) Color Theme
-    -->
 
-    <!-- Black Color SimpleWeekView -->
-    <color name="bg_black">#000000</color>
-    <color name="fg_black_primary">#deffffff</color>
-    <color name="fg_black_secondary">#99ffffff</color>
-    <color name="app_bar_black">#ff111111</color>
 
-    <color name="grid_line_black">#303030</color>
 
-    <color name="month_bgcolor_black">@color/bg_black</color>
-    <color name="month_selected_week_bgcolor_black">#FFDDDDDD</color>
-    <color name="month_mini_day_number_black">#FF000000</color>
-    <color name="month_other_month_day_number_black">#ff939497</color>
-    <color name="month_grid_lines_black">@color/grid_line_black</color>
-    <color name="mini_month_today_outline_color_black">@color/bg_black</color>
-    <color name="month_week_num_color_black">@color/colorPrimary</color>
 
-    <!-- Black Color DayView -->
-    <color name="week_today_black">#90caf9</color>
-    <color name="week_saturday_black">#fafafa</color>
-    <color name="week_sunday_black">#fafafa</color>
-    <color name="calendar_date_banner_text_color_black">#ffffff</color>
-    <color name="calendar_future_bg_color_black">@color/bg_black</color>
-    <color name="calendar_hour_background_black">@color/bg_black</color>
-    <color name="calendar_hour_label_black">#ffffff</color>
-    <color name="calendar_grid_area_selected_black">#e633b5e5</color>
-    <color name="calendar_grid_line_inner_horizontal_color_black">@color/grid_line_black</color>
-    <color name="calendar_grid_line_inner_vertical_color_black">@color/grid_line_black</color>
-    <color name="calendar_grid_line_highlight_color_black">#ff707070</color>
-    <color name="pressed_black">#330066ff</color>
-    <color name="day_event_clicked_background_color_black">#8033B5E5</color>
-    <color name="calendar_event_text_color_black">#ffFFFFFF</color>
-    <color name="month_event_other_color_black">#FF666666</color>
-    <color name="staggered_event_shadow_color_black">#f0000000</color>
 
-    <!-- Black Color MonthView -->
-    <color name="month_day_number_black">#ffffff</color>
-    <color name="month_day_number_other_black">#616161</color>
-    <color name="month_today_number_black">#ffffff</color>
-    <color name="month_widget_today_bg_black">#FF5C6BC0</color>
-    <color name="month_widget_today_text_black">#FFFFFFFF</color>
-    <color name="month_event_color_black">#ffffff</color>
-    <color name="month_event_extra_color_black">#ffffff</color>
-    <color name="month_event_extra_other_color_black">#000000</color>
-    <color name="month_today_bgcolor_black">#6efffffa</color>
-    <color name="month_focus_month_bgcolor_black">#212121</color>
-    <color name="month_other_bgcolor_black">#ff111111</color>
-    <color name="today_highlight_color_black">#0033b5e5</color>
-    <color name="day_clicked_background_color_black">#FF33B5E5</color>
-    <color name="month_day_names_color_black">#ffffff</color>
-    <color name="month_saturday_black">#f5f5f5</color>
-    <color name="month_sunday_black">#f5f5f5</color>
 
-    <!-- Black Color AgendaView -->
-    <color name="agenda_item_declined_color_black">#616161</color>
-    <color name="agenda_item_where_declined_text_color_black">#424242</color>
-    <color name="agenda_general_background_color_black">@color/bg_black</color>
-    <color name="agenda_item_standard_color_black">#ffffff</color>
-    <color name="agenda_item_where_text_color_black">#f5f5f5</color>
-    <color name="agenda_day_item_text_color_black">#e0e0e0</color>
 
-    <!-- Black Color EventView -->
-    <color name="edit_event_color_black">@color/bg_black</color>
 
-    <!-- Black Color EditEvent -->
-    <color name="edit_event_small_black">#f5f5f5</color>
-    <color name="spinner_button_color_black">#f5f5f5</color>
-    <color name="spinner_privacy_popupBackground_black">#303030</color>
 
     <!-- Recurrencepicker -->
-    <color name="recurrence_picker_background_black">#303030</color>
-    <color name="recurrence_picker_background_up_black">#212121</color>
-    <color name="recurrence_bubble_text_normal_black">#ff737373</color>
-    <color name="recurrence_done_black">#ffffff</color>
     <color name="done_text_color_disabled">#cccccc</color>
 
     <!-- Create event colors -->
-    <color name="create_event_date_color_black">#ffffff</color>
-    <color name="calendar_owner_text_color_black">#bdbdbd</color>
 
     <!-- Event info colors -->
-    <color name="event_info_headline_color_black">#FFFFFFFF</color>
-    <color name="event_info_headline_transparent_color_black">#B3FFFFFF</color>
-    <color name="event_info_headline_link_color_black">#FFFFFFFF</color>
-    <color name="event_info_organizer_color_black">#DEFFFFFF</color>
-    <color name="event_info_description_color_black">#bdbdbd</color>
-    <color name="event_info_body_color_black">#bdbdbd</color>
-    <color name="event_info_label_color_black">#ffffff</color>
-    <color name="event_info_label_background_color_black">#FFDDDDDD</color>
 
     <!-- calendar_sync_item colors -->
-    <color name="calendar_visible_black">#ffffff</color>
-    <color name="calendar_hidden_black">#757575</color>
-    <color name="calendar_secondary_visible_black">#ffffff</color>
-    <color name="calendar_secondary_hidden_black">#757575</color>
-    <color name="calendar_item_disabled_black">#61ffffff</color>
 
     <!-- timezone_GMT_background_color -->
-    <color name="calendar_date_banner_background_black">#212121</color>
 
     <!-- Tablet specific colors -->
-    <color name="divider_select_calendars_black">#5C5C5C</color>
 
     <!--
         Dark Color Theme
     -->
 
     <!-- Dark Color SimpleWeekView -->
-    <color name="bg_dark">#141414</color>
+    <color name="bg_dark">@color/escale_surface</color>
     <color name="fg_dark_primary">#deffffff</color>
     <color name="fg_dark_secondary">#99ffffff</color>
-    <color name="app_bar_dark">@color/bg_dark</color>
+    <color name="app_bar_dark">@color/app_bar</color>
 
-    <color name="grid_line_dark">#FF6A6A6A</color>
+    <color name="grid_line_dark">@color/escale_outline_variant</color>
 
-    <color name="month_bgcolor_dark">@color/bg_dark</color>
-    <color name="month_selected_week_bgcolor_dark">#FFDDDDDD</color>
+    <color name="month_bgcolor_dark">@color/month_bgcolor</color>
+    <color name="month_selected_week_bgcolor_dark">@color/month_selected_week_bgcolor</color>
     <color name="month_mini_day_number_dark">#FF000000</color>
-    <color name="month_other_month_day_number_dark">#ff939497</color>
-    <color name="month_grid_lines_dark">@color/grid_line_dark</color>
+    <color name="month_other_month_day_number_dark">@color/month_other_month_day_number</color>
+    <color name="month_grid_lines_dark">@color/month_grid_lines</color>
     <color name="mini_month_today_outline_color_dark">@color/bg_dark</color>
-    <color name="month_week_num_color_dark">@color/colorPrimary</color>
+    <color name="month_week_num_color_dark">@color/month_week_num_color</color>
 
     <!-- Dark Color DayView -->
     <color name="week_today_dark">#90caf9</color>
     <color name="week_saturday_dark">#fafafa</color>
     <color name="week_sunday_dark">#fafafa</color>
-    <color name="calendar_date_banner_text_color_dark">#b2ffffff</color>
-    <color name="calendar_future_bg_color_dark">@color/bg_dark</color>
-    <color name="calendar_hour_background_dark">@color/bg_dark</color>
-    <color name="calendar_hour_label_dark">#b2ffffff</color>
+    <color name="calendar_date_banner_text_color_dark">@color/calendar_date_banner_text_color</color>
+    <color name="calendar_future_bg_color_dark">@color/calendar_future_bg_color</color>
+    <color name="calendar_hour_background_dark">@color/calendar_hour_background</color>
+    <color name="calendar_hour_label_dark">@color/calendar_hour_label</color>
     <color name="calendar_grid_area_selected_dark">#e633b5e5</color>
-    <color name="calendar_grid_line_inner_horizontal_color_dark">@color/grid_line_dark</color>
-    <color name="calendar_grid_line_inner_vertical_color_dark">@color/grid_line_dark</color>
-    <color name="calendar_grid_line_highlight_color_dark">#ff707070</color>
+    <color name="calendar_grid_line_inner_horizontal_color_dark">@color/calendar_grid_line_inner_horizontal_color</color>
+    <color name="calendar_grid_line_inner_vertical_color_dark">@color/calendar_grid_line_inner_vertical_color</color>
+    <color name="calendar_grid_line_highlight_color_dark">@color/calendar_grid_line_highlight_color</color>
     <color name="pressed_dark">#330066ff</color>
     <color name="day_event_clicked_background_color_dark">#8033B5E5</color>
     <color name="calendar_event_text_color_dark">#ffFFFFFF</color>
-    <color name="month_event_other_color_dark">#FF666666</color>
+    <color name="month_event_other_color_dark">@color/month_event_other_color</color>
     <color name="staggered_event_shadow_color_dark">#f0141414</color>
 
     <!-- Dark Color MonthView -->
-    <color name="month_day_number_dark">#ffffff</color>
-    <color name="month_day_number_other_dark">#616161</color>
+    <color name="month_day_number_dark">@color/month_day_number</color>
+    <color name="month_day_number_other_dark">@color/month_day_number_other</color>
     <color name="month_today_number_dark">#ffffff</color>
-    <color name="month_widget_today_bg_dark">#FF5C6BC0</color>
-    <color name="month_widget_today_text_dark">#FFFFFFFF</color>
-    <color name="month_event_color_dark">#ffffff</color>
-    <color name="month_event_extra_color_dark">#ffffff</color>
+    <color name="month_widget_today_bg_dark">@color/month_widget_today_bg</color>
+    <color name="month_widget_today_text_dark">@color/month_widget_today_text</color>
+    <color name="month_event_color_dark">@color/month_event_color</color>
+    <color name="month_event_extra_color_dark">@color/month_event_extra_color</color>
     <color name="month_event_extra_other_color_dark">#000000</color>
     <color name="month_today_bgcolor_dark">#6efffffa</color>
-    <color name="month_focus_month_bgcolor_dark">#212121</color>
-    <color name="month_other_bgcolor_dark">#000000</color>
+    <color name="month_focus_month_bgcolor_dark">@color/month_focus_month_bgcolor</color>
+    <color name="month_other_bgcolor_dark">@color/month_other_bgcolor</color>
     <color name="today_highlight_color_dark">#0033b5e5</color>
     <color name="day_clicked_background_color_dark">#FF33B5E5</color>
-    <color name="month_day_names_color_dark">#ffffff</color>
+    <color name="month_day_names_color_dark">@color/month_day_names_color</color>
     <color name="month_saturday_dark">#f5f5f5</color>
     <color name="month_sunday_dark">#f5f5f5</color>
 
     <!-- Dark Color AgendaView -->
     <color name="agenda_item_declined_color_dark">#616161</color>
     <color name="agenda_item_where_declined_text_color_dark">#7fffffff</color>
-    <color name="agenda_general_background_color_dark">@color/bg_dark</color>
-    <color name="agenda_item_standard_color_dark">#ffffff</color>
-    <color name="agenda_item_where_text_color_dark">#f5f5f5</color>
-    <color name="agenda_day_item_text_color_dark">#e0e0e0</color>
+    <color name="agenda_general_background_color_dark">@color/agenda_general_background_color</color>
+    <color name="agenda_item_standard_color_dark">@color/agenda_item_standard_color</color>
+    <color name="agenda_item_where_text_color_dark">@color/agenda_item_where_text_color</color>
+    <color name="agenda_day_item_text_color_dark">@color/agenda_day_item_text_color</color>
 
     <!-- Dark Color EventView -->
-    <color name="edit_event_color_dark">@color/bg_dark</color>
+    <color name="edit_event_color_dark">@color/edit_event_color</color>
 
     <!-- Dark Color EditEvent -->
-    <color name="edit_event_small_dark">#f5f5f5</color>
-    <color name="spinner_button_color_dark">#f5f5f5</color>
-    <color name="spinner_privacy_popupBackground_dark">#303030</color>
+    <color name="edit_event_small_dark">@color/edit_event_small</color>
+    <color name="spinner_button_color_dark">@color/escale_on_surface</color>
+    <color name="spinner_privacy_popupBackground_dark">@color/spinner_privacy_popupBackground</color>
 
     <!-- Recurrencepicker -->
-    <color name="recurrence_picker_background_dark">#303030</color>
-    <color name="recurrence_picker_background_up_dark">#212121</color>
+    <color name="recurrence_picker_background_dark">@color/recurrence_picker_background</color>
+    <color name="recurrence_picker_background_up_dark">@color/escale_surface_container</color>
     <color name="recurrence_bubble_text_normal_dark">#ff737373</color>
     <color name="recurrence_done_dark">#ffffff</color>
 
     <!-- Create event colors -->
-    <color name="create_event_date_color_dark">#ffffff</color>
-    <color name="calendar_owner_text_color_dark">#bdbdbd</color>
+    <color name="create_event_date_color_dark">@color/create_event_date_color</color>
+    <color name="calendar_owner_text_color_dark">@color/calendar_owner_text_color</color>
 
     <!-- Event info colors -->
     <color name="event_info_headline_color_dark">#FFFFFFFF</color>
     <color name="event_info_headline_transparent_color_dark">#B3FFFFFF</color>
     <color name="event_info_headline_link_color_dark">#FFFFFFFF</color>
     <color name="event_info_organizer_color_dark">#DEFFFFFF</color>
-    <color name="event_info_description_color_dark">#bdbdbd</color>
-    <color name="event_info_body_color_dark">#bdbdbd</color>
-    <color name="event_info_label_color_dark">#ffffff</color>
-    <color name="event_info_label_background_color_dark">#FFDDDDDD</color>
+    <color name="event_info_description_color_dark">@color/event_info_description_color</color>
+    <color name="event_info_body_color_dark">@color/event_info_body_color</color>
+    <color name="event_info_label_color_dark">@color/event_info_label_color</color>
+    <color name="event_info_label_background_color_dark">@color/event_info_label_background_color</color>
 
     <!-- calendar_sync_item colors -->
-    <color name="calendar_visible_dark">#ffffff</color>
-    <color name="calendar_hidden_dark">#757575</color>
-    <color name="calendar_secondary_visible_dark">#ffffff</color>
-    <color name="calendar_secondary_hidden_dark">#757575</color>
-    <color name="calendar_item_disabled_dark">#61ffffff</color>
+    <color name="calendar_visible_dark">@color/calendar_visible</color>
+    <color name="calendar_hidden_dark">@color/calendar_hidden</color>
+    <color name="calendar_secondary_visible_dark">@color/calendar_secondary_visible</color>
+    <color name="calendar_secondary_hidden_dark">@color/calendar_secondary_hidden</color>
+    <color name="calendar_item_disabled_dark">@color/calendar_item_disabled</color>
 
     <!-- timezone_GMT_background_color -->
-    <color name="calendar_date_banner_background_dark">#212121</color>
+    <color name="calendar_date_banner_background_dark">@color/calendar_date_banner_background</color>
 
     <!-- Tablet specific colors -->
-    <color name="divider_select_calendars_dark">#5C5C5C</color>
+    <color name="divider_select_calendars_dark">@color/divider_select_calendars</color>
 
     <!-- End Dark Color Theme -->
 

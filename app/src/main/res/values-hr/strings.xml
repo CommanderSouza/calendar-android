@@ -256,7 +256,6 @@
     <string name="preferences_theme">Tema</string>
     <string name="preferences_light_theme">Svijetla</string>
     <string name="preferences_dark_theme">Tamna</string>
-    <string name="preferences_black_theme">Crna</string>
     <string name="preferences_color">Osnovna boja</string>
     <string name="preferences_color_pick">Osnovna boja</string>
     <string name="preferences_days_per_week_title">Broj dana u tjednu</string>
@@ -349,7 +348,6 @@
     <string name="preferences_system_theme">Standardna tema sustava</string>
     <string name="preferences_list_add_remote_etesync">Dodaj EteSync kalendar</string>
     <string name="preferences_list_add_remote">Dodaj CalDAV kalendar</string>
-    <string name="preferences_pure_black_night_mode">Crni noćni modus</string>
     <string name="no_reminder_label">Ništa</string>
     <plurals name="Nweeks">
         <item quantity="one">1 tjedan</item>

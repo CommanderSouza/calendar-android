@@ -278,7 +278,6 @@
     <string name="snooze_delay_dialog_title">Intervalo de tiempo</string>
     <string name="preferences_default_snooze_delay_title">Intervalo entre recordatorios</string>
     <string name="preferences_default_snooze_delay_dialog">Intervalo entre recordatorios por defecto</string>
-    <string name="preferences_black_theme">Negro</string>
     <string name="preferences_color">Color primario</string>
     <string name="preferences_color_pick">Color primario</string>
     <string name="preferences_default_event_duration_title">Duración por defecto del evento</string>
@@ -347,7 +346,6 @@
     <string name="preferences_system_theme">Sistema por defecto</string>
     <string name="preferences_list_add_remote_etesync">Añadir calendario EteSync</string>
     <string name="preferences_list_add_remote">Añadir calendario CalDAV</string>
-    <string name="preferences_pure_black_night_mode">Modo noche negro puro</string>
     <string name="no_reminder_label">Ninguno</string>
     <plurals name="Nweeks">
         <item quantity="one">1 semana</item>

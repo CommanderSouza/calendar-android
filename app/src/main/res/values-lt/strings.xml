@@ -333,10 +333,8 @@
     <string name="display_time">Rodymo laikas</string>
     <string name="display_options">Rodymo parinktys</string>
     <string name="default_start_title">Numatytasis vaizdas</string>
-    <string name="preferences_pure_black_night_mode">Visiška juoda - nakties režimas</string>
     <string name="preferences_color_pick">Pagrindinė spalva</string>
     <string name="preferences_color">Pagrindinė spalva</string>
-    <string name="preferences_black_theme">Juoda</string>
     <string name="preferences_dark_theme">Tamsi</string>
     <string name="preferences_light_theme">Šviesi</string>
     <string name="preferences_system_theme">Sistemos numatyta</string>

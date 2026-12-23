@@ -272,7 +272,6 @@
     <string name="no_map">Nessun\'app di mappe installata</string>
     <string name="preferences_month_view_portrait">Vista mese (Verticale)</string>
     <string name="preferences_month_view_landscape">Vista mese (Orizzontale)</string>
-    <string name="preferences_black_theme">Nero</string>
     <string name="preferences_color">Colore principale</string>
     <string name="preferences_color_pick">Colore principale</string>
     <string name="default_start_title">Vista predefinita</string>
@@ -349,7 +348,6 @@
     <string name="preferences_system_theme">Predefinito del sistema</string>
     <string name="preferences_list_add_remote_etesync">Aggiungi un calendario EteSync</string>
     <string name="preferences_list_add_remote">Aggiungi calendario CalDAV</string>
-    <string name="preferences_pure_black_night_mode">Modalità notte nera pura</string>
     <string name="no_reminder_label">Nessuno</string>
     <string name="foreground_notification_title">Pianificazione nuovi promemoria…</string>
     <string name="after_start_of_event">dopo l\'inizio dell\'evento</string>

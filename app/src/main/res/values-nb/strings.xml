@@ -243,7 +243,6 @@
     <string name="visibility_default">Standard</string>
     <string name="visibility_private">Privat</string>
     <string name="visibility_public">Offentlig</string>
-    <string name="preferences_black_theme">Svart</string>
     <string name="preferences_color">Primærfarge</string>
     <string name="preferences_color_pick">Hovedfarge</string>
     <string name="preferences_default_event_duration_title">Forvalgt aktivitetsvarighet</string>
@@ -333,7 +332,6 @@
     <string name="three_days">3 dager</string>
     <string name="two_days">2 dager</string>
     <string name="preferences_system_theme">Systemforvalg</string>
-    <string name="preferences_pure_black_night_mode">Beksvart nattmodus</string>
     <string name="no_reminder_label">Ingen</string>
     <string name="after_start_of_event">etter aktivitetsstart</string>
     <string name="preferences_real_event_colors">Bruk virkelige aktivitetsfarger</string>

@@ -188,7 +188,6 @@
     <string name="preferences_theme">Thema</string>
     <string name="preferences_light_theme">Golau</string>
     <string name="preferences_dark_theme">Tywyll</string>
-    <string name="preferences_black_theme">Du</string>
     <string name="preferences_color">Prif Liw</string>
     <string name="preferences_color_pick">Prif Liw</string>
     <string name="preferences_reminder_title">Hysbysiadau a nodiadau atgoffa</string>
@@ -371,7 +370,6 @@
     <string name="duplicate_label">Dyblygu</string>
     <string name="preferences_system_theme">Rhagosodiad system</string>
     <string name="preferences_real_event_colors">Defnyddiwch liwiau digwyddiadau go iawn</string>
-    <string name="preferences_pure_black_night_mode">Modd nos ddu pur</string>
     <string name="authors">Awduron</string>
     <string name="changelog">Newidiadau</string>
     <string name="license">Trwydded</string>

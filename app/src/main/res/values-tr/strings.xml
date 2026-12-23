@@ -240,7 +240,6 @@
     <string name="preferences_theme">Tema</string>
     <string name="preferences_light_theme">Açık</string>
     <string name="preferences_dark_theme">Koyu</string>
-    <string name="preferences_black_theme">Siyah</string>
     <string name="preferences_color">Birincil renk</string>
     <string name="preferences_color_pick">Birincil renk</string>
     <string name="preferences_days_per_week_title">Haftalık günler</string>
@@ -333,7 +332,6 @@
     <string name="preferences_system_theme">Sistem öntanımlı değeri</string>
     <string name="preferences_list_add_remote_etesync">EteSync takvimi ekle</string>
     <string name="preferences_list_add_remote">CalDAV takvimi ekle</string>
-    <string name="preferences_pure_black_night_mode">Saf siyah gece modu</string>
     <string name="no_reminder_label">Yok</string>
     <plurals name="Nweeks">
         <item quantity="one">1 hafta</item>

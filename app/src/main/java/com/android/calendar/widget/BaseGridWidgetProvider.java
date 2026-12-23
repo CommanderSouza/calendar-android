@@ -239,7 +239,7 @@ abstract class BaseGridWidgetProvider extends AppWidgetProvider {
         int firstDayOfWeek = Utils.getFirstDayOfWeekAsCalendar(context);
         String[] dowLabels = Utils.getDayOfWeekLabels(firstDayOfWeek);
 
-        int headerColor = DynamicThemeKt.getColorId(DynamicThemeKt.getPrimaryColor(context));
+        int headerColor = R.color.escale_primary;
         int backgroundColor = DynamicThemeKt.getWidgetBackgroundStyle(context);
         int dowTextColor = DynamicThemeKt.getColor(context, "month_day_names_color");
 

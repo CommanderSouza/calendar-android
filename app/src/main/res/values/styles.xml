@@ -25,9 +25,9 @@
     </style>
 
     <style name="Base.CalendarAppThemeWithActionBar" parent="Theme.AppCompat.Light.DarkActionBar">
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorPrimary">@color/escale_primary</item>
+        <item name="colorPrimaryDark">@color/escale_surface</item>
+        <item name="colorAccent">@color/escale_primary</item>
     </style>
 
     <style name="Widget.CalendarAppTheme.ActionBar" parent="Widget.AppCompat.ActionBar">
@@ -132,24 +132,6 @@
     <style name="TextAppearance.Date_Range_Title">
         <item name="android:textSize">18sp</item>
         <item name="android:textColor">@color/calendar_date_range_color</item>
-    </style>
-
-    <style name="CalendarTheme.WithoutActionBar" parent="CalendarAppThemeLightTeal">
-        <item name="android:endYear">2036</item>
-        <item name="android:startYear">1970</item>
-        <item name="android:windowBackground">@color/bg_black</item>
-    </style>
-
-    <style name="CalendarTheme.WithActionBar" parent="CalendarAppThemeWithActionBar">
-        <item name="android:endYear">2036</item>
-        <item name="android:startYear">1970</item>
-    </style>
-
-
-    <style name="CalendarTheme.WithActionBarWallpaper" parent="CalendarTheme.WithoutActionBar">
-        <item name="android:windowBackground">@android:color/transparent</item>
-        <item name="android:colorBackgroundCacheHint">@null</item>
-        <item name="android:windowShowWallpaper">true</item>
     </style>
 
 

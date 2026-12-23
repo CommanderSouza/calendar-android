@@ -246,7 +246,6 @@
     <string name="preferences_theme">Tema</string>
     <string name="preferences_light_theme">Ljust</string>
     <string name="preferences_dark_theme">Mörkt</string>
-    <string name="preferences_black_theme">Svart</string>
     <string name="preferences_color">Primär färg</string>
     <string name="preferences_color_pick">Primär färg</string>
     <string name="preferences_days_per_week_title">Dagar per vecka</string>
@@ -329,7 +328,6 @@
     <string name="license">Licens</string>
     <string name="changelog">Ändringslogg</string>
     <string name="authors">Författare</string>
-    <string name="preferences_pure_black_night_mode">Rent svart natt-läge</string>
     <string name="foreground_notification_title">Schemalägger nya påminnelser…</string>
     <string name="after_start_of_event">efter att händelsen har startat</string>
     <plurals name="Nweeks">

@@ -227,7 +227,7 @@ public class CalendarAppWidgetProvider extends AppWidgetProvider {
             views.setTextViewText(R.id.date, date);
 
             // Set widget header background based on chosen primary app color
-            int headerColor = DynamicThemeKt.getColorId(DynamicThemeKt.getPrimaryColor(context));
+            int headerColor = R.color.escale_primary;
             views.setInt(R.id.header, "setBackgroundResource", headerColor);
 
             // Set widget background color based on chosen app theme

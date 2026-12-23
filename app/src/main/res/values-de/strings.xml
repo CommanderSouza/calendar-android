@@ -259,7 +259,6 @@
     <string name="rsvp_declined">Abgelehnt.</string>
     <string name="rsvp_tentative">Vielleicht.</string>
     <string name="preferences_issues">Fehler melden</string>
-    <string name="preferences_black_theme">Schwarz</string>
     <string name="visibility_default">Standard</string>
     <string name="visibility_private">Privat</string>
     <string name="visibility_public">Öffentlich</string>
@@ -335,7 +334,6 @@
     <string name="preferences_system_theme">Systemstandard</string>
     <string name="preferences_list_add_remote_etesync">EteSync-Kalender hinzufügen</string>
     <string name="preferences_list_add_remote">CalDAV-Kalender hinzufügen</string>
-    <string name="preferences_pure_black_night_mode">Rein schwarzer Nachtmodus</string>
     <string name="no_reminder_label">Keine</string>
     <string name="foreground_notification_title">Neue Erinnerungen planen…</string>
     <string name="after_start_of_event">nach Terminbeginn</string>

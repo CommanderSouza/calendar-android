@@ -319,7 +319,6 @@
     <string name="default_start_title">Προεπιλεγμένη προβολή</string>
     <string name="preferences_color_pick">Βασικό χρώμα</string>
     <string name="preferences_color">Βασικό Χρώμα</string>
-    <string name="preferences_black_theme">Μαύρο</string>
     <string name="preferences_dark_theme">Σκοτεινό</string>
     <string name="preferences_light_theme">Ανοιχτό</string>
     <string name="preferences_system_theme">Προεπιλογή συστήματος</string>
@@ -351,7 +350,6 @@
     <string name="preferences_do_not_check_battery_optimization">Μην ελέγχετε τη βελτιστοποίηση της μπαταρίας</string>
     <string name="preferences_manage_notifications">Διαχείριση ειδοποιήσεων</string>
     <string name="no_calendars_found">Προτού μπορέσετε να προσθέσετε ένα συμβάν, πρέπει να προσθέσετε τουλάχιστον ένα ημερολόγιο στη συσκευή σας.</string>
-    <string name="preferences_pure_black_night_mode">Καθαρή μαύρη νυχτερινή λειτουργία</string>
     <string name="calendars">Ημερολόγια</string>
     <string name="discard_event_changes">Θέλετε να απορρίψετε τις αλλαγές;</string>
     <string name="discard">Απόρριψη</string>

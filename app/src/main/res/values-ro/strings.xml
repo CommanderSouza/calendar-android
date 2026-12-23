@@ -252,7 +252,6 @@
     <string name="no_reminder_label">Niciunul</string>
     <string name="view_settings">Vezi setările</string>
     <string name="rsvp_tentative">Răspunse cu poate.</string>
-    <string name="preferences_pure_black_night_mode">Mod de noapte cu negru pur</string>
     <string name="share_label">Partajare</string>
     <string name="preferences_color_pick">Culoare principală</string>
     <string name="foreground_notification_channel_name">Sarcini de fundal</string>
@@ -273,7 +272,6 @@
     <string name="preferences_system_theme">Setările implicite ale sistemului</string>
     <string name="preferences_light_theme">Luminoasă</string>
     <string name="preferences_dark_theme">Întunecată</string>
-    <string name="preferences_black_theme">Neagră</string>
     <string name="preferences_color">Culoare principală</string>
     <string name="default_start_title">Aspect implicit</string>
     <string name="display_options">Opţiuni ecran</string>

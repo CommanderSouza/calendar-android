@@ -262,7 +262,6 @@
     <string name="preferences_theme">Motív</string>
     <string name="preferences_light_theme">Svetlý</string>
     <string name="preferences_dark_theme">Tmavý</string>
-    <string name="preferences_black_theme">Čierny</string>
     <string name="preferences_color">Primárna farba</string>
     <string name="preferences_color_pick">Primárna farba</string>
     <string name="preferences_days_per_week_title">Dni v týždni</string>
@@ -324,7 +323,6 @@
     </plurals>
     <string name="duplicate_label">Duplikovať</string>
     <string name="preferences_system_theme">Predvolené systémom</string>
-    <string name="preferences_pure_black_night_mode">Čisto čierny nočný režim</string>
     <string name="changelog">Zoznam zmien</string>
     <string name="license">Licencia</string>
     <string name="four_days">4 dni</string>

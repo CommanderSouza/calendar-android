@@ -246,7 +246,6 @@
     <string name="preferences_theme">Tema</string>
     <string name="preferences_light_theme">Lys</string>
     <string name="preferences_dark_theme">Mørk</string>
-    <string name="preferences_black_theme">Sort</string>
     <string name="preferences_color">Primær farve</string>
     <string name="preferences_color_pick">Primær farve</string>
     <string name="preferences_days_per_week_title">Dage pr. uge</string>

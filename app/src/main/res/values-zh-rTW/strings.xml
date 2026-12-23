@@ -240,7 +240,6 @@
     <string name="hint_url">網址</string>
     <string name="display_location">顯示地點</string>
     <string name="preferences_dark_theme">暗色系</string>
-    <string name="preferences_black_theme">黑色系</string>
     <string name="default_start_title">預設檢視</string>
     <string name="preferences_light_theme">亮色系</string>
     <string name="duplicate_label">複製</string>
@@ -260,7 +259,6 @@
     <string name="visibility_confidential">機密</string>
     <string name="cal_export_event_title">匯出至 SD 卡</string>
     <string name="preferences_calendar_account">%1$s 帳戶</string>
-    <string name="preferences_pure_black_night_mode">純黑夜間模式</string>
     <string name="maximum_number_of_lines">事件的最大行數</string>
     <string name="user_rejected_calendar_write_permission">Calendar 需要日曆讀取和寫入權限才能正常運作。請再試一次。</string>
     <string name="four_days">4 天</string>

@@ -102,7 +102,6 @@
     <string name="new_event_dialog_label">Жаңа оқиға</string>
     <string name="new_event_dialog_option">Жаңа оқиға</string>
     <string name="preferences_title">Баптаулар</string>
-    <string name="preferences_black_theme">Қара</string>
     <string name="preferences_color_pick">Негізгі түс</string>
     <string name="display_location">Орынды көрсету</string>
     <string name="display_time">Уақытты көрсету</string>

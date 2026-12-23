@@ -246,7 +246,6 @@
     <string name="preferences_theme">Tema</string>
     <string name="preferences_light_theme">Clar</string>
     <string name="preferences_dark_theme">Fosc</string>
-    <string name="preferences_black_theme">Negre</string>
     <string name="preferences_color">Color primari</string>
     <string name="preferences_color_pick">Color primari</string>
     <string name="preferences_days_per_week_title">Dies per setmana</string>
@@ -331,7 +330,6 @@
     <string name="four_days">4 dies</string>
     <string name="three_days">3 dies</string>
     <string name="two_days">2 dies</string>
-    <string name="preferences_pure_black_night_mode">Mode negra nit pura</string>
     <string name="preferences_system_theme">Sistema</string>
     <string name="preferences_list_add_remote">Afegeix un calendari CalDAV</string>
     <string name="no_reminder_label">Cap</string>

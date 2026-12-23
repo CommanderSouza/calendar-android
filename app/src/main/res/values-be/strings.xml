@@ -273,7 +273,6 @@
     <string name="preferences_theme">Тэма</string>
     <string name="preferences_light_theme">Светлая</string>
     <string name="preferences_dark_theme">Цёмная</string>
-    <string name="preferences_black_theme">Чорная</string>
     <string name="preferences_color">Асноўны колер</string>
     <string name="preferences_color_pick">Асноўны колер</string>
     <string name="preferences_days_per_week_title">Дзён у тыдні</string>

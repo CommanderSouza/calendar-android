@@ -231,7 +231,7 @@ public class AlertReceiver extends BroadcastReceiver {
         notificationBuilder.setContentTitle(title);
         notificationBuilder.setContentText(summaryText);
         notificationBuilder.setSmallIcon(R.drawable.stat_notify_calendar_events);
-        int color = DynamicThemeKt.getColorId(DynamicThemeKt.getPrimaryColor(context));
+        int color = R.color.escale_primary;
         notificationBuilder.setColor(ContextCompat.getColor(context, color));
         notificationBuilder.setContentIntent(clickIntent);
         notificationBuilder.setDeleteIntent(deleteIntent);

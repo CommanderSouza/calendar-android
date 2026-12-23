@@ -52,7 +52,6 @@ import com.android.calendar.CalendarUtils
 import com.android.calendar.Utils
 import com.android.calendar.alerts.AlertReceiver
 import com.android.calendar.event.EventViewUtils
-import com.android.calendar.theme.isSystemInDarkTheme
 import com.android.calendar.timezonepicker.TimeZoneInfo
 import com.android.calendar.timezonepicker.TimeZonePickerDialog
 import com.android.calendar.timezonepicker.TimeZonePickerUtils
@@ -65,7 +64,6 @@ class GeneralPreferences : PreferenceFragmentCompat(),
 
     private lateinit var themePref: ListPreference
     private lateinit var realEventColors: SwitchPreference
-    private lateinit var pureBlackNightModePref: SwitchPreference
     private lateinit var doNotCheckBatteryOptimizationPref: SwitchPreference
     private lateinit var defaultStartPref: ListPreference
     private lateinit var hideDeclinedPref: SwitchPreference
@@ -110,7 +108,6 @@ class GeneralPreferences : PreferenceFragmentCompat(),
 
         themePref = preferenceScreen.findPreference(KEY_THEME_PREF)!!
         realEventColors = preferenceScreen.findPreference(KEY_REAL_EVENT_COLORS)!!
-        pureBlackNightModePref = preferenceScreen.findPreference(KEY_PURE_BLACK_NIGHT_MODE)!!
         doNotCheckBatteryOptimizationPref = preferenceScreen.findPreference(KEY_DO_NOT_CHECK_BATTERY_OPTIMIZATION)!!
         defaultStartPref = preferenceScreen.findPreference(KEY_DEFAULT_START)!!
         hideDeclinedPref = preferenceScreen.findPreference(KEY_HIDE_DECLINED)!!
@@ -150,10 +147,6 @@ class GeneralPreferences : PreferenceFragmentCompat(),
 
             val ringtoneDisplayString = getRingtoneTitleFromUri(requireActivity(), ringtoneUriString)
             ringtonePref.summary = ringtoneDisplayString ?: ""
-        }
-
-        if (themePref.value == "system" && !isSystemInDarkTheme(requireActivity()) || themePref.value == "light") {
-            preferenceScreen.removePreferenceRecursively(KEY_PURE_BLACK_NIGHT_MODE)
         }
 
         buildWeekStartEntries()
@@ -222,7 +215,6 @@ class GeneralPreferences : PreferenceFragmentCompat(),
      */
     private fun setPreferenceListeners(listener: Preference.OnPreferenceChangeListener) {
         themePref.onPreferenceChangeListener = listener
-        pureBlackNightModePref.onPreferenceChangeListener = listener
         doNotCheckBatteryOptimizationPref.onPreferenceChangeListener = listener
         defaultStartPref.onPreferenceChangeListener = listener
         hideDeclinedPref.onPreferenceChangeListener = listener
@@ -265,12 +257,6 @@ class GeneralPreferences : PreferenceFragmentCompat(),
             KEY_THEME_PREF -> {
                 Utils.sendUpdateWidgetIntent(a)
                 a.recreate()
-            }
-            KEY_PURE_BLACK_NIGHT_MODE -> {
-                if (themePref.value == "system" && isSystemInDarkTheme(a) || themePref.value == "dark") {
-                    Utils.sendUpdateWidgetIntent(a)
-                    a.recreate()
-                }
             }
             KEY_REAL_EVENT_COLORS -> {
                 Utils.sendUpdateWidgetIntent(a)
@@ -513,7 +499,6 @@ class GeneralPreferences : PreferenceFragmentCompat(),
         /** Show buttons to switch between the day, week and month views in the toolbar */
         const val KEY_VIEW_SWITCH_BUTTONS = "pref_view_switch_buttons"
         const val KEY_DO_NOT_CHECK_BATTERY_OPTIMIZATION = "pref_do_not_check_battery_optimization"
-        const val KEY_PURE_BLACK_NIGHT_MODE = "pref_pure_black_night_mode"
         const val KEY_DEFAULT_START = "preferences_default_start"
         const val KEY_HIDE_DECLINED = "preferences_hide_declined"
         const val KEY_STAGGERED_DISPLAY = "preferences_staggered_display"

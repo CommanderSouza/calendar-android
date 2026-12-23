@@ -16,19 +16,65 @@
 
 package com.android.calendar;
 
+import android.app.Activity;
 import android.app.Application;
+import android.os.Bundle;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 
 import com.android.calendar.settings.GeneralPreferences;
 import com.android.calendar.settings.ViewDetailsPreferences;
 
-public class CalendarApplication extends Application {
+import java.util.Map;
+import java.util.WeakHashMap;
+
+import local.escale.theme.EscaleLook;
+import local.escale.theme.EscaleLookReceiver;
+
+public class CalendarApplication extends Application implements EscaleLookReceiver.Listener {
+
+    /** What each open screen was drawn with, to redraw it when Escale's look changes. */
+    private final Map<Activity, EscaleLook.Look> mDrawnWith = new WeakHashMap<>();
     private int mCurrentNightMode;
 
     @Override
     public void onCreate() {
         super.onCreate();
+        EscaleLook.INSTANCE.apply(this, getResources());
+        registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
+            @Override
+            public void onActivityPreCreated(Activity activity, Bundle savedInstanceState) {
+                // Before the screen makes its theme and views.
+                EscaleLook.INSTANCE.apply(activity, activity.getResources());
+                mDrawnWith.put(activity, EscaleLook.INSTANCE.getLook());
+            }
+
+            @Override
+            public void onActivityResumed(Activity activity) {
+                // Recreates the screen when Escale's look is not the one it was drawn with.
+                EscaleLook.INSTANCE.refresh(activity, mDrawnWith.get(activity));
+            }
+
+            @Override
+            public void onActivityCreated(Activity activity, Bundle savedInstanceState) {}
+
+            @Override
+            public void onActivityStarted(Activity activity) {}
+
+            @Override
+            public void onActivityPaused(Activity activity) {}
+
+            @Override
+            public void onActivityStopped(Activity activity) {}
+
+            @Override
+            public void onActivitySaveInstanceState(Activity activity, Bundle outState) {}
+
+            @Override
+            public void onActivityDestroyed(Activity activity) {
+                mDrawnWith.remove(activity);
+            }
+        });
         mCurrentNightMode = getResources().getConfiguration().uiMode
                 & Configuration.UI_MODE_NIGHT_MASK;
 
@@ -59,10 +105,16 @@ public class CalendarApplication extends Application {
     @Override
     public void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
+        EscaleLook.INSTANCE.apply(this, getResources());
         int newNightMode = newConfig.uiMode & Configuration.UI_MODE_NIGHT_MASK;
         if (newNightMode != mCurrentNightMode) {
             mCurrentNightMode = newNightMode;
             Utils.sendUpdateWidgetIntent(this);
         }
+    }
+
+    @Override
+    public void onEscaleLookChanged() {
+        Utils.sendUpdateWidgetIntent(this);
     }
 }

@@ -241,7 +241,6 @@
     <string name="preferences_theme">Тема</string>
     <string name="preferences_light_theme">Светла</string>
     <string name="preferences_dark_theme">Тамна</string>
-    <string name="preferences_black_theme">Црна</string>
     <string name="preferences_color">Примарна Боја</string>
     <string name="preferences_color_pick">Примарна боја</string>
     <string name="share_label">Подели</string>

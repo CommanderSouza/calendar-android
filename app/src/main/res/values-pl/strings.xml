@@ -274,7 +274,6 @@
     <string name="preferences_theme">Motyw</string>
     <string name="preferences_light_theme">Jasny</string>
     <string name="preferences_dark_theme">Ciemny</string>
-    <string name="preferences_black_theme">Czarny</string>
     <string name="preferences_color">Kolor podstawowy</string>
     <string name="preferences_color_pick">Kolor podstawowy</string>
     <string name="preferences_days_per_week_title">Dni w tygodniu</string>
@@ -329,7 +328,6 @@
     <string name="preferences_calendar_info_category">Informacje o kalendarzu</string>
     <string name="preferences_calendar_configure_account">Skonfiguruj kalendarz w %1$s</string>
     <string name="preferences_calendar_account">%1$s konto</string>
-    <string name="preferences_pure_black_night_mode">Tryb nocny czystej czerni</string>
     <string name="six_days">6 dni</string>
     <string name="five_days">5 dni</string>
     <string name="four_days">4 dni</string>

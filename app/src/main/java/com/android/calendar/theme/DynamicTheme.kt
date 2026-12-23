@@ -15,24 +15,14 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import com.android.calendar.Utils
 import com.android.calendar.theme.ThemeUtils.getSuffix
-import com.android.calendar.theme.ThemeUtils.isPureBlackModeEnabled
 import com.android.calendar.theme.model.Theme
 import ws.xsoh.etar.R
-
-private const val TEAL: String = "teal"
-private const val MONET: String = "monet"
 
 fun AppCompatActivity.applyTheme() {
     val selectedTheme = ThemeUtils.getTheme(this)
 
     val uiModeManager = getSystemService(Context.UI_MODE_SERVICE) as UiModeManager
-
-    // Handle black theme/mode
-    if (selectedTheme == Theme.SYSTEM && isPureBlackModeEnabled && isSystemInDarkTheme(this) || selectedTheme == Theme.DARK && isPureBlackModeEnabled) {
-        theme.applyStyle(R.style.colorBackgroundBlack, true)
-    }
 
     // Setup edge to edge
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
@@ -99,48 +89,12 @@ fun getDialogStyle(context: Context): Int {
         }
 
         Theme.LIGHT -> return android.R.style.Theme_DeviceDefault_Light_Dialog
-        Theme.DARK, Theme.BLACK -> return android.R.style.Theme_DeviceDefault_Dialog
-        else -> throw UnsupportedOperationException("Unknown theme: " + theme)
+        Theme.DARK -> return android.R.style.Theme_DeviceDefault_Dialog
     }
 }
 
-fun getWidgetBackgroundStyle(context: Context): Int {
-    val theme = ThemeUtils.getTheme(context)
-    val pureBlack = context.isPureBlackModeEnabled
-    when (theme) {
-        Theme.SYSTEM -> if ((isSystemInDarkTheme(context))
-                ) {
-            if (pureBlack) {
-                return R.color.bg_black
-            } else {
-                return R.color.bg_dark
-            }
-        } else {
-            return R.color.background_color
-        }
-
-        Theme.LIGHT -> return R.color.background_color
-        Theme.DARK -> return R.color.bg_dark
-        Theme.BLACK -> return R.color.bg_black
-        else -> throw java.lang.UnsupportedOperationException("Unknown theme: " + theme)
-    }
-}
-
-fun getPrimaryColor(context: Context?): String {
-    if (Utils.isMonetAvailable(context)) {
-        return MONET
-    } else {
-        return TEAL
-    }
-}
-
-fun getColorId(name: String): Int {
-    return when (name) {
-        TEAL -> R.color.colorPrimary
-        MONET -> android.R.color.system_accent1_500
-        else -> throw java.lang.UnsupportedOperationException("Unknown color name : " + name)
-    }
-}
+/** The widget's background: Escale's surface, light or dark with the theme. */
+fun getWidgetBackgroundStyle(context: Context): Int = R.color.escale_surface_container
 
 fun getColor(context: Context, id: String?): Int {
     val suffix = getSuffix(context)

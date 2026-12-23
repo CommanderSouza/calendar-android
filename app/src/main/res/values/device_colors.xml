@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The device's own colours, used where Escale is not installed. -->
+<resources>
+    <color name="device_primary">@color/m3_sys_color_dynamic_light_primary</color>
+    <color name="device_on_primary">@color/m3_sys_color_dynamic_light_on_primary</color>
+    <color name="device_primary_container">@color/m3_sys_color_dynamic_light_primary_container</color>
+    <color name="device_on_primary_container">@color/m3_sys_color_dynamic_light_on_primary_container</color>
+    <color name="device_secondary">@color/m3_sys_color_dynamic_light_secondary</color>
+    <color name="device_on_secondary">@color/m3_sys_color_dynamic_light_on_secondary</color>
+    <color name="device_secondary_container">@color/m3_sys_color_dynamic_light_secondary_container</color>
+    <color name="device_on_secondary_container">@color/m3_sys_color_dynamic_light_on_secondary_container</color>
+    <color name="device_tertiary">@color/m3_sys_color_dynamic_light_tertiary</color>
+    <color name="device_on_tertiary">@color/m3_sys_color_dynamic_light_on_tertiary</color>
+    <color name="device_tertiary_container">@color/m3_sys_color_dynamic_light_tertiary_container</color>
+    <color name="device_on_tertiary_container">@color/m3_sys_color_dynamic_light_on_tertiary_container</color>
+    <color name="device_error">@color/m3_sys_color_dynamic_light_error</color>
+    <color name="device_on_error">@color/m3_sys_color_dynamic_light_on_error</color>
+    <color name="device_error_container">@color/m3_sys_color_dynamic_light_error_container</color>
+    <color name="device_on_error_container">@color/m3_sys_color_dynamic_light_on_error_container</color>
+    <color name="device_surface">@color/m3_sys_color_dynamic_light_surface</color>
+    <color name="device_on_surface">@color/m3_sys_color_dynamic_light_on_surface</color>
+    <color name="device_on_surface_variant">@color/m3_sys_color_dynamic_light_on_surface_variant</color>
+    <color name="device_outline">@color/m3_sys_color_dynamic_light_outline</color>
+    <color name="device_outline_variant">@color/m3_sys_color_dynamic_light_outline_variant</color>
+    <color name="device_inverse_surface">@color/m3_sys_color_dynamic_light_inverse_surface</color>
+    <color name="device_inverse_on_surface">@color/m3_sys_color_dynamic_light_inverse_on_surface</color>
+    <color name="device_inverse_primary">@color/m3_sys_color_dynamic_light_inverse_primary</color>
+    <color name="device_surface_dim">@color/m3_sys_color_dynamic_light_surface_dim</color>
+    <color name="device_surface_bright">@color/m3_sys_color_dynamic_light_surface_bright</color>
+    <color name="device_surface_container_lowest">@color/m3_sys_color_dynamic_light_surface_container_lowest</color>
+    <color name="device_surface_container_low">@color/m3_sys_color_dynamic_light_surface_container_low</color>
+    <color name="device_surface_container">@color/m3_sys_color_dynamic_light_surface_container</color>
+    <color name="device_surface_container_high">@color/m3_sys_color_dynamic_light_surface_container_high</color>
+    <color name="device_surface_container_highest">@color/m3_sys_color_dynamic_light_surface_container_highest</color>
+    <color name="device_surface_variant">@color/m3_sys_color_dynamic_light_surface_variant</color>
+    <color name="device_background">@color/m3_sys_color_dynamic_light_background</color>
+    <color name="device_on_background">@color/m3_sys_color_dynamic_light_on_background</color>
+</resources>

@@ -243,7 +243,6 @@
     <string name="preferences_month_view_landscape">Kuu vaate paigutus (horisontaalne)</string>
     <string name="preferences_light_theme">Hele</string>
     <string name="display_location">Kuva asukoht</string>
-    <string name="preferences_black_theme">Must</string>
     <string name="goto_date">Vali päev…</string>
     <string name="foreground_notification_channel_name">Taustaülesanded</string>
     <plurals name="Nweeks">
@@ -266,7 +265,6 @@
     <string name="preferences_theme">Teema</string>
     <string name="preferences_dark_theme">Tume</string>
     <string name="preferences_color">Peamine värv</string>
-    <string name="preferences_pure_black_night_mode">Süsimust öörežiim</string>
     <string name="default_start_title">Vaikevaade</string>
     <string name="display_options">Kuvamise valikud</string>
     <string name="display_time">Kuva kellaaeg</string>

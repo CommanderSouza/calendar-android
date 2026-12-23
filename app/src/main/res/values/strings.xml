@@ -464,7 +464,6 @@
     <string name="preferences_system_theme">System default</string>
     <string name="preferences_light_theme">Light</string>
     <string name="preferences_dark_theme">Dark</string>
-    <string name="preferences_black_theme">Black</string>
 
     <string name="preferences_color">Primary color</string>
     <string name="preferences_color_teal" translatable="false">Teal</string>
@@ -476,8 +475,6 @@
     <string name="preferences_color_pick">Primary color</string>
 
     <string name="preferences_real_event_colors">Use real event colors</string>
-
-    <string name="preferences_pure_black_night_mode">Pure black night mode</string>
 
     <!-- This is the title of a section in the Settings screen for settings
          related to reminders for calendar events -->
@@ -820,7 +817,7 @@
     <string name="offline_account_name">Offline Calendar</string>
     <string name="after_start_of_event">after start of event</string>
 
-    <string name="pref_theme_default" translatable="false">light</string>
+    <string name="pref_theme_default" translatable="false">system</string>
     <string name="preferences_do_not_check_battery_optimization">Don\'t check battery optimization</string>
     <string name="preferences_do_not_check_battery_optimization_summary">Use at your own risk! Notifications will no longer work, widget will no longer update and background services will crash. But you won\'t get asked again if you want to enable the background service.</string>
 

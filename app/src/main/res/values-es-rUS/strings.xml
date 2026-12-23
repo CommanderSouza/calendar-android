@@ -241,7 +241,6 @@
     <string name="preferences_theme">Tema</string>
     <string name="preferences_light_theme">Claro</string>
     <string name="preferences_dark_theme">Oscuro</string>
-    <string name="preferences_black_theme">Negro</string>
     <string name="preferences_color">Color primario</string>
     <string name="preferences_color_pick">Color primario</string>
     <string name="preferences_days_per_week_title">Días por semana</string>
@@ -259,7 +258,6 @@
     <string name="display_location">Mostrar ubicación</string>
     <string name="no_reminder_label">Ninguno</string>
     <string name="after_start_of_event">después del inicio del evento</string>
-    <string name="preferences_pure_black_night_mode">Modo noche negro puro</string>
     <string name="three_days">3 días</string>
     <string name="foreground_notification_channel_description">Se requieren notificaciones para la sincronización interna. Puede ocultar este canal de forma segura.</string>
     <string name="five_days">5 días</string>

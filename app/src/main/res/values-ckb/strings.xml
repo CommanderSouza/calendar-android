@@ -55,7 +55,6 @@
     <string name="preferences_title">ڕێکخستنەکان</string>
     <string name="preferences_light_theme">ڕۆشن</string>
     <string name="preferences_dark_theme">تاریک</string>
-    <string name="preferences_black_theme">ڕەش</string>
     <string name="preferences_color">ڕەنگی سەرەکی</string>
     <string name="preferences_color_pick">ڕەنگی سەرەکی</string>
     <string name="preferences_default_reminder_default">١٠</string>

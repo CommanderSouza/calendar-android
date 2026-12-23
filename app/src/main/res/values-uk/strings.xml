@@ -267,7 +267,6 @@
     <string name="preferences_theme">Тема</string>
     <string name="preferences_light_theme">Світла</string>
     <string name="preferences_dark_theme">Темна</string>
-    <string name="preferences_black_theme">Чорна</string>
     <string name="preferences_color">Основний колір</string>
     <string name="preferences_color_pick">Основний колір</string>
     <string name="preferences_days_per_week_title">Днів на тиждень</string>
@@ -359,7 +358,6 @@
     <string name="five_days">5 днів</string>
     <string name="four_days">4 дні</string>
     <string name="two_days">2 дні</string>
-    <string name="preferences_pure_black_night_mode">Чистий чорний нічний режим</string>
     <string name="preferences_system_theme">Системна</string>
     <string name="no_reminder_label">Немає</string>
     <plurals name="Nweeks">
