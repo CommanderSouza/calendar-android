@@ -242,11 +242,10 @@
     <string name="foreground_notification_channel_description">Απαιτείται να εμφανίζεται ειδοποίηση κατά τον συγχρονισμό.</string>
     <string name="foreground_notification_channel_name">Ειδοποίηση συγχρονισμού</string>
     <string name="changelog">Αλλαγές</string>
-    <string name="app_copyright">© 2015-<xliff:g>%1$s</xliff:g> The Etar Project. Τμήματα © 2005-<xliff:g>%1$s</xliff:g> The Android Open Source Project.</string>
     <string name="preferences_default_event_duration_title">Προεπιλεγμένη διάρκεια συμβάντος</string>
     <string name="maximum_number_of_lines">Μέγιστος αριθμός γραμμών συμβάντος</string>
     <string name="offline_account_name">Ημερολόγιο εκτός σύνδεσης</string>
-    <string name="preferences_menu_about">Σχετικά με το Etar</string>
+    <string name="preferences_menu_about">Σχετικά με το Calendar</string>
     <string name="preferences_list_add_offline_cancel">Ακύρωση</string>
     <string name="preferences_list_add_offline_name">Όνομα</string>
     <string name="preferences_list_add_offline_button">Προσθήκη ημερολογίου</string>
@@ -306,7 +305,7 @@
     <string name="two_days">2 ημέρες</string>
     <string name="visibility_confidential">Εμπιστευτικό</string>
     <string name="calendar_permission_not_granted">Τα δικαιώματα που απαιτούνται δεν έχουν παραχωρηθεί, ενεργοποιήστε τα από τις Ρυθμίσεις για να επεξεργαστείτε συμβάντα</string>
-    <string name="user_rejected_calendar_write_permission">Το ημερολόγιο Etar απαιτεί τα δικαιώματα ανάγνωσης και εγγραφής να λειτουργούν σωστά. Παρακαλώ προσπαθήστε ξανά.</string>
+    <string name="user_rejected_calendar_write_permission">Το ημερολόγιο Calendar απαιτεί τα δικαιώματα ανάγνωσης και εγγραφής να λειτουργούν σωστά. Παρακαλώ προσπαθήστε ξανά.</string>
     <string name="source_code">Πηγαίος κώδικας</string>
     <string name="preferences_issues">Αναφορά προβλημάτων</string>
     <string name="license">Άδεια χρήσης</string>

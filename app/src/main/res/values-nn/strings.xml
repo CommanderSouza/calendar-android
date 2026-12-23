@@ -135,7 +135,7 @@
     <string name="preferences_list_add_offline_button">Legg til kalender</string>
     <string name="preferences_list_add_offline_name">Namn</string>
     <string name="preferences_list_add_offline_cancel">Avbryt</string>
-    <string name="preferences_menu_about">Om Etar</string>
+    <string name="preferences_menu_about">Om Calendar</string>
     <string name="after_start_of_event">Etter hendebyrjing</string>
     <string name="when_label">Når</string>
     <string name="app_label">Kalender</string>
@@ -266,7 +266,6 @@
     <string name="preferences_use_home_tz_descrip">Vis kalendrar og hendetider i di eiga tidssone når du ferdast</string>
     <string name="preferences_show_week_num_title">Vis veketal</string>
     <string name="directory_searching_fmt">Søkjer i <xliff:g id="domain">%s</xliff:g> …</string>
-    <string name="app_copyright">© 2015-<xliff:g>%1$s</xliff:g> Etar Project. Portions © 2005-<xliff:g>%1$s</xliff:g> Android Open Source Project.</string>
     <string name="authors">Utgjevar</string>
     <string name="preferences_build_version">Utgåve</string>
     <string name="changelog">Brigdelogg</string>
@@ -274,7 +273,7 @@
         <item quantity="one">+1</item>
         <item quantity="other">+<xliff:g id="number">%d</xliff:g></item>
     </plurals>
-    <string name="user_rejected_calendar_write_permission">Etar krev tilgjenge til å lesa og rite kalender for å verke. Røyn att.</string>
+    <string name="user_rejected_calendar_write_permission">Calendar krev tilgjenge til å lesa og rite kalender for å verke. Røyn att.</string>
     <plurals name="recurrence_end_count">
         <item quantity="one">For <xliff:g id="event_count">%d</xliff:g> hende</item>
         <item quantity="other">For <xliff:g id="event_count">%d</xliff:g> hende</item>

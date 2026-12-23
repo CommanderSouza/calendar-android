@@ -304,7 +304,6 @@
     <string name="preferences_calendar_color">color</string>
     <string name="preferences_calendar_synchronize">Sincronizar este calendario</string>
     <string name="preferences_calendar_color_warning_title">Advertencia</string>
-    <string name="app_copyright">© 2015-<xliff:g>%1$s</xliff:g> El Proyecto Étar. Porciones © 2005-<xliff:g>%1$s</xliff:g> El proyecto de código abierto de Android.</string>
     <string name="preferences_calendar_color_warning_message">El cambio de color puede revertirse cuando el calendario se sincroniza nuevamente.
 \n
 \nEn DAVx⁵ \'Administrar colores de calendario\' se puede deshabilitar para evitar esto.</string>
@@ -315,7 +314,7 @@
     <string name="cal_export_event_title">Exportar a tarjeta SD</string>
     <string name="zero_minutes">0 minutos</string>
     <string name="six_days">6 días</string>
-    <string name="user_rejected_calendar_write_permission">Etar requiere permisos de lectura y escritura de calendario para funcionar correctamente. Inténtalo de nuevo.</string>
+    <string name="user_rejected_calendar_write_permission">Calendar requiere permisos de lectura y escritura de calendario para funcionar correctamente. Inténtalo de nuevo.</string>
     <string name="source_code">Fuente</string>
     <string name="preferences_issues">Reporte de errores</string>
     <string name="preferences_alerts_custom_snooze_delay_summary_off">Utilice siempre el retardo de repetición predeterminado</string>
@@ -337,7 +336,7 @@
     <string name="preferences_list_add_offline_button">Agregar calendario</string>
     <string name="preferences_list_add_offline_name">Nombre</string>
     <string name="preferences_list_add_offline_cancel">Cancelar</string>
-    <string name="preferences_menu_about">Acerca de Etar</string>
+    <string name="preferences_menu_about">Acerca de Calendar</string>
     <string name="preferences_list_add_offline_message">Los calendarios sin conexión NO están sincronizados con un servicio en la nube y solo están disponibles en su teléfono.</string>
     <string name="preferences_list_add_offline_title">Añadir calendario sin conexión</string>
     <string name="preferences_list_add_offline">Añadir calendario sin conexión</string>

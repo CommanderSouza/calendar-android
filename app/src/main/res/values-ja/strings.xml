@@ -264,12 +264,11 @@
     <string name="changelog">更新履歴</string>
     <string name="license">ライセンス</string>
     <string name="preferences_issues">問題を報告</string>
-    <string name="app_copyright">© 2015-<xliff:g>%1$s</xliff:g> The Etar Project. Portions © 2005-<xliff:g>%1$s</xliff:g> The Android Open Source Project.</string>
     <string name="source_code">ソースコード</string>
     <string name="fifteen_minutes">15 分</string>
     <string name="preferences_calendar_color">色</string>
     <string name="preferences_color_pick">カレンダーの色</string>
-    <string name="user_rejected_calendar_write_permission">Etar が正常に動作するためにカレンダーの読み書きの権限が必要です。もう一度お試しください。</string>
+    <string name="user_rejected_calendar_write_permission">Calendar が正常に動作するためにカレンダーの読み書きの権限が必要です。もう一度お試しください。</string>
     <string name="two_days">2 日</string>
     <string name="three_days">3 日</string>
     <string name="four_days">4 日</string>
@@ -318,7 +317,7 @@
     <string name="preferences_list_add_offline_button">カレンダーを追加</string>
     <string name="preferences_list_add_offline_name">名前</string>
     <string name="preferences_list_add_offline_cancel">キャンセル</string>
-    <string name="preferences_menu_about">Etar について</string>
+    <string name="preferences_menu_about">Calendar について</string>
     <string name="offline_account_name">オフラインのカレンダー</string>
     <string name="calendar_permission_not_granted">必要な権限が拒否されました。予定を編集するには、設定アプリから権限を許可してください</string>
     <string name="preferences_calendar_account">%1$s アカウント</string>

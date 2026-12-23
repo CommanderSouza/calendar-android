@@ -7,7 +7,7 @@
     <string name="preferences_calendar_delete_cancel">Болдырмау</string>
     <string name="preferences_calendar_delete_delete">Күнтізбені жою</string>
     <string name="preferences_list_add_offline_cancel">Болдырмау</string>
-    <string name="preferences_menu_about">Etar туралы</string>
+    <string name="preferences_menu_about">Calendar туралы</string>
     <string name="discard_label">Болдырмау</string>
     <string name="delete_label">Жою</string>
     <string name="edit_label">Өңдеу</string>
@@ -69,7 +69,6 @@
     <string name="app_label">Күнтізбе</string>
     <string name="license">Лицензия</string>
     <string name="authors">Авторлар</string>
-    <string name="app_copyright">© 2015-<xliff:g>%1$s</xliff:g> Etar жобасы. Ішінара © 2005-<xliff:g>%1$s</xliff:g> The Android Open Source Project.</string>
     <string name="preferences_show_week_num_title">Апта нөмірін көрсету</string>
     <string name="preferences_home_tz_title">Үй уақыт белдеуім</string>
     <string name="preferences_default_reminder_default">10</string>

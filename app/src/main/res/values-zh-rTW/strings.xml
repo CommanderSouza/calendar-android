@@ -262,8 +262,7 @@
     <string name="preferences_calendar_account">%1$s 帳戶</string>
     <string name="preferences_pure_black_night_mode">純黑夜間模式</string>
     <string name="maximum_number_of_lines">事件的最大行數</string>
-    <string name="app_copyright">© 2015-<xliff:g>%1$s</xliff:g> The Etar Project. Portions © 2005-<xliff:g>%1$s</xliff:g> The Android Open Source Project.</string>
-    <string name="user_rejected_calendar_write_permission">Etar 需要日曆讀取和寫入權限才能正常運作。請再試一次。</string>
+    <string name="user_rejected_calendar_write_permission">Calendar 需要日曆讀取和寫入權限才能正常運作。請再試一次。</string>
     <string name="four_days">4 天</string>
     <string name="five_days">5 天</string>
     <string name="six_days">6 天</string>
@@ -351,7 +350,7 @@
     <string name="preferences_list_add_offline_button">新增行事曆</string>
     <string name="preferences_list_add_offline_name">名稱</string>
     <string name="preferences_list_add_offline_cancel">取消</string>
-    <string name="preferences_menu_about">關於 Etar</string>
+    <string name="preferences_menu_about">關於 Calendar</string>
     <string name="offline_account_name">離線行事曆</string>
     <string name="preferences_do_not_check_battery_optimization">請勿啟用電池最佳化</string>
     <string name="preferences_do_not_check_battery_optimization_summary">自行承擔風險！通知將不再運作、桌面小工具將不再更新，背景服務可能會當機。但系統將不再詢問您是否要啟用背景服務。</string>

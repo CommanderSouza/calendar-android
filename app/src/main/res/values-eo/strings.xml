@@ -152,7 +152,7 @@
     <string name="event_view">Vidi okazaĵon</string>
     <string name="save_label">Farite</string>
     <string name="source_code">Fonto</string>
-    <string name="preferences_menu_about">Pri Etar</string>
+    <string name="preferences_menu_about">Pri Calendar</string>
     <string name="preferences_calendar_delete_message">Ĉu vi certas ke vi volas forigi ĉi tiun kalendaron\?</string>
     <string name="accessibility_all_day">Tutataga okazaĵo</string>
     <string name="edit_event_all_day_label">Tuta tago</string>
@@ -263,7 +263,6 @@
     <string name="preferences_default_reminder_default">10</string>
     <string name="accessibility_pick_start_date">Komenca dato</string>
     <string name="recurrence_end_continously">Ĉiam</string>
-    <string name="app_copyright">© 2015-<xliff:g>%1$s</xliff:g> Projekto Etar. Partoj © 2005-<xliff:g>%1$s</xliff:g> Malfermitkoda Projekto Android.</string>
     <string name="display_time">Montri tempon</string>
     <string name="display_location">Montri lokon</string>
     <string name="preferences_experimental_category">Eksperimentaĵoj</string>

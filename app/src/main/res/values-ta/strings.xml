@@ -204,7 +204,6 @@
     <string name="snooze_delay_dialog_title">உறக்கநிலை தாமதத்தை அமைக்கவும்</string>
     <string name="preferences_default_snooze_delay_title">இயல்புநிலை உறக்கநிலை தாமத நேரம்</string>
     <string name="preferences_default_snooze_delay_dialog">இயல்புநிலை உறக்கநிலை நேரந்தவறுகை</string>
-    <string name="app_copyright">© 2015- &lt;xliff: g&gt;%1$s &lt;/xliff: g&gt; etar திட்டம். பகுதிகள் © 2005- &lt;xliff: g&gt;%1$s &lt;/xliff: g&gt; ஆண்ட்ராய்டு திறந்த மூல திட்டம்.</string>
     <string name="preferences_build_version">பதிப்பை உருவாக்குங்கள்</string>
     <string name="preferences_issues">சிக்கல்களைப் புகாரளிக்கவும்</string>
     <string name="source_code">மூலம்</string>

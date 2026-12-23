@@ -8,7 +8,7 @@
     <string name="tomorrow">ଆସନ୍ତାକାଲି</string>
     <string name="goto_today">ଆଜି</string>
     <string name="when_label">କେବେ</string>
-    <string name="preferences_menu_about">Etar ସମ୍ବନ୍ଧରେ</string>
+    <string name="preferences_menu_about">Calendar ସମ୍ବନ୍ଧରେ</string>
     <plurals name="weekN">
         <item quantity="one"></item>
         <item quantity="other">ସପ୍ତାହ <xliff:g id="count">%d</xliff:g></item>

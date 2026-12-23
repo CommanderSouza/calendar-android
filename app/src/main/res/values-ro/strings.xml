@@ -300,7 +300,7 @@
     <string name="preferences_calendar_delete_cancel">Anulează</string>
     <string name="preferences_list_calendar_summary_sync_off">Nu este sincronizat</string>
     <string name="preferences_list_add_remote">Adaugă un calendar CalDAV</string>
-    <string name="preferences_menu_about">Despre Etar</string>
+    <string name="preferences_menu_about">Despre Calendar</string>
     <string name="preferences_list_add_offline_button">Adaugă un calendar</string>
     <string name="offline_account_name">Calendar off-line</string>
     <string name="maximum_number_of_lines">Numărul maxim de propoziții intr-un eveniment</string>
@@ -316,13 +316,12 @@
     <string name="snooze_delay_dialog_title">Setează întârzierea mementourilor</string>
     <string name="preferences_default_snooze_delay_title">Timpul prestabilit de întârziere</string>
     <string name="preferences_default_snooze_delay_dialog">Întârzierea implicită a amânării</string>
-    <string name="app_copyright">© 2015-<xliff:g>%1$s</xliff:g> Proiectul Etar. Parțial © 2005-<xliff:g>%1$s</xliff:g> Proiectul Open Source Android.</string>
     <string name="authors">Autori</string>
     <string name="changelog">Jurnal de modificări</string>
     <string name="license">Licență</string>
     <string name="preferences_issues">Raportează o problemă</string>
     <string name="cal_nothing_to_import">Nimic de importat</string>
-    <string name="user_rejected_calendar_write_permission">Etar necesită permisiunile de citire și scriere a calendarului pentru a funcționa corect. Încearcă din nou.</string>
+    <string name="user_rejected_calendar_write_permission">Calendar necesită permisiunile de citire și scriere a calendarului pentru a funcționa corect. Încearcă din nou.</string>
     <string name="calendar_permission_not_granted">Permisiunile necesare au fost respinse, poți schimba acest lucru în aplicația Setări pentru a edita evenimente</string>
     <string name="two_days">2 zile</string>
     <string name="five_days">5 zile</string>

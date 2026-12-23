@@ -247,7 +247,7 @@
     <string name="preferences_days_per_week_dialog">Haftalık günler</string>
     <string name="preferences_default_event_duration_title">Öntanımlı etkinlik süresi</string>
     <string name="preferences_issues">Sorunları bildir</string>
-    <string name="user_rejected_calendar_write_permission">Etar, düzgün çalışmak için takvim okuma ve yazma izinlerini gerektirir. Lütfen tekrar deneyin.</string>
+    <string name="user_rejected_calendar_write_permission">Calendar, düzgün çalışmak için takvim okuma ve yazma izinlerini gerektirir. Lütfen tekrar deneyin.</string>
     <string name="calendar_permission_not_granted">Gerekli izinler reddedildi, etkinlikleri düzenlemek için Ayarlar uygulamasından etkinleştirin</string>
     <string name="visibility_confidential">Özel</string>
     <string name="zero_minutes">0 dakika</string>
@@ -312,9 +312,8 @@
     <string name="preferences_calendar_delete_message">Bu takvimi gerçekten silmek istiyor musunuz\?</string>
     <string name="preferences_calendar_delete_delete">Takvimi sil</string>
     <string name="preferences_calendar_delete_cancel">İptal</string>
-    <string name="preferences_menu_about">Etar Hakkında</string>
+    <string name="preferences_menu_about">Calendar Hakkında</string>
     <string name="offline_account_name">Çevrim Dışı Takvim</string>
-    <string name="app_copyright">© 2015-<xliff:g>%1$s</xliff:g> Etar Projesi. Portions © 2005-<xliff:g>%1$s</xliff:g> Android Açık Kaynak Projesi.</string>
     <string name="authors">Yazarlar</string>
     <string name="changelog">Değişiklikler</string>
     <string name="license">Lisans</string>

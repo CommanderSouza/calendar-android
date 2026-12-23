@@ -292,11 +292,10 @@
     <string name="preferences_alerts_custom_snooze_delay_summary_off">Kasuta alati edasilükkamise vaikeviivitust</string>
     <string name="maximum_number_of_lines">Suurim ridade arv sündmuse kohta</string>
     <string name="preferences_days_per_week_dialog">Päevi nädalas</string>
-    <string name="app_copyright">© 2015-<xliff:g>%1$s</xliff:g> The Etar Project. Portions © 2005-<xliff:g>%1$s</xliff:g> The Android Open Source Project.</string>
     <string name="changelog">Muudatuste loend</string>
     <string name="authors">Autorid</string>
     <string name="license">Litsents</string>
-    <string name="user_rejected_calendar_write_permission">Etar vajab korrektseks töötamiseks kalendri lugemis- ja kirjutamisõigusi. Palun proovi uuesti.</string>
+    <string name="user_rejected_calendar_write_permission">Calendar vajab korrektseks töötamiseks kalendri lugemis- ja kirjutamisõigusi. Palun proovi uuesti.</string>
     <string name="default_start_last">Varem kasutatud vaade</string>
     <string name="preferences_alerts_custom_snooze_delay_summary_on">Küsi meeldetuletuste edasilükkamisel viivituse kestust</string>
     <string name="preferences_issues">Teata probleemidest</string>
@@ -311,7 +310,7 @@
     <string name="preferences_calendar_display_name">Muuda nime</string>
     <string name="preferences_list_add_remote">Lisa CalDAV kalender</string>
     <string name="preferences_calendar_color_warning_title">Hoiatus</string>
-    <string name="preferences_menu_about">Rakendusest Etar</string>
+    <string name="preferences_menu_about">Rakendusest Calendar</string>
     <string name="preferences_calendar_color_warning_button">Saan aru</string>
     <string name="error_generating_ics">Sündmuse jagamisel ilmnesid probleemid</string>
     <string name="cal_share_intent_title">Saada sündmus:</string>

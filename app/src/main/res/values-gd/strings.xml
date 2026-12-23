@@ -9,7 +9,7 @@
     <string name="visibility_private">Prìobhaideach</string>
     <string name="visibility_confidential">Fo rùn</string>
     <string name="visibility_default">Bun-roghainn</string>
-    <string name="user_rejected_calendar_write_permission">Feumaidh Etar cead leughadh is sgrìobhadh mìosachain ach an obraich e mar bu chòir. Feuch ris a-rithist.</string>
+    <string name="user_rejected_calendar_write_permission">Feumaidh Calendar cead leughadh is sgrìobhadh mìosachain ach an obraich e mar bu chòir. Feuch ris a-rithist.</string>
     <string name="acessibility_recurrence_choose_end_date_description">atharraich an ceann-là crìochnachaidh</string>
     <plurals name="recurrence_end_count">
         <item quantity="one">Fad <xliff:g id="event_count">%d</xliff:g> tachartas</item>

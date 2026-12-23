@@ -269,8 +269,8 @@
     <string name="preferences_days_per_week_dialog">Dni v týždni</string>
     <string name="preferences_default_event_duration_title">Predvolená doba trvania udalosti</string>
     <string name="preferences_issues">Nahlásiť problémy</string>
-    <string name="user_rejected_calendar_write_permission">Etar vyžaduje na správne fungovanie písanie a zápis do kalendára. Prosím skúste znova.</string>
-    <string name="calendar_permission_not_granted">Ľutujeme, táto funkcia nemôže fungovať. Etar vyžaduje na správne fungovanie písanie a zápis do kalendára</string>
+    <string name="user_rejected_calendar_write_permission">Calendar vyžaduje na správne fungovanie písanie a zápis do kalendára. Prosím skúste znova.</string>
+    <string name="calendar_permission_not_granted">Ľutujeme, táto funkcia nemôže fungovať. Calendar vyžaduje na správne fungovanie písanie a zápis do kalendára</string>
     <string name="visibility_confidential">Dôverné</string>
     <string name="zero_minutes">0 minút</string>
     <string name="fifteen_minutes">15 minút</string>
@@ -343,7 +343,7 @@
     <string name="preferences_calendar_color_warning_button">Rozumiem</string>
     <string name="preferences_list_add_offline_message">Offline kalendáre NIE SÚ synchronizované a sú dostupné len vo vašom telefóne.</string>
     <string name="preferences_list_add_offline_cancel">Zrušiť</string>
-    <string name="preferences_menu_about">O Etare</string>
+    <string name="preferences_menu_about">O Calendare</string>
     <string name="preferences_calendar_delete_delete">Odstrániť kalendár</string>
     <string name="preferences_list_calendar_summary_invisible">Udalosti sa nezobrazujú</string>
     <string name="preferences_list_general">Všeobecné nastavenia</string>
@@ -352,7 +352,6 @@
     <string name="preferences_list_add_offline">Pridať offline kalendár</string>
     <string name="preferences_list_add_offline_title">Pridať offline kalendár</string>
     <string name="preferences_list_add_offline_error_empty">Zadajte názov kalendára!</string>
-    <string name="app_copyright">© 2015-<xliff:g>%1$s</xliff:g> The Etar Project. Časti © 2005-<xliff:g>%1$s</xliff:g> The Android Open Source Project.</string>
     <string name="preferences_calendar_visible">Zobrazovať udalosti</string>
     <string name="source_code">Zdroj</string>
     <string name="five_days">5 dní</string>

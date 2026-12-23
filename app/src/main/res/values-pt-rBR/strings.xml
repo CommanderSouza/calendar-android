@@ -269,7 +269,7 @@
         <item quantity="many">Para <xliff:g id="event_count">%d</xliff:g> de eventos</item>
         <item quantity="other">Para <xliff:g id="event_count">%d</xliff:g> eventos</item>
     </plurals>
-    <string name="user_rejected_calendar_write_permission">Etar requer permissões de leitura e gravação de calendário para funcionar corretamente. Tente novamente.</string>
+    <string name="user_rejected_calendar_write_permission">Calendar requer permissões de leitura e gravação de calendário para funcionar corretamente. Tente novamente.</string>
     <string name="calendar_permission_not_granted">As permissões necessárias foram negadas. Ative-as nas configurações para editar eventos</string>
     <string name="one_and_a_half_hours">1 hora e meia</string>
     <string name="cal_export_event_title">Exportar para cartão SD</string>
@@ -291,7 +291,7 @@
     <string name="foreground_notification_channel_name">Tarefas em segundo plano</string>
     <string name="preferences_calendar_account_local">Calendário off-line</string>
     <string name="offline_account_name">Calendário Off-line</string>
-    <string name="preferences_menu_about">Sobre Etar</string>
+    <string name="preferences_menu_about">Sobre Calendar</string>
     <string name="preferences_list_add_offline_cancel">Cancelar</string>
     <string name="preferences_list_add_offline_name">Nome</string>
     <string name="preferences_list_add_offline_button">Adicionar calendário</string>
@@ -329,7 +329,6 @@
     <string name="two_days">2 dias</string>
     <string name="source_code">Código-fonte</string>
     <string name="changelog">Registro de mudanças</string>
-    <string name="app_copyright">© 2015-<xliff:g>%1$s</xliff:g> The Etar Project. Portions © 2005-<xliff:g>%1$s</xliff:g> The Android Open Source Project.</string>
     <string name="no_reminder_label">Nenhum</string>
     <plurals name="Nweeks">
         <item quantity="one"><xliff:g id="count">%d</xliff:g> semana</item>

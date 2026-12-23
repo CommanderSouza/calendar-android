@@ -241,7 +241,7 @@
     <string name="preferences_default_snooze_delay_dialog">Szundi alapértelmezett időtartama</string>
     <string name="preferences_calendar_synchronize">Naptár szinkronizálása</string>
     <string name="offline_account_name">Offline naptár</string>
-    <string name="preferences_menu_about">Az Etar névjegye</string>
+    <string name="preferences_menu_about">Az Calendar névjegye</string>
     <string name="preferences_list_add_offline_cancel">Mégse</string>
     <string name="preferences_list_add_offline_name">Név</string>
     <string name="preferences_list_add_offline_button">Naptár hozzáadása</string>
@@ -325,9 +325,8 @@
     <string name="show_time_start_end">Kezdő- és záróidőpont</string>
     <string name="show_time_start">Csak kezdőidőpont</string>
     <string name="visibility_confidential">Bizalmas</string>
-    <string name="user_rejected_calendar_write_permission">Az Etar működéséhez naptárolvasási és -írási engedély szükséges. Próbálja újra.</string>
+    <string name="user_rejected_calendar_write_permission">Az Calendar működéséhez naptárolvasási és -írási engedély szükséges. Próbálja újra.</string>
     <string name="changelog">Változásnapló</string>
-    <string name="app_copyright">© 2015-<xliff:g>%1$s</xliff:g> Az Etar projekt. Egyes részekre a következő vonatkozik: © 2005-<xliff:g>%1$s</xliff:g> Android Open Source Project.</string>
     <string name="preferences_days_per_week_dialog">Hét napjainak száma</string>
     <string name="preferences_days_per_week_title">Hét napjainak száma</string>
     <string name="preferences_pure_black_night_mode">Teljesen fekete éjszakai mód</string>

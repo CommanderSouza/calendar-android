@@ -280,9 +280,8 @@
     <string name="five_days">5 дни</string>
     <string name="six_days">6 дни</string>
     <string name="zero_minutes">0 минути</string>
-    <string name="app_copyright">© 2015-<xliff:g>%1$s</xliff:g> The Etar Project. Portions © 2005-<xliff:g>%1$s</xliff:g> The Android Open Source Project.</string>
     <string name="seven_days">7 дни</string>
-    <string name="user_rejected_calendar_write_permission">Etar изисква разрешения за четене и запис на календара, за да работи правилно. Моля, опитайте отново.</string>
+    <string name="user_rejected_calendar_write_permission">Calendar изисква разрешения за четене и запис на календара, за да работи правилно. Моля, опитайте отново.</string>
     <string name="preferences_alerts_custom_snooze_delay_summary_on">Питане за периода на повторно напомняне</string>
     <string name="display_time">Показване на часа</string>
     <string name="preferences_color_pick">Основен цвят</string>
@@ -334,7 +333,7 @@
     <string name="preferences_list_add_remote">Добавяне на CalDAV календар</string>
     <string name="preferences_list_add_offline_message">Офлайн календарите НЕ са синхронизирани с облачна услуга и са налични само на вашия телефон.</string>
     <string name="preferences_list_add_offline_cancel">Отмяна</string>
-    <string name="preferences_menu_about">Относно за Etar</string>
+    <string name="preferences_menu_about">Относно за Calendar</string>
     <string name="offline_account_name">Календар извън линия</string>
     <string name="preferences_list_add_remote_etesync">Добавяне на EteSync календар</string>
     <string name="preferences_list_general">Основни настройки</string>

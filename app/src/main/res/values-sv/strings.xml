@@ -253,8 +253,8 @@
     <string name="preferences_days_per_week_dialog">Dagar per vecka</string>
     <string name="preferences_default_event_duration_title">Standardvaraktighet för händelser</string>
     <string name="preferences_issues">Rapportera problem</string>
-    <string name="user_rejected_calendar_write_permission">För att fungera korrekt behöver Etar behörigheter för att läsa och skriva till kalendern. Var vänlig försök igen.</string>
-    <string name="calendar_permission_not_granted">Beklagar, denna egenskap är inte tillgänglig. Etar behöver behörigheter för att läsa och skriva till kalendern för att fungera korrekt</string>
+    <string name="user_rejected_calendar_write_permission">För att fungera korrekt behöver Calendar behörigheter för att läsa och skriva till kalendern. Var vänlig försök igen.</string>
+    <string name="calendar_permission_not_granted">Beklagar, denna egenskap är inte tillgänglig. Calendar behöver behörigheter för att läsa och skriva till kalendern för att fungera korrekt</string>
     <string name="visibility_confidential">Konfidentiell</string>
     <string name="zero_minutes">0 minuter</string>
     <string name="fifteen_minutes">15 minuter</string>
@@ -291,7 +291,7 @@
     <string name="preferences_system_theme">Systemets standard</string>
     <string name="no_reminder_label">Inga</string>
     <string name="offline_account_name">Ej uppkopplad kalender</string>
-    <string name="preferences_menu_about">Om Etar</string>
+    <string name="preferences_menu_about">Om Calendar</string>
     <string name="preferences_list_add_offline_cancel">Avbryt</string>
     <string name="preferences_list_add_offline_name">Namn</string>
     <string name="preferences_list_add_offline_button">Lägg till kalender</string>
@@ -329,7 +329,6 @@
     <string name="license">Licens</string>
     <string name="changelog">Ändringslogg</string>
     <string name="authors">Författare</string>
-    <string name="app_copyright">© 2015-<xliff:g>%1$s</xliff:g>Etar-projektet. Portioner © 2005-<xliff:g>%1$s</xliff:g>Android\'s öppna källkodprojekt.</string>
     <string name="preferences_pure_black_night_mode">Rent svart natt-läge</string>
     <string name="foreground_notification_title">Schemalägger nya påminnelser…</string>
     <string name="after_start_of_event">efter att händelsen har startat</string>

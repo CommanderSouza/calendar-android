@@ -231,8 +231,8 @@
     <string name="preferences_days_per_week_dialog">일주일에 며칠</string>
     <string name="preferences_default_event_duration_title">기본 이벤트 지속시간</string>
     <string name="preferences_issues">버그 신고하기</string>
-    <string name="user_rejected_calendar_write_permission">Etar앱은 읽기와 쓰기 권한을 필요로합니다. 다시시도해주세요.</string>
-    <string name="calendar_permission_not_granted">죄송하지만 이기능은 작동하지않습니다. Etar앱은 읽기와 쓰기 권한을 필요로합니다</string>
+    <string name="user_rejected_calendar_write_permission">Calendar앱은 읽기와 쓰기 권한을 필요로합니다. 다시시도해주세요.</string>
+    <string name="calendar_permission_not_granted">죄송하지만 이기능은 작동하지않습니다. Calendar앱은 읽기와 쓰기 권한을 필요로합니다</string>
     <string name="visibility_confidential">신뢰</string>
     <string name="zero_minutes">0 분</string>
     <string name="fifteen_minutes">15분</string>
@@ -294,11 +294,10 @@
     <string name="preferences_calendar_color_warning_button">이해했습니다</string>
     <string name="preferences_calendar_delete_cancel">취소</string>
     <string name="preferences_list_add_offline_cancel">취소</string>
-    <string name="preferences_menu_about">Etar에 대해서</string>
+    <string name="preferences_menu_about">Calendar에 대해서</string>
     <string name="discard_event_changes">변경된 내용을 버리시겠습니까?</string>
     <string name="discard">저장하지 않음</string>
     <string name="cancel">취소</string>
-    <string name="app_copyright">© 2015-<xliff:g>%1$s</xliff:g> The Etar Project. Portions © 2005-<xliff:g>%1$s</xliff:g> The Android Open Source Project.</string>
     <string name="foreground_notification_title">리마인더 일정 생성중…</string>
     <string name="three_days">3일</string>
     <string name="no_calendars_found">일정을 추가하기 위해서는 먼저 장치에 캘린더를 추가해야 합니다</string>

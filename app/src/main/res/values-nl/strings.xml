@@ -254,7 +254,7 @@
     <string name="preferences_default_event_duration_title">Standaardduur gebeurtenis</string>
     <string name="preferences_issues">Problemen</string>
     <string name="user_rejected_calendar_write_permission">Recht voor toegang tot agenda is vereist. Probeer opnieuw.</string>
-    <string name="calendar_permission_not_granted">Recht om de agenda te bewerken is niet toegekend aan Etar. Verleen het in de Android-instellingen</string>
+    <string name="calendar_permission_not_granted">Recht om de agenda te bewerken is niet toegekend aan Calendar. Verleen het in de Android-instellingen</string>
     <string name="visibility_confidential">Vertrouwelijk</string>
     <string name="zero_minutes">0 minuten</string>
     <string name="fifteen_minutes">15 minuten</string>
@@ -291,7 +291,7 @@
     <string name="preferences_calendar_account">%1$s-account</string>
     <string name="changelog">Wijzigingen</string>
     <string name="offline_account_name">Offline agenda</string>
-    <string name="preferences_menu_about">Over Etar</string>
+    <string name="preferences_menu_about">Over Calendar</string>
     <string name="preferences_list_add_remote_etesync">EteSync-agenda toevoegen</string>
     <string name="preferences_list_add_remote">CalDAV-agenda toevoegen</string>
     <string name="preferences_list_calendar_summary_invisible">Gebeurtenissen worden niet getoond</string>
@@ -334,7 +334,6 @@
     <string name="preferences_list_add_offline_title">Offline agenda toevoegen</string>
     <string name="preferences_list_add_offline">Offline agenda toevoegen</string>
     <string name="preferences_list_general">Algemene instellingen</string>
-    <string name="app_copyright">© 2015-<xliff:g>%1$s</xliff:g> Het Etar-project. Delen van het © 2005-<xliff:g>%1$s</xliff:g> Het Android Open Source-project.</string>
     <string name="no_reminder_label">Geen</string>
     <plurals name="Nweeks">
         <item quantity="one">1 week</item>

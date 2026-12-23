@@ -15,7 +15,7 @@
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- This is the app label used for alert notifications -->
-    <string name="standalone_app_label" translatable="false">Etar</string>
+    <string name="standalone_app_label" translatable="false">Calendar</string>
     <!-- This is the label underneath the icon for Calendar -->
     <string name="app_label">Calendar</string>
     <!-- Shared Labels. These labels are shared among the activities. -->
@@ -558,14 +558,14 @@
     <string name="preferences_staggered_display_summary">Display overlapping events in a staggered layout</string>
 
     <!-- About dialog strings -->
-    <string name="app_authors" translatable="false">The Etar Project</string>
-    <string name="app_authors_url" translatable="false">https://github.com/Etar-Group/Etar-Calendar/graphs/contributors</string>
-    <string name="app_changelog" translatable="false">https://github.com/Etar-Group/Etar-Calendar/releases</string>
-    <string name="app_copyright">\u00a9 2015-<xliff:g>%1$s</xliff:g> The Etar Project. Portions \u00a9 2005-<xliff:g>%1$s</xliff:g> The Android Open Source Project.</string>
-    <string name="app_issues_url" translatable="false">https://github.com/Etar-Group/Etar-Calendar/issues</string>
+    <string name="app_authors" translatable="false">Ricardo Souza, the Calendar Project and the Android Open Source Project</string>
+    <string name="app_authors_url" translatable="false">https://github.com/CommanderSouza/calendar-android/graphs/contributors</string>
+    <string name="app_changelog" translatable="false">https://github.com/CommanderSouza/calendar-android/releases</string>
+    <string name="app_copyright">\u00a9 2026 Ricardo Souza. Based on Calendar, \u00a9 2015-<xliff:g>%1$s</xliff:g> The Calendar Project. Portions \u00a9 2005-<xliff:g>%1$s</xliff:g> The Android Open Source Project.</string>
+    <string name="app_issues_url" translatable="false">https://github.com/CommanderSouza/calendar-android/issues</string>
     <string name="app_license" translatable="false">GPLv3</string>
     <string name="app_license_url" translatable="false">https://www.gnu.org/licenses/gpl-3.0.html</string>
-    <string name="app_source_url" translatable="false">https://github.com/Etar-Group/Etar-Calendar</string>
+    <string name="app_source_url" translatable="false">https://github.com/CommanderSouza/calendar-android</string>
     <string name="authors">Authors</string>
     <string name="changelog">Changelog</string>
     <string name="license">License</string>
@@ -726,7 +726,7 @@
     <!-- Description of the selected marker for accessibility support [CHAR LIMIT = NONE]-->
     <string name="acessibility_recurrence_choose_end_date_description">change end date</string>
 
-    <string name="user_rejected_calendar_write_permission">Etar requires calendar read and write permissions to work properly. Please try again.</string>
+    <string name="user_rejected_calendar_write_permission">Calendar requires calendar read and write permissions to work properly. Please try again.</string>
     <string name="calendar_permission_not_granted">Required permissions were denied, enable them from Settings app to edit events</string>
 
     <!-- Strings to describe visibility array -->
@@ -815,7 +815,7 @@
     <string name="preferences_list_add_offline_button">Add calendar</string>
     <string name="preferences_list_add_offline_name">Name</string>
     <string name="preferences_list_add_offline_cancel">Cancel</string>
-    <string name="preferences_menu_about">About Etar</string>
+    <string name="preferences_menu_about">About Calendar</string>
 
     <string name="offline_account_name">Offline Calendar</string>
     <string name="after_start_of_event">after start of event</string>

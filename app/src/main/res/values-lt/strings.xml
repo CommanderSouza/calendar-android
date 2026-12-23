@@ -252,7 +252,7 @@
     <string name="share_label">Dalintis</string>
     <string name="foreground_notification_channel_description">Vidinei sinchronizacijai reikalingi pranešimai. Šį kanalą galite saugiai paslėpti.</string>
     <string name="offline_account_name">Kalendorius neprisijungus</string>
-    <string name="preferences_menu_about">Apie Etar</string>
+    <string name="preferences_menu_about">Apie Calendar</string>
     <string name="preferences_list_add_offline_cancel">Atšaukti</string>
     <string name="preferences_list_add_offline_name">Vardas</string>
     <string name="preferences_list_add_offline_button">Pridėti kalendorių</string>
@@ -312,13 +312,12 @@
     <string name="two_days">2 dienos</string>
     <string name="visibility_confidential">Konfidencialu</string>
     <string name="calendar_permission_not_granted">Reikalingi leidimai buvo atmesti. Įgalinkite juos „Nustatymų“ programoje, kad galėtumėte redaguoti įvykius</string>
-    <string name="user_rejected_calendar_write_permission">Kad „Etar“ veiktų tinkamai, reikia kalendoriaus skaitymo ir rašymo leidimų. Pabandykite dar kartą.</string>
+    <string name="user_rejected_calendar_write_permission">Kad „Calendar“ veiktų tinkamai, reikia kalendoriaus skaitymo ir rašymo leidimų. Pabandykite dar kartą.</string>
     <string name="source_code">Kodas</string>
     <string name="preferences_issues">Pranešti apie problemas</string>
     <string name="license">Licencija</string>
     <string name="changelog">Pasikeitimai</string>
     <string name="authors">Autoriai</string>
-    <string name="app_copyright">© 2015-<xliff:g>%1$s</xliff:g> The Etar Project. Portions © 2005-<xliff:g>%1$s</xliff:g> The Android Open Source Project.</string>
     <string name="preferences_alerts_custom_snooze_delay_title">Prašyti priminimo snaudimo atidėjimo</string>
     <string name="preferences_default_snooze_delay_dialog">Numatytasis snaudimo atidėjimas</string>
     <string name="preferences_default_snooze_delay_title">Numatytasis snaudimo atidėjimo laikas</string>

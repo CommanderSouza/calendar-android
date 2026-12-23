@@ -223,7 +223,7 @@
     <string name="visibility_private">Riêng tư</string>
     <string name="visibility_public">Công khai</string>
     <string name="offline_account_name">Lịch ngoại tuyến</string>
-    <string name="preferences_menu_about">Về Etar</string>
+    <string name="preferences_menu_about">Về Calendar</string>
     <string name="preferences_list_add_offline_cancel">Huỷ</string>
     <string name="preferences_list_add_offline_name">Tên</string>
     <string name="preferences_list_add_offline_button">Thêm lịch</string>
@@ -283,8 +283,7 @@
     <string name="two_days">2 ngày</string>
     <string name="visibility_confidential">Bí mật</string>
     <string name="calendar_permission_not_granted">Các quyền được yêu cầu bị từ chối, hãy bật chúng trong ứng dụng Cài đặt để chỉnh sửa các sự kiện</string>
-    <string name="user_rejected_calendar_write_permission">Etar yêu cầu quyền đọc và ghi vào lịch để hoạt động đúng. Vui lòng thử lại.</string>
-    <string name="app_copyright">© 2015-<xliff:g>%1$s</xliff:g> Dự án Etar. Một phần © 2005-<xliff:g>%1$s</xliff:g> The Android Open Source Project.</string>
+    <string name="user_rejected_calendar_write_permission">Calendar yêu cầu quyền đọc và ghi vào lịch để hoạt động đúng. Vui lòng thử lại.</string>
     <string name="source_code">Mã nguồn</string>
     <string name="preferences_issues">Báo cáo vấn đề</string>
     <string name="license">Giấy phép</string>
