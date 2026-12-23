@@ -41,6 +41,7 @@ class SettingsActivity : AppCompatActivity(),
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         applyTheme()
+        local.escale.theme.EscaleGroups.follow(this)
 
         val fragment = if (intent.hasExtra(EXTRA_SHOW_FRAGMENT)) {
             supportFragmentManager.fragmentFactory.instantiate(
