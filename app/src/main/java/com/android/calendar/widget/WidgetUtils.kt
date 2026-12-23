@@ -20,6 +20,15 @@ import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.RectF
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffColorFilter
+import android.widget.RemoteViews
+import androidx.core.content.ContextCompat
+import ws.xsoh.etar.R
 import android.net.Uri
 import android.provider.CalendarContract
 import android.provider.CalendarContract.Attendees
@@ -32,6 +41,36 @@ import com.android.calendar.Utils
 import com.android.calendar.event.EditEventActivity
 
 object WidgetUtils {
+
+    // A widget is drawn by the launcher, which knows nothing of Escale's look, so every colour
+    // and shape of it is made here and sent as a plain value.
+
+    /** The header over Escale's primary: its texts and settings icon in the colour for it. */
+    @JvmStatic
+    fun styleHeader(context: Context, views: RemoteViews, settingsId: Int, vararg textIds: Int) {
+        val onPrimary = context.getColor(R.color.escale_on_primary)
+        textIds.forEach { views.setTextColor(it, onPrimary) }
+        views.setInt(settingsId, "setColorFilter", onPrimary)
+    }
+
+    /** The add button: a rounded square in Escale's roundness, drawn as a bitmap. */
+    @JvmStatic
+    fun styleAddButton(context: Context, views: RemoteViews, viewId: Int) {
+        val density = context.resources.displayMetrics.density
+        val size = (40 * density).toInt()
+        val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        paint.color = context.getColor(R.color.escale_primary_container)
+        val corner = minOf(context.resources.getDimension(R.dimen.escale_corner_large), size / 2f)
+        canvas.drawRoundRect(RectF(0f, 0f, size.toFloat(), size.toFloat()), corner, corner, paint)
+        val icon = ContextCompat.getDrawable(context, R.drawable.sym_add)!!.mutate()
+        icon.colorFilter = PorterDuffColorFilter(context.getColor(R.color.escale_on_primary_container), PorterDuff.Mode.SRC_IN)
+        val inset = (8 * density).toInt()
+        icon.setBounds(inset, inset, size - inset, size - inset)
+        icon.draw(canvas)
+        views.setImageViewBitmap(viewId, bitmap)
+    }
 
     private const val PREF_KEY_PREFIX = "widget_calendars_"
 

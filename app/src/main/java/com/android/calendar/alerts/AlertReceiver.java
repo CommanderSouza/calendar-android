@@ -278,22 +278,22 @@ public class AlertReceiver extends BroadcastReceiver {
         // TODO: Get icons, get strings. Maybe show preview of actual location/number?
         int numActions = 0;
         if (mapIntent != null && numActions < MAX_NOTIF_ACTIONS) {
-            notificationBuilder.addAction(R.drawable.ic_map,
+            notificationBuilder.addAction(R.drawable.sym_location_on,
                     resources.getString(R.string.map_label), mapIntent);
             numActions++;
         }
         if (callIntent != null && numActions < MAX_NOTIF_ACTIONS) {
-            notificationBuilder.addAction(R.drawable.ic_call,
+            notificationBuilder.addAction(R.drawable.sym_call,
                     resources.getString(R.string.call_label), callIntent);
             numActions++;
         }
         if (emailIntent != null && numActions < MAX_NOTIF_ACTIONS) {
-            notificationBuilder.addAction(R.drawable.ic_menu_email_holo_dark,
+            notificationBuilder.addAction(R.drawable.sym_mail,
                     resources.getString(R.string.email_guests_label), emailIntent);
             numActions++;
         }
         if (snoozeIntent != null && numActions < MAX_NOTIF_ACTIONS) {
-            notificationBuilder.addAction(R.drawable.ic_alarm_holo_dark,
+            notificationBuilder.addAction(R.drawable.sym_alarm,
                     resources.getString(R.string.snooze_label), snoozeIntent);
             numActions++;
         }

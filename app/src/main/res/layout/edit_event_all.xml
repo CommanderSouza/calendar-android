@@ -65,7 +65,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginTop="20dp"
-            android:src="@drawable/ic_baseline_calendar_today"
+            android:src="@drawable/sym_calendar_today"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/view" />
 
@@ -107,7 +107,7 @@
             android:scaleType="center"
             android:scaleX="2"
             android:scaleY="2"
-            android:src="@drawable/outline_color_lens"
+            android:src="@drawable/sym_palette"
             app:layout_constraintBottom_toBottomOf="@+id/calendars_spinner"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@+id/calendars_spinner"
@@ -127,7 +127,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginTop="16dp"
-            android:src="@drawable/ic_outline_schedule"
+            android:src="@drawable/sym_schedule"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/view1" />
 
@@ -221,7 +221,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
-            android:src="@drawable/ic_outline_public"
+            android:src="@drawable/sym_public"
             app:layout_constraintBottom_toBottomOf="@+id/timezone_button"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="@+id/timezone_button" />
@@ -365,7 +365,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginBottom="14dp"
-            android:src="@drawable/ic_outline_person_add"
+            android:src="@drawable/sym_person_add"
             app:layout_constraintBottom_toBottomOf="@+id/add_attendees_row"
             app:layout_constraintStart_toStartOf="parent" />
 
@@ -397,7 +397,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginBottom="14dp"
-            android:src="@drawable/ic_outline_place"
+            android:src="@drawable/sym_location_on"
             app:layout_constraintBottom_toBottomOf="@+id/where_row"
             app:layout_constraintStart_toStartOf="parent" />
 
@@ -430,7 +430,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginBottom="14dp"
-            android:src="@drawable/ic_outline_notes"
+            android:src="@drawable/sym_notes"
             app:layout_constraintBottom_toBottomOf="@+id/description_row"
             app:layout_constraintStart_toStartOf="parent" />
 
@@ -462,7 +462,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginBottom="14dp"
-            android:src="@drawable/ic_outline_link"
+            android:src="@drawable/sym_link"
             app:layout_constraintBottom_toBottomOf="@+id/url_row"
             app:layout_constraintStart_toStartOf="parent" />
 
@@ -502,7 +502,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginTop="20dp"
-            android:src="@drawable/ic_outline_repeat"
+            android:src="@drawable/sym_repeat"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/view3" />
 
@@ -537,7 +537,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginTop="20dp"
-            android:src="@drawable/ic_outline_notifications"
+            android:src="@drawable/sym_notifications"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/view4" />
 
@@ -581,7 +581,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginTop="20dp"
-            android:src="@drawable/ic_outline_business_center"
+            android:src="@drawable/sym_business_center"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/view5" />
 
@@ -617,7 +617,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginTop="20dp"
-            android:src="@drawable/ic_outline_event_status"
+            android:src="@drawable/sym_event_available"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/view6" />
 
@@ -654,7 +654,7 @@
             android:layout_marginStart="12dp"
             android:layout_marginTop="20dp"
             android:layout_marginBottom="20dp"
-            android:src="@drawable/ic_outline_lock"
+            android:src="@drawable/sym_lock"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/view_event_status" />

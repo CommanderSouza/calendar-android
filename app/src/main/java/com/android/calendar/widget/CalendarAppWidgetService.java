@@ -294,6 +294,7 @@ public class CalendarAppWidgetService extends RemoteViewsService {
                         R.layout.appwidget_loading);
                 final Intent intent = CalendarAppWidgetProvider.getLaunchFillInIntent(mContext, 0,
                         0, 0, false);
+                views.setTextColor(R.id.loading, mContext.getColor(R.color.escale_on_surface_variant));
                 views.setOnClickFillInIntent(R.id.appwidget_loading, intent);
                 return views;
 
@@ -303,6 +304,7 @@ public class CalendarAppWidgetService extends RemoteViewsService {
                         R.layout.appwidget_no_events);
                 final Intent intent = CalendarAppWidgetProvider.getLaunchFillInIntent(mContext, 0,
                         0, 0, false);
+                views.setTextColor(R.id.no_events, mContext.getColor(R.color.escale_on_surface_variant));
                 views.setOnClickFillInIntent(R.id.appwidget_no_events, intent);
                 return views;
             }
@@ -313,6 +315,7 @@ public class CalendarAppWidgetService extends RemoteViewsService {
                         R.layout.appwidget_day);
                 DayInfo dayInfo = mModel.mDayInfos.get(rowInfo.mIndex);
                 updateTextView(views, R.id.date, View.VISIBLE, dayInfo.mDayLabel);
+                views.setTextColor(R.id.date, mContext.getColor(R.color.escale_on_surface_variant));
                 return views;
             } else {
                 RemoteViews views;
@@ -330,10 +333,10 @@ public class CalendarAppWidgetService extends RemoteViewsService {
                 final long now = System.currentTimeMillis();
                 if (!eventInfo.allDay && eventInfo.start <= now && now <= eventInfo.end) {
                     int past_bg_color = R.color.agenda_past_days_bar_background_color;
-                    views.setInt(R.id.widget_row, "setBackgroundResource", past_bg_color);
+                    views.setInt(R.id.widget_row, "setBackgroundColor", mContext.getColor(past_bg_color));
                 } else {
                     int future_bg_color = DynamicThemeKt.getWidgetBackgroundStyle(mContext);
-                    views.setInt(R.id.widget_row, "setBackgroundResource", future_bg_color);
+                    views.setInt(R.id.widget_row, "setBackgroundColor", mContext.getColor(future_bg_color));
                 }
 
                 if (!eventInfo.allDay) {

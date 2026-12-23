@@ -1211,7 +1211,7 @@ public class RecipientEditTextView extends AppCompatMultiAutoCompleteTextView im
                 .getDrawable(R.styleable.RecipientEditTextView_invalidChipBackground);
         mChipDelete = a.getDrawable(R.styleable.RecipientEditTextView_chipDelete);
         if (mChipDelete == null) {
-            mChipDelete = ContextCompat.getDrawable(context, R.drawable.ic_cancel_wht_24dp);
+            mChipDelete = ContextCompat.getDrawable(context, R.drawable.sym_close);
         }
         mChipTextStartPadding = mChipTextEndPadding
                 = a.getDimensionPixelSize(R.styleable.RecipientEditTextView_chipPadding, -1);

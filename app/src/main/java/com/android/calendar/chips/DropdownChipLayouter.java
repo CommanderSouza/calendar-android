@@ -392,7 +392,7 @@ public class DropdownChipLayouter {
      * photo is available.
      */
     protected @DrawableRes int getDefaultPhotoResId() {
-        return R.drawable.outline_account_circle;
+        return R.drawable.sym_account_circle;
     }
 
     /**

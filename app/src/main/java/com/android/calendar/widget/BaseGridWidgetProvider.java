@@ -256,8 +256,10 @@ abstract class BaseGridWidgetProvider extends AppWidgetProvider {
 
             RemoteViews views = new RemoteViews(context.getPackageName(), getWidgetLayoutId());
 
-            views.setInt(getHeaderViewId(), "setBackgroundResource", headerColor);
-            views.setInt(getBackgroundViewId(), "setBackgroundResource", backgroundColor);
+            views.setInt(getHeaderViewId(), "setBackgroundColor", context.getColor(headerColor));
+            views.setInt(getBackgroundViewId(), "setBackgroundColor", context.getColor(backgroundColor));
+            WidgetUtils.styleHeader(context, views, R.id.grid_widget_settings, getTitleViewId());
+            WidgetUtils.styleAddButton(context, views, R.id.iv_add);
 
             views.setTextViewText(getTitleViewId(), title);
 

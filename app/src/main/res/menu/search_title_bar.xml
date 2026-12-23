@@ -18,7 +18,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item android:id="@+id/action_search"
         android:alphabeticShortcut="f"
-        android:icon="@drawable/ic_menu_search"
+        android:icon="@drawable/sym_search"
         android:imeOptions="actionSearch"
         android:title="@string/search"
         app:actionViewClass="androidx.appcompat.widget.SearchView"
@@ -32,6 +32,6 @@
     <item
         android:id="@+id/action_settings"
         android:alphabeticShortcut="s"
-        android:icon="@drawable/outline_settings"
+        android:icon="@drawable/sym_settings"
         android:title="@string/menu_preferences" />
 </menu>

@@ -39,7 +39,7 @@
         android:contentDescription="@string/accessibility_remove_reminder"
         android:padding="2dp"
         android:scaleType="centerInside"
-        android:src="@drawable/ic_close"
+        android:src="@drawable/sym_close"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 

@@ -77,7 +77,7 @@ class MainListPreferences : PreferenceFragmentCompat() {
                 accountCategory = PreferenceCategory(requireContext()).apply {
                     key = accountCategoryUniqueKey
                     title = calendar.accountName
-                    icon = ContextCompat.getDrawable(requireContext(), R.drawable.outline_account_circle)
+                    icon = ContextCompat.getDrawable(requireContext(), R.drawable.sym_account_circle)
                     order = if (calendar.isLocal) 10 else 11 // show offline calendar first
                     isOrderingAsAdded = false // use alphabetic ordering for children
                 }
@@ -139,7 +139,7 @@ class MainListPreferences : PreferenceFragmentCompat() {
 
     private fun getCalendarIcon(color: Int, visible: Boolean, syncEvents: Boolean): Drawable {
         val icon = if (!syncEvents) {
-            ContextCompat.getDrawable(requireContext(), R.drawable.ic_sync_off_light)
+            ContextCompat.getDrawable(requireContext(), R.drawable.sym_sync_disabled)
         } else if (visible) {
             ContextCompat.getDrawable(requireContext(), R.drawable.circle)
         } else {
@@ -153,12 +153,12 @@ class MainListPreferences : PreferenceFragmentCompat() {
     private fun addGeneralPreferences(screen: PreferenceScreen) {
         val generalPreference = Preference(requireContext()).apply {
             title = getString(R.string.preferences_list_general)
-            icon = ContextCompat.getDrawable(requireContext(), R.drawable.outline_settings)
+            icon = ContextCompat.getDrawable(requireContext(), R.drawable.sym_settings)
             fragment = GeneralPreferences::class.java.name
         }
         val addCaldavPreference = Preference(requireContext()).apply {
             title = getString(R.string.preferences_list_add_remote)
-            icon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_add)
+            icon = ContextCompat.getDrawable(requireContext(), R.drawable.sym_add)
         }
         addCaldavPreference.setOnPreferenceClickListener {
             launchDavX5Login()
@@ -166,7 +166,7 @@ class MainListPreferences : PreferenceFragmentCompat() {
         }
         val addEtesyncPreference = Preference(requireContext()).apply {
             title = getString(R.string.preferences_list_add_remote_etesync)
-            icon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_add)
+            icon = ContextCompat.getDrawable(requireContext(), R.drawable.sym_add)
         }
         addEtesyncPreference.setOnPreferenceClickListener {
             launchAddEtesync()
@@ -174,7 +174,7 @@ class MainListPreferences : PreferenceFragmentCompat() {
         }
         val addOfflinePreference = Preference(requireContext()).apply {
             title = getString(R.string.preferences_list_add_offline)
-            icon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_add)
+            icon = ContextCompat.getDrawable(requireContext(), R.drawable.sym_add)
         }
         addOfflinePreference.setOnPreferenceClickListener {
             addOfflineCalendar()

@@ -41,7 +41,7 @@
             android:layout_centerVertical="true"
             android:paddingStart="8dip"
             android:paddingEnd="8dip"
-            android:src="@drawable/ic_settings" />
+            android:src="@drawable/sym_settings_plain" />
 
         <TextView
             android:id="@+id/day_of_week"
@@ -87,7 +87,5 @@
         android:layout_alignParentEnd="true"
         android:layout_marginEnd="12dp"
         android:layout_marginBottom="12dp"
-        android:padding="8dp"
-        android:background="@drawable/widget_fab_background"
-        android:src="@drawable/ic_add_event" />
+        android:src="@drawable/sym_add_plain" />
 </RelativeLayout>

@@ -47,7 +47,7 @@
             android:id="@+id/grid_widget_settings"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:src="@drawable/ic_settings" />
+            android:src="@drawable/sym_settings_plain" />
     </LinearLayout>
 
     <!-- Day-of-week labels row -->
@@ -139,8 +139,6 @@
             android:layout_alignParentEnd="true"
             android:layout_marginEnd="12dp"
             android:layout_marginBottom="12dp"
-            android:padding="8dp"
-            android:background="@drawable/widget_fab_background"
-            android:src="@drawable/ic_add_event" />
+            android:src="@drawable/sym_add_plain" />
     </RelativeLayout>
 </LinearLayout>

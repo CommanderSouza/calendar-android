@@ -765,8 +765,8 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
 
         mCurrentTimeLine = ResourcesCompat.getDrawable(mResources, R.drawable.timeline_indicator_holo_light, null);
         mCurrentTimeAnimateLine = ResourcesCompat.getDrawable(mResources, R.drawable.timeline_indicator_activated_holo_light, null);
-        mExpandAlldayDrawable = ResourcesCompat.getDrawable(mResources, R.drawable.ic_expand_holo_light, null);
-        mCollapseAlldayDrawable = ResourcesCompat.getDrawable(mResources, R.drawable.ic_collapse_holo_light, null);
+        mExpandAlldayDrawable = ResourcesCompat.getDrawable(mResources, R.drawable.sym_expand_more, null);
+        mCollapseAlldayDrawable = ResourcesCompat.getDrawable(mResources, R.drawable.sym_expand_less, null);
         mNewEventHintColor =  ResourcesCompat.getColor(mResources, R.color.new_event_hint_text_color, null);
         mAcceptedOrTentativeEventBoxDrawable = ResourcesCompat.getDrawable(mResources, R.drawable.panel_month_event_holo_light, null);
 
@@ -4459,32 +4459,32 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
             if (numSelectedEvents >= 1) {
                 item = menu.add(0, MENU_EVENT_VIEW, 0, R.string.event_view);
                 item.setOnMenuItemClickListener(mContextMenuHandler);
-                item.setIcon(android.R.drawable.ic_menu_info_details);
+                item.setIcon(R.drawable.sym_info);
 
                 int accessLevel = getEventAccessLevel(mContext, mSelectedEvent);
                 if (accessLevel == ACCESS_LEVEL_EDIT) {
                     item = menu.add(0, MENU_EVENT_EDIT, 0, R.string.event_edit);
                     item.setOnMenuItemClickListener(mContextMenuHandler);
-                    item.setIcon(android.R.drawable.ic_menu_edit);
+                    item.setIcon(R.drawable.sym_edit);
                     item.setAlphabeticShortcut('e');
                 }
 
                 if (accessLevel >= ACCESS_LEVEL_DELETE) {
                     item = menu.add(0, MENU_EVENT_DELETE, 0, R.string.event_delete);
                     item.setOnMenuItemClickListener(mContextMenuHandler);
-                    item.setIcon(android.R.drawable.ic_menu_delete);
+                    item.setIcon(R.drawable.sym_delete);
                 }
 
                 item = menu.add(0, MENU_EVENT_CREATE, 0, R.string.event_create);
                 item.setOnMenuItemClickListener(mContextMenuHandler);
-                item.setIcon(android.R.drawable.ic_menu_add);
+                item.setIcon(R.drawable.sym_add);
                 item.setAlphabeticShortcut('n');
             } else {
                 // Otherwise, if the user long-pressed on a blank hour, allow
                 // them to create an event. They can also do this by tapping.
                 item = menu.add(0, MENU_EVENT_CREATE, 0, R.string.event_create);
                 item.setOnMenuItemClickListener(mContextMenuHandler);
-                item.setIcon(android.R.drawable.ic_menu_add);
+                item.setIcon(R.drawable.sym_add);
                 item.setAlphabeticShortcut('n');
             }
         } else {
@@ -4495,31 +4495,31 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
             if (numSelectedEvents >= 1) {
                 item = menu.add(0, MENU_EVENT_VIEW, 0, R.string.event_view);
                 item.setOnMenuItemClickListener(mContextMenuHandler);
-                item.setIcon(android.R.drawable.ic_menu_info_details);
+                item.setIcon(R.drawable.sym_info);
 
                 int accessLevel = getEventAccessLevel(mContext, mSelectedEvent);
                 if (accessLevel == ACCESS_LEVEL_EDIT) {
                     item = menu.add(0, MENU_EVENT_EDIT, 0, R.string.event_edit);
                     item.setOnMenuItemClickListener(mContextMenuHandler);
-                    item.setIcon(android.R.drawable.ic_menu_edit);
+                    item.setIcon(R.drawable.sym_edit);
                     item.setAlphabeticShortcut('e');
                 }
 
                 if (accessLevel >= ACCESS_LEVEL_DELETE) {
                     item = menu.add(0, MENU_EVENT_DELETE, 0, R.string.event_delete);
                     item.setOnMenuItemClickListener(mContextMenuHandler);
-                    item.setIcon(android.R.drawable.ic_menu_delete);
+                    item.setIcon(R.drawable.sym_delete);
                 }
             }
 
             item = menu.add(0, MENU_EVENT_CREATE, 0, R.string.event_create);
             item.setOnMenuItemClickListener(mContextMenuHandler);
-            item.setIcon(android.R.drawable.ic_menu_add);
+            item.setIcon(R.drawable.sym_add);
             item.setAlphabeticShortcut('n');
 
             item = menu.add(0, MENU_DAY, 0, R.string.show_day_view);
             item.setOnMenuItemClickListener(mContextMenuHandler);
-            item.setIcon(android.R.drawable.ic_menu_day);
+            item.setIcon(R.drawable.sym_today);
             item.setAlphabeticShortcut('d');
         }
 

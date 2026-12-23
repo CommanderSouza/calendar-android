@@ -39,7 +39,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:layout_marginRight="6dip"
-            android:src="@drawable/ic_alarm_white"
+            android:src="@drawable/sym_alarm"
         />
 
         <ImageView android:id="@+id/repeat_icon"
@@ -47,7 +47,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:layout_marginRight="6dip"
-            android:src="@drawable/ic_repeat_white"
+            android:src="@drawable/sym_repeat"
         />
 
         <TextView android:id="@+id/time"
