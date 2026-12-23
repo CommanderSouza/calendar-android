@@ -288,7 +288,6 @@
     <string name="preferences_calendar_synchronize">Synchronizovat tento kalendář</string>
     <string name="preferences_calendar_color_warning_title">Varování</string>
     <string name="preferences_calendar_delete_delete">Odstranit kalendář</string>
-    <string name="preferences_list_add_remote">Přidat kalendář CalDAV</string>
     <string name="preferences_list_add_offline_name">Název</string>
     <string name="preferences_list_add_offline_cancel">Zrušit</string>
     <string name="offline_account_name">Offline kalendář</string>
@@ -316,7 +315,6 @@
     <string name="preferences_list_add_offline_error_empty">Zadejte název kalendáře!</string>
     <string name="preferences_list_add_offline_title">Přidat offline kalendář</string>
     <string name="preferences_list_add_offline">Přidat offline kalendář</string>
-    <string name="preferences_list_add_remote_etesync">Přidat kalendář EteSync</string>
     <string name="preferences_list_general">Obecná nastavení</string>
     <string name="preferences_list_calendar_summary_invisible">Události nejsou zobrazovány</string>
     <string name="preferences_list_calendar_summary_sync_off">Není synchronizováno</string>

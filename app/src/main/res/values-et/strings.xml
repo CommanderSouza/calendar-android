@@ -299,14 +299,12 @@
     <string name="preferences_issues">Teata probleemidest</string>
     <string name="visibility_confidential">Konfidentsiaalne</string>
     <string name="two_days">2 päeva</string>
-    <string name="preferences_list_add_remote_etesync">Lisa EteSync kalender</string>
     <string name="show_time_start">Ainult algusaeg</string>
     <string name="preferences_list_add_offline_cancel">Tühista</string>
     <string name="show_time_start_end_below">Algus- ja lõpuaeg sündmuse all</string>
     <string name="preferences_list_add_offline">Lisa võrguühenduseta kalender</string>
     <string name="preferences_calendar_no_display_name">Nimetu kalender</string>
     <string name="preferences_calendar_display_name">Muuda nime</string>
-    <string name="preferences_list_add_remote">Lisa CalDAV kalender</string>
     <string name="preferences_calendar_color_warning_title">Hoiatus</string>
     <string name="preferences_menu_about">Rakendusest Calendar</string>
     <string name="preferences_calendar_color_warning_button">Saan aru</string>

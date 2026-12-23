@@ -328,12 +328,10 @@
     <string name="preferences_calendar_delete_cancel">Отмяна</string>
     <string name="preferences_list_calendar_summary_sync_off">Не е синхронизирано</string>
     <string name="preferences_list_calendar_summary_invisible">Събитията не се показват</string>
-    <string name="preferences_list_add_remote">Добавяне на CalDAV календар</string>
     <string name="preferences_list_add_offline_message">Офлайн календарите НЕ са синхронизирани с облачна услуга и са налични само на вашия телефон.</string>
     <string name="preferences_list_add_offline_cancel">Отмяна</string>
     <string name="preferences_menu_about">Относно за Calendar</string>
     <string name="offline_account_name">Календар извън линия</string>
-    <string name="preferences_list_add_remote_etesync">Добавяне на EteSync календар</string>
     <string name="preferences_list_general">Основни настройки</string>
     <string name="preferences_calendar_delete_message">Наистина ли искате да изтриете този календар\?</string>
     <string name="preferences_calendar_info_category">информация за календара</string>

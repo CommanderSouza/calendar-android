@@ -346,8 +346,6 @@
     <string name="four_days">4 dana</string>
     <string name="three_days">3 dana</string>
     <string name="preferences_system_theme">Standardna tema sustava</string>
-    <string name="preferences_list_add_remote_etesync">Dodaj EteSync kalendar</string>
-    <string name="preferences_list_add_remote">Dodaj CalDAV kalendar</string>
     <string name="no_reminder_label">Ništa</string>
     <plurals name="Nweeks">
         <item quantity="one">1 tjedan</item>

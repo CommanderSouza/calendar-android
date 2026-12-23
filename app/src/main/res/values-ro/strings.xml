@@ -297,7 +297,6 @@
     <string name="preferences_calendar_color_warning_title">Atenţie</string>
     <string name="preferences_calendar_delete_cancel">Anulează</string>
     <string name="preferences_list_calendar_summary_sync_off">Nu este sincronizat</string>
-    <string name="preferences_list_add_remote">Adaugă un calendar CalDAV</string>
     <string name="preferences_menu_about">Despre Calendar</string>
     <string name="preferences_list_add_offline_button">Adaugă un calendar</string>
     <string name="offline_account_name">Calendar off-line</string>
@@ -348,7 +347,6 @@
     <string name="preferences_calendar_delete_delete">Şterge calendarul</string>
     <string name="preferences_list_calendar_summary_invisible">Evenimentele nu sunt afişate</string>
     <string name="preferences_list_general">Setări generale</string>
-    <string name="preferences_list_add_remote_etesync">Adaugă un calendar EteSync</string>
     <string name="preferences_list_add_offline">Adaugă un calendar off-line</string>
     <string name="preferences_list_add_offline_title">Adaugă un calendar off-line</string>
     <string name="preferences_list_add_offline_error_empty">Introdu un nume pentru calendar!</string>

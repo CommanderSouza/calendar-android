@@ -305,8 +305,6 @@
     <string name="preferences_calendar_configure_account">Konfiguratu %1$s egutegia</string>
     <string name="preferences_calendar_number_of_events">%1$d gertaera</string>
     <string name="preferences_calendar_info_category">Egutegiaren informazioa</string>
-    <string name="preferences_list_add_remote_etesync">Gehitu EteSync egutegia</string>
-    <string name="preferences_list_add_remote">Gehitu CalDAV egutegia</string>
     <string name="seven_days">7 egun</string>
     <string name="six_days">6 egun</string>
     <string name="five_days">5 egun</string>

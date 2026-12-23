@@ -344,8 +344,6 @@
     <string name="preferences_list_add_offline_name">اسم</string>
     <string name="preferences_list_add_offline_button">أضف التقويم</string>
     <string name="preferences_list_add_offline_message">لا تتم مزامنة التقويمات غير المتصلة بالإنترنت مع خدمة سحابية وهي متوفرة فقط على هاتفك.</string>
-    <string name="preferences_list_add_remote_etesync">أضف تقويم EteSync</string>
-    <string name="preferences_list_add_remote">أضف تقويم CalDAV</string>
     <string name="preferences_list_general">الإعدادات العامة</string>
     <string name="preferences_list_calendar_summary_invisible">الأحداث غير معروضة</string>
     <string name="preferences_list_calendar_summary_sync_off">غير متزامن</string>

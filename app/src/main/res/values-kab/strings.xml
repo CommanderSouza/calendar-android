@@ -87,8 +87,6 @@
     <string name="preferences_list_add_offline_button">Rnu awitay</string>
     <string name="preferences_menu_about">Ɣef Calendar</string>
     <string name="offline_account_name">Awitay bu war tuqqna</string>
-    <string name="preferences_list_add_remote">Rnu yiwen n uwitay n CalDAV</string>
-    <string name="preferences_list_add_remote_etesync">Rnu yiwen n uwitay n EteSync</string>
     <string name="preferences_list_add_offline">Rnu yiwen n uwitay bu war tuqqna</string>
     <string name="preferences_list_add_offline_title">Rnu yiwen n uwitay bu war tuqqna</string>
     <string name="hint_time_zone_search">Aru isem n tmurt</string>

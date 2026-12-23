@@ -312,8 +312,6 @@
     <string name="preferences_list_calendar_summary_sync_off">ஒத்திசைக்கப்படவில்லை</string>
     <string name="preferences_list_calendar_summary_invisible">நிகழ்வுகள் காட்டப்படவில்லை</string>
     <string name="preferences_list_general">பொது அமைப்புகள்</string>
-    <string name="preferences_list_add_remote">விளம்பர கல்பிடப் காலெண்டர்</string>
-    <string name="preferences_list_add_remote_etesync">ETESYNC காலெண்டரைச் சேர்க்கவும்</string>
     <string name="preferences_list_add_offline">இணைப்பில்லாத காலெண்டரைச் சேர்க்கவும்</string>
     <string name="preferences_list_add_offline_title">இணைப்பில்லாத காலெண்டரைச் சேர்க்கவும்</string>
     <string name="preferences_list_add_offline_cancel">ரத்துசெய்</string>

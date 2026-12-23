@@ -249,7 +249,6 @@
     <string name="preferences_list_add_offline_error_empty">Adja meg a naptár nevét!</string>
     <string name="preferences_list_add_offline_title">Offline naptár hozzáadása</string>
     <string name="preferences_list_add_offline">Offline naptár hozzáadása</string>
-    <string name="preferences_list_add_remote">CalDAV naptár hozzáadása</string>
     <string name="preferences_list_general">Általános beállítások</string>
     <string name="preferences_list_calendar_summary_invisible">Az események nem jelennek meg</string>
     <string name="preferences_list_calendar_summary_sync_off">Nincs szinkronizálva</string>
@@ -315,7 +314,6 @@
     <string name="view_settings">Beállítások megjelenítése</string>
     <string name="goto_date">Dátumhoz ugrás…</string>
     <string name="share_label">Megosztás</string>
-    <string name="preferences_list_add_remote_etesync">EteSync naptár hozzáadása</string>
     <string name="preferences_calendar_color_warning_message">A szín módosítása visszavonásra kerülhet, ha újból szinkronizálja a naptárat.
 \n
 \nEnnek elkerüléséhez letilthatja a „Naptárszínek kezelése” beállítást a DAVx⁵-ben.</string>

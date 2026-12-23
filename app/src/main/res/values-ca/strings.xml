@@ -323,7 +323,6 @@
     <string name="license">Llicència</string>
     <string name="changelog">Registre de canvis</string>
     <string name="authors">Autors</string>
-    <string name="preferences_list_add_remote_etesync">Afegeix un calendari EteSync</string>
     <string name="seven_days">7 dies</string>
     <string name="six_days">6 dies</string>
     <string name="five_days">5 dies</string>
@@ -331,7 +330,6 @@
     <string name="three_days">3 dies</string>
     <string name="two_days">2 dies</string>
     <string name="preferences_system_theme">Sistema</string>
-    <string name="preferences_list_add_remote">Afegeix un calendari CalDAV</string>
     <string name="no_reminder_label">Cap</string>
     <string name="foreground_notification_title">Planificant nous recordatoris…</string>
     <string name="after_start_of_event">després de l\'inici de l\'esdeveniment</string>

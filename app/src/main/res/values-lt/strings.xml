@@ -259,8 +259,6 @@
     <string name="preferences_list_add_offline_error_empty">Įrašykite kalendoriaus pavadinimą!</string>
     <string name="preferences_list_add_offline_title">Pridėti vietinį kalendorių</string>
     <string name="preferences_list_add_offline">Pridėti vietinį kalendorių</string>
-    <string name="preferences_list_add_remote_etesync">Pridėti EteSync kalendorių</string>
-    <string name="preferences_list_add_remote">Pridėti CalDAV kalendorių</string>
     <string name="preferences_list_general">Bendrieji nustatymai</string>
     <string name="preferences_list_calendar_summary_invisible">Įvykiai nėra rodomi</string>
     <string name="preferences_list_calendar_summary_sync_off">Nesinchronizuotas</string>

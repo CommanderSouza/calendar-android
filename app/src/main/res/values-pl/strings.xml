@@ -340,8 +340,6 @@
     <string name="preferences_list_add_offline_error_empty">Wprowadź nazwę kalendarza!</string>
     <string name="preferences_list_add_offline_title">Dodaj kalendarz offline</string>
     <string name="preferences_list_add_offline">Dodaj kalendarz offline</string>
-    <string name="preferences_list_add_remote_etesync">Dodaj kalendarz EteSync</string>
-    <string name="preferences_list_add_remote">Dodaj kalendarz CalDAV</string>
     <string name="preferences_list_general">Ustawienia ogólne</string>
     <string name="preferences_list_calendar_summary_invisible">Wydarzenia nie są wyświetlane</string>
     <string name="preferences_calendar_delete_cancel">Anuluj</string>

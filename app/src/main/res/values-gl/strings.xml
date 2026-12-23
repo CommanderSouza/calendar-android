@@ -10,8 +10,6 @@
     <string name="preferences_list_add_offline_message">Os calendarios sen conexión NON estarán sincronizados nun servizo na nube e só estarán dispoñibles no seu teléfono.</string>
     <string name="preferences_list_add_offline">Engadir calendario sen conexión</string>
     <string name="preferences_list_add_offline_title">Engadir calendario sen conexión</string>
-    <string name="preferences_list_add_remote_etesync">Engadir calendario EteSync</string>
-    <string name="preferences_list_add_remote">Engadir calendario CalDAV</string>
     <string name="preferences_list_general">Preferenzas xerais</string>
     <string name="preferences_list_calendar_summary_invisible">Os eventos non son amosados</string>
     <string name="preferences_list_calendar_summary_sync_off">Non sincronizado</string>

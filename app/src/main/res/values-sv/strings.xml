@@ -298,7 +298,6 @@
     <string name="preferences_list_add_offline_error_empty">Ange ett kalendernamn!</string>
     <string name="preferences_list_add_offline_title">Lägg till icke uppkopplad kalender</string>
     <string name="preferences_list_add_offline">Lägg till en icke uppkopplad kalender</string>
-    <string name="preferences_list_add_remote">Lägg till CalDAV-kalender</string>
     <string name="preferences_list_general">Generella inställningar</string>
     <string name="preferences_list_calendar_summary_invisible">Händelser visas inte</string>
     <string name="preferences_list_calendar_summary_sync_off">Inte synkroniserad</string>
@@ -340,7 +339,6 @@
 \n
 \nI DAVx⁵ kan \"Hantera kalenderfärger\" inaktiveras för att förhindra detta.</string>
     <string name="preferences_calendar_account_local">Ej uppkopplad kalender</string>
-    <string name="preferences_list_add_remote_etesync">Lägg till EteSync-kalender</string>
     <string name="hint_url">URL</string>
     <string name="duplicate_label">Fördubbla</string>
     <string name="add_calendar">Lägg till kalender</string>

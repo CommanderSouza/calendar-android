@@ -304,9 +304,7 @@
     <string name="preferences_calendar_delete_delete">カレンダーを削除</string>
     <string name="preferences_calendar_delete_cancel">キャンセル</string>
     <string name="preferences_list_calendar_summary_sync_off">同期されていません</string>
-    <string name="preferences_list_add_remote">CalDAV カレンダーを追加</string>
     <string name="preferences_list_general">全般設定</string>
-    <string name="preferences_list_add_remote_etesync">EteSync カレンダーを追加</string>
     <string name="preferences_list_calendar_summary_invisible">予定は表示されていません</string>
     <string name="preferences_list_add_offline">オフラインのカレンダーを追加</string>
     <string name="preferences_list_add_offline_title">オフラインのカレンダーを追加</string>

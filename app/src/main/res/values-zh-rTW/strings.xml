@@ -339,8 +339,6 @@
     <string name="preferences_list_calendar_summary_sync_off">未同步</string>
     <string name="preferences_list_calendar_summary_invisible">未顯示行程</string>
     <string name="preferences_list_general">一般設定</string>
-    <string name="preferences_list_add_remote">新增 CalDAV 行事曆</string>
-    <string name="preferences_list_add_remote_etesync">新增 EteSync 行事曆</string>
     <string name="preferences_list_add_offline">新增離線行事曆</string>
     <string name="preferences_list_add_offline_title">新增離線行事曆</string>
     <string name="preferences_list_add_offline_error_empty">請輸入行事曆名稱！</string>

@@ -345,8 +345,6 @@
     <string name="preferences_calendar_delete_delete">Odstrániť kalendár</string>
     <string name="preferences_list_calendar_summary_invisible">Udalosti sa nezobrazujú</string>
     <string name="preferences_list_general">Všeobecné nastavenia</string>
-    <string name="preferences_list_add_remote">Pridať kalendár CalDAV</string>
-    <string name="preferences_list_add_remote_etesync">Pridať kalendár EteSync</string>
     <string name="preferences_list_add_offline">Pridať offline kalendár</string>
     <string name="preferences_list_add_offline_title">Pridať offline kalendár</string>
     <string name="preferences_list_add_offline_error_empty">Zadajte názov kalendára!</string>

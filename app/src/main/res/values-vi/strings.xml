@@ -231,8 +231,6 @@
     <string name="preferences_list_add_offline_error_empty">Hãy nhập tên lịch!</string>
     <string name="preferences_list_add_offline_title">Thêm lịch ngoại tuyến</string>
     <string name="preferences_list_add_offline">Thêm lịch ngoại tuyến</string>
-    <string name="preferences_list_add_remote_etesync">Thêm lịch EteSync</string>
-    <string name="preferences_list_add_remote">Thêm lịch CalDAV</string>
     <string name="preferences_list_general">Cài đặt chung</string>
     <string name="preferences_list_calendar_summary_invisible">Các sự kiện không được hiển thị</string>
     <string name="preferences_list_calendar_summary_sync_off">Không được đồng bộ hoá</string>

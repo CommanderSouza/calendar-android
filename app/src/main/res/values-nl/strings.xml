@@ -291,8 +291,6 @@
     <string name="changelog">Wijzigingen</string>
     <string name="offline_account_name">Offline agenda</string>
     <string name="preferences_menu_about">Over Calendar</string>
-    <string name="preferences_list_add_remote_etesync">EteSync-agenda toevoegen</string>
-    <string name="preferences_list_add_remote">CalDAV-agenda toevoegen</string>
     <string name="preferences_list_calendar_summary_invisible">Gebeurtenissen worden niet getoond</string>
     <string name="preferences_list_calendar_summary_sync_off">Niet gesynchroniseerd</string>
     <string name="preferences_calendar_delete_cancel">Annuleren</string>

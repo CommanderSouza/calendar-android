@@ -402,8 +402,6 @@
     <string name="preferences_list_calendar_summary_sync_off">Heb ei gydweddu</string>
     <string name="preferences_list_calendar_summary_invisible">Dyw digwyddiadau ddim yn cael eu dangos</string>
     <string name="preferences_list_general">Gosodiadau cyffredinol</string>
-    <string name="preferences_list_add_remote">Ychwanegu calendr CalDAV</string>
-    <string name="preferences_list_add_remote_etesync">Ychwanegu calendr EteSync</string>
     <string name="preferences_list_add_offline">Ychwanegu calendr all-lein</string>
     <string name="preferences_list_add_offline_title">Ychwanegu calendr all-lein</string>
     <string name="preferences_list_add_offline_error_empty">Rhowch enw calendr!</string>

@@ -317,8 +317,6 @@
     <string name="maximum_number_of_lines">מספר שורות מרבי באירוע</string>
     <string name="foreground_notification_channel_description">נדרשות התראות לסנכרון פנימי. ניתן להסתיר את הערוץ הזה ללא חשש.</string>
     <string name="preferences_list_add_offline">הוספת לוח שנה בלתי מקוון</string>
-    <string name="preferences_list_add_remote_etesync">הוספת לוח שנה EteSync</string>
-    <string name="preferences_list_add_remote">הוספת לוח שנה CalDAV</string>
     <string name="preferences_list_general">הגדרות כלליות</string>
     <string name="preferences_list_calendar_summary_invisible">אירועים לא מוצגים</string>
     <string name="preferences_list_calendar_summary_sync_off">לא מסונכרן</string>

@@ -129,7 +129,6 @@
     <string name="preferences_calendar_delete_cancel">Avbryt</string>
     <string name="preferences_list_calendar_summary_invisible">Hende vert ikkje vist</string>
     <string name="preferences_list_general">Hovudinnstillingar</string>
-    <string name="preferences_list_add_remote">Legg til ein CalDAV-kalender</string>
     <string name="preferences_list_add_offline_error_empty">Rit inn eit kalendernamn.</string>
     <string name="preferences_list_add_offline_button">Legg til kalender</string>
     <string name="preferences_list_add_offline_name">Namn</string>
@@ -282,7 +281,6 @@
     <string name="one_and_a_half_hours">1,5 timar</string>
     <string name="preferences_calendar_visible">Vis hende</string>
     <string name="preferences_list_calendar_summary_sync_off">Ikkje synkronisert</string>
-    <string name="preferences_list_add_remote_etesync">Legg til ein EteSync-kalender</string>
     <string name="foreground_notification_channel_description">Krev varsel for å gjera indre synkroniseringar. Du kan trygt skjula denne sambandslina.</string>
     <string name="snooze_label">Vent litt</string>
     <string name="preferences_alerts_custom_snooze_delay_summary_on">Spør om kvar lenge du vil vente med påminningar når du set dei på vent</string>

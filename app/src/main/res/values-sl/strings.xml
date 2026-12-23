@@ -341,8 +341,6 @@
     <string name="preferences_list_calendar_summary_sync_off">Ni sinhronizirano</string>
     <string name="preferences_list_calendar_summary_invisible">Dogodki niso prikazani</string>
     <string name="preferences_list_general">Splošne nastavitve</string>
-    <string name="preferences_list_add_remote">Dodaj koledar CalDAV</string>
-    <string name="preferences_list_add_remote_etesync">Dodaj koledar EteSync</string>
     <string name="preferences_list_add_offline">Dodaj koledar brez povezave</string>
     <string name="preferences_list_add_offline_title">Dodaj koledar brez povezave</string>
     <string name="preferences_list_add_offline_error_empty">Vnesite ime koledarja!</string>

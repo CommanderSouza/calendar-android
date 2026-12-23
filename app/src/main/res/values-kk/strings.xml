@@ -72,8 +72,6 @@
     <string name="preferences_show_week_num_title">Апта нөмірін көрсету</string>
     <string name="preferences_home_tz_title">Үй уақыт белдеуім</string>
     <string name="preferences_default_reminder_default">10</string>
-    <string name="preferences_list_add_remote_etesync">EteSync күнтізбесін қосу</string>
-    <string name="preferences_list_add_remote">CalDAV күнтізбесін қосу</string>
     <string name="show_time_no">Уақытты көрсетпеу</string>
     <string name="cal_import_menu_title">Оқиғаны импорттау</string>
     <string name="two_hours">2 сағат</string>
