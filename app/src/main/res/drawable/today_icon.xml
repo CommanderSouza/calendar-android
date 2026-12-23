@@ -17,12 +17,12 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/today_icon_background"
-        android:drawable="@drawable/sym_today"
+        android:drawable="@drawable/sym_calendar_today"
         android:gravity="center"
         android:bottom="4dp"/>
     <item
         android:id="@+id/today_icon_day"
-        android:drawable="@drawable/sym_today"
+        android:drawable="@drawable/sym_calendar_today"
         android:gravity="center"
         android:bottom="4dp"/>
 </layer-list>

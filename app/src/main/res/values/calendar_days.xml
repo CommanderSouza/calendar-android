@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <!-- The launcher icon with each day of the month, for launchers that show the date (Escale) -->
+    <array name="calendar_icons_dynamic" translatable="false">
+        <item>@drawable/calendar_day_01</item>
+        <item>@drawable/calendar_day_02</item>
+        <item>@drawable/calendar_day_03</item>
+        <item>@drawable/calendar_day_04</item>
+        <item>@drawable/calendar_day_05</item>
+        <item>@drawable/calendar_day_06</item>
+        <item>@drawable/calendar_day_07</item>
+        <item>@drawable/calendar_day_08</item>
+        <item>@drawable/calendar_day_09</item>
+        <item>@drawable/calendar_day_10</item>
+        <item>@drawable/calendar_day_11</item>
+        <item>@drawable/calendar_day_12</item>
+        <item>@drawable/calendar_day_13</item>
+        <item>@drawable/calendar_day_14</item>
+        <item>@drawable/calendar_day_15</item>
+        <item>@drawable/calendar_day_16</item>
+        <item>@drawable/calendar_day_17</item>
+        <item>@drawable/calendar_day_18</item>
+        <item>@drawable/calendar_day_19</item>
+        <item>@drawable/calendar_day_20</item>
+        <item>@drawable/calendar_day_21</item>
+        <item>@drawable/calendar_day_22</item>
+        <item>@drawable/calendar_day_23</item>
+        <item>@drawable/calendar_day_24</item>
+        <item>@drawable/calendar_day_25</item>
+        <item>@drawable/calendar_day_26</item>
+        <item>@drawable/calendar_day_27</item>
+        <item>@drawable/calendar_day_28</item>
+        <item>@drawable/calendar_day_29</item>
+        <item>@drawable/calendar_day_30</item>
+        <item>@drawable/calendar_day_31</item>
+    </array>
+</resources>

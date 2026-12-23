@@ -45,6 +45,8 @@ License 2.0 ([LICENSE.apache2](LICENSE.apache2)).
 
 - [Etar](https://github.com/Etar-Group/Etar-Calendar) (GPL-3.0) by the Etar Project and everyone who helps:
   nearly all of this app.
+- The day numbers in the launcher icon come from Etar's dynamic icons, by the
+  [LineageOS](https://lineageos.org) project (Apache-2.0).
 - [AOSP Calendar](https://android.googlesource.com/platform/packages/apps/Calendar/) (Apache-2.0) by the Android
   Open Source Project, where Etar began, and the
   [Free Software for Android](https://github.com/Free-Software-for-Android/Standalone-Calendar) team's standalone
