@@ -30,6 +30,17 @@ android {
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 	}
 
+	signingConfigs {
+		if (releaseKey.exists() && releasePassword.exists()) {
+			create("release") {
+				storeFile = releaseKey
+				storePassword = releasePassword.readText().trim()
+				keyAlias = "calendar"
+				keyPassword = storePassword
+			}
+		}
+	}
+
 	buildTypes {
 		release {
 			isMinifyEnabled = true
@@ -50,17 +61,6 @@ android {
         buildConfig = true
 		viewBinding = true
 		resValues = true
-	}
-
-	signingConfigs {
-		if (releaseKey.exists() && releasePassword.exists()) {
-			create("release") {
-				storeFile = releaseKey
-				storePassword = releasePassword.readText().trim()
-				keyAlias = "calendar"
-				keyPassword = storePassword
-			}
-		}
 	}
 
 	lint {

@@ -66,3 +66,7 @@
   public *** apply();
 }
 
+
+# Preference screens are named in XML (app:fragment) and made by reflection.
+-keep class * extends androidx.preference.PreferenceFragmentCompat { <init>(); }
+-keep class com.android.calendar.settings.** { <init>(); }
