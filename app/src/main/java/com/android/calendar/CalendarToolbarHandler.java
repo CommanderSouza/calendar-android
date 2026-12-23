@@ -162,12 +162,11 @@ public class CalendarToolbarHandler {
     }
 
     /**
-     * With the view buttons in the toolbar, the month is abbreviated (ie. "23 Sept 2026") so that
-     * the title still fits next to them
+     * The month is abbreviated (ie. "23 Sept 2026") so that the title fits next to the view
+     * buttons in the toolbar
      */
     private int abbrevMonthFlag() {
-        return Utils.getSharedPreference(mContext, GeneralPreferences.KEY_VIEW_SWITCH_BUTTONS, false)
-                ? DateUtils.FORMAT_ABBREV_MONTH : 0;
+        return DateUtils.FORMAT_ABBREV_MONTH;
     }
 
     private String buildMonthYearDate() {

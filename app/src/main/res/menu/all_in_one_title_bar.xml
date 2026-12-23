@@ -18,7 +18,7 @@
 <menu
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
-    <!-- One-tap switch to the other views (setting "View buttons in the toolbar") -->
+    <!-- One tap to each view other than the one shown -->
     <item
         android:id="@+id/action_view_month"
         android:icon="@drawable/sym_calendar_view_month"
@@ -31,6 +31,13 @@
         android:icon="@drawable/sym_calendar_view_week"
         android:orderInCategory="1"
         android:title="@string/week_view"
+        android:visible="false"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_view_agenda"
+        android:icon="@drawable/sym_view_agenda"
+        android:orderInCategory="1"
+        android:title="@string/agenda_view"
         android:visible="false"
         app:showAsAction="ifRoom" />
     <item
@@ -85,5 +92,15 @@
         android:alphabeticShortcut="v"
         android:title="@string/view_settings"
         android:orderInCategory="8"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_settings"
+        android:title="@string/menu_preferences"
+        android:orderInCategory="9"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_about"
+        android:title="@string/preferences_menu_about"
+        android:orderInCategory="10"
         app:showAsAction="never" />
 </menu>

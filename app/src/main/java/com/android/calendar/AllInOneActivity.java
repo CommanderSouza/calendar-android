@@ -69,8 +69,6 @@ import androidx.appcompat.widget.SearchView;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
-import androidx.core.view.GravityCompat;
-import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
@@ -93,7 +91,6 @@ import com.google.android.material.datepicker.CalendarConstraints;
 import com.google.android.material.datepicker.MaterialDatePicker;
 import com.google.android.material.datepicker.MaterialPickerOnPositiveButtonClickListener;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import com.google.android.material.navigation.NavigationView;
 
 import java.io.File;
 import java.time.DateTimeException;
@@ -115,7 +112,7 @@ import ws.xsoh.etar.databinding.AllInOneMaterialBinding;
 import ws.xsoh.etar.databinding.DateRangeTitleBinding;
 
 public class AllInOneActivity extends AbstractCalendarActivity implements EventHandler,
-        OnSharedPreferenceChangeListener, SearchView.OnQueryTextListener, SearchView.OnSuggestionListener, NavigationView.OnNavigationItemSelectedListener {
+        OnSharedPreferenceChangeListener, SearchView.OnQueryTextListener, SearchView.OnSuggestionListener {
     private static final String TAG = "AllInOneActivity";
     private static final boolean DEBUG = false;
     private static final String EVENT_INFO_FRAGMENT_TAG = "EventInfoFragment";
@@ -212,9 +209,7 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
     private boolean mIntentAllDay = false;
     private Activity mActivity;
     private AllInOneMaterialBinding binding;
-    private DrawerLayout mDrawerLayout;
     private Toolbar mToolbar;
-    private NavigationView mNavigationView;
     private CalendarToolbarHandler mCalendarToolbarHandler;
     // Action bar
     private ActionBar mActionBar;
@@ -361,8 +356,6 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
         setContentView(binding.getRoot());
 
 
-        mDrawerLayout = binding.drawerLayout;
-        mNavigationView = binding.navigationView;
 
         mFab = binding.floatingActionButton;
 
@@ -374,7 +367,7 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
         }
 
         setupToolbar(viewType);
-        setupNavDrawer();
+        showActionBar();
         setupFloatingActionButton();
 
         mHomeTime = binding.include.homeTime;
@@ -513,21 +506,11 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
         }
         setSupportActionBar(mToolbar);
 
-        mToolbar.setNavigationOnClickListener(v -> AllInOneActivity.this.openDrawer());
         mToolbar.setOnClickListener(v -> goToDate());
         mActionBar = getSupportActionBar();
         if (mActionBar == null) return;
-        mActionBar.setDisplayHomeAsUpEnabled(true);
-        mActionBar.setHomeButtonEnabled(true);
-    }
-
-    public void openDrawer() {
-        mDrawerLayout.openDrawer(GravityCompat.START);
-    }
-
-    public void setupNavDrawer() {
-        mNavigationView.setNavigationItemSelectedListener(this);
-        showActionBar();
+        mActionBar.setDisplayHomeAsUpEnabled(false);
+        mActionBar.setHomeButtonEnabled(false);
     }
 
     public void setupFloatingActionButton() {
@@ -895,25 +878,22 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
     private static final int REQUEST_CODE_IMPORT = 101;
 
     /**
-     * Shows, in the toolbar, one button for each of the day, week and month views other than
-     * the current one, when the "View buttons in the toolbar" setting is enabled
+     * Shows, in the toolbar, one button for each view other than the current one
      */
     private void updateViewSwitchButtons() {
         if (mOptionsMenu == null) {
             return;
         }
-        boolean enabled = Utils.getSharedPreference(this,
-                GeneralPreferences.KEY_VIEW_SWITCH_BUTTONS, false);
-        setViewSwitchButton(R.id.action_view_day, enabled && mCurrentView != ViewType.DAY);
-        setViewSwitchButton(R.id.action_view_week, enabled && mCurrentView != ViewType.WEEK);
-        setViewSwitchButton(R.id.action_view_month, enabled && mCurrentView != ViewType.MONTH);
+        setViewSwitchButton(R.id.action_view_day, mCurrentView != ViewType.DAY);
+        setViewSwitchButton(R.id.action_view_week, mCurrentView != ViewType.WEEK);
+        setViewSwitchButton(R.id.action_view_month, mCurrentView != ViewType.MONTH);
+        setViewSwitchButton(R.id.action_view_agenda, mCurrentView != ViewType.AGENDA);
 
         // On phones, Android only keeps two "if room" icons next to the overflow menu : force the
         // "Today" icon so that it is not pushed into the overflow menu by the view buttons
         MenuItem today = mOptionsMenu.findItem(R.id.action_today);
         if (today != null) {
-            today.setShowAsAction(enabled
-                    ? MenuItem.SHOW_AS_ACTION_ALWAYS : MenuItem.SHOW_AS_ACTION_IF_ROOM);
+            today.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
         }
     }
 
@@ -948,6 +928,15 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
             return true;
         } else if (itemId == R.id.action_view_month) {
             mController.sendEvent(this, EventType.GO_TO, null, null, -1, ViewType.MONTH);
+            return true;
+        } else if (itemId == R.id.action_view_agenda) {
+            mController.sendEvent(this, EventType.GO_TO, null, null, -1, ViewType.AGENDA);
+            return true;
+        } else if (itemId == R.id.action_settings) {
+            mController.sendEvent(this, EventType.LAUNCH_SETTINGS, null, null, 0, 0);
+            return true;
+        } else if (itemId == R.id.action_about) {
+            startActivity(new Intent(this, AboutActivity.class));
             return true;
         } else if (itemId == R.id.action_goto) {
             goToDate();
@@ -1001,35 +990,6 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
             }
         }
         super.onActivityResult(requestCode, resultCode, data);
-    }
-
-    @Override
-    public boolean onNavigationItemSelected(MenuItem item) {
-        final int itemId = item.getItemId();
-        if (itemId == R.id.day_menu_item) {
-            if (mCurrentView != ViewType.DAY) {
-                switchToView(ViewType.DAY);
-            }
-        } else if (itemId == R.id.week_menu_item) {
-            if (mCurrentView != ViewType.WEEK) {
-                switchToView(ViewType.WEEK);
-            }
-        } else if (itemId == R.id.month_menu_item) {
-            if (mCurrentView != ViewType.MONTH) {
-                mController.sendEvent(this, EventType.GO_TO, null, null, -1, ViewType.MONTH);
-            }
-        } else if (itemId == R.id.agenda_menu_item) {
-            if (mCurrentView != ViewType.AGENDA) {
-                switchToView(ViewType.AGENDA);
-            }
-        } else if (itemId == R.id.action_settings) {
-            mController.sendEvent(this, EventType.LAUNCH_SETTINGS, null, null, 0, 0);
-        } else if (itemId == R.id.action_about) {
-            Intent intent = new Intent(this, AboutActivity.class);
-            startActivity(intent);
-        }
-        mDrawerLayout.closeDrawers();
-        return true;
     }
 
     /**
@@ -1104,21 +1064,18 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
         Fragment secFrag = null;
         switch (viewType) {
             case ViewType.AGENDA:
-                mNavigationView.getMenu().findItem(R.id.agenda_menu_item).setChecked(true);
                 frag = new AgendaFragment(timeMillis, false);
                 if (mIsTabletConfig) {
                     mToolbar.setTitle(R.string.agenda_view);
                 }
                 break;
             case ViewType.DAY:
-                mNavigationView.getMenu().findItem(R.id.day_menu_item).setChecked(true);
                 frag = new DayFragment(timeMillis, 1);
                 if (mIsTabletConfig) {
                     mToolbar.setTitle(R.string.day_view);
                 }
                 break;
             case ViewType.MONTH:
-                mNavigationView.getMenu().findItem(R.id.month_menu_item).setChecked(true);
                 frag = new MonthByWeekFragment(timeMillis, false);
                 if (mShowAgendaWithMonth) {
                     secFrag = new AgendaFragment(timeMillis, false);
@@ -1129,7 +1086,6 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
                 break;
             case ViewType.WEEK:
             default:
-                mNavigationView.getMenu().findItem(R.id.week_menu_item).setChecked(true);
                 frag = new DayFragment(timeMillis, Utils.getDaysPerWeek(this));
                 if (mIsTabletConfig) {
                     mToolbar.setTitle(R.string.week_view);

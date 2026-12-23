@@ -401,8 +401,6 @@
     <string name="week_start_locale_default">מיקום ברירת מחדל</string>
     <string name="cal_export_success">אירוע יוצא בהצלחה</string>
     <string name="cal_export_error">ייצוא אירוע נכשל</string>
-    <string name="preferences_view_switch_buttons">הצג כפתורים בסרגל הכלים</string>
-    <string name="preferences_view_switch_buttons_summary">לעבור בין תצוגת יום, שבוע וחודש בלחיצה אחת (חודשים מקוצרים בכותרת)</string>
     <string name="preferences_staggered_display_title">תצוגה חופפת</string>
     <string name="preferences_staggered_display_summary">הצגת אירועים חופפים בפריסה מדורגת</string>
     <string name="cal_export_calendar_title">ייצא לוח שנה</string>
