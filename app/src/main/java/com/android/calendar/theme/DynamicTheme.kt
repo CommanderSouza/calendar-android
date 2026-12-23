@@ -79,19 +79,7 @@ private fun Context.getStyledAttributeColor(id: Int): Int {
     return styledAttr
 }
 
-fun getDialogStyle(context: Context): Int {
-    val theme = ThemeUtils.getTheme(context)
-    when (theme) {
-        Theme.SYSTEM -> if (isSystemInDarkTheme(context)) {
-            return android.R.style.Theme_DeviceDefault_Dialog
-        } else {
-            return android.R.style.Theme_DeviceDefault_Light_Dialog
-        }
-
-        Theme.LIGHT -> return android.R.style.Theme_DeviceDefault_Light_Dialog
-        Theme.DARK -> return android.R.style.Theme_DeviceDefault_Dialog
-    }
-}
+fun getDialogStyle(context: Context): Int = R.style.Theme_Calendar_Dialog
 
 /** The widget's background: Escale's surface, light or dark with the theme. */
 fun getWidgetBackgroundStyle(context: Context): Int = R.color.escale_surface_container
