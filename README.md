@@ -4,10 +4,12 @@ Calendar shows and edits the events of an Android phone. It is a fork of
 [Etar](https://github.com/Etar-Group/Etar-Calendar), made to look and work as one with
 [Escale](https://github.com/CommanderSouza/escale), a launcher. It does not use the network.
 
+<img src="docs/screenshot.png" alt="Calendar: the week, and the settings in the dark theme" width="480">
+
 ## Features
 
 - **Month, week, day and agenda views**, over every calendar Android has: the ones synced by Escale or DAVx5, and
-  offline calendars made in the app.
+  offline calendars made in the app. Settings are grouped as in Escale.
 - **Reminders** as notifications, with snooze and quick replies; event editing with repeats, guests and time zones.
 - **Import and export** of `.ics` files, and sharing of events.
 - **Widgets**: agenda, month and week.
