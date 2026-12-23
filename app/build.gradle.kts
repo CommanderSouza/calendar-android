@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    id("io.github.takahirom.roborazzi")
 }
 
 // The release key lives outside the repo and the cloud: ~/.secrets/calendar-android.jks, its
@@ -63,6 +64,17 @@ android {
 		resValues = true
 	}
 
+	testOptions {
+		unitTests {
+			// Robolectric draws the screenshot tests with the app's own resources.
+			isIncludeAndroidResources = true
+			all {
+				it.jvmArgs("--add-exports=java.base/jdk.internal.access=ALL-UNNAMED", "--add-opens=java.base/java.io=ALL-UNNAMED")
+				it.maxHeapSize = "2g"
+			}
+		}
+	}
+
 	lint {
 		lintConfig = file("lint.xml")
 		// TODO: Resolve lint errors due to 363aa9c237a33e9e1a40bdfd9039dcaaa855a5a0
@@ -101,6 +113,9 @@ dependencies {
     implementation(libs.androidx.concurrent.futures)
     testImplementation(libs.junit)
 	testImplementation(libs.androidx.test.runner)
+	// Screenshot tests of the main screens (src/test/screenshots), drawn on the JVM.
+	testImplementation("org.robolectric:robolectric:4.17")
+	testImplementation("io.github.takahirom.roborazzi:roborazzi:1.83.0")
 	androidTestImplementation(libs.androidx.test.runner)
 
 	coreLibraryDesugaring(libs.android.tools.desugar)
