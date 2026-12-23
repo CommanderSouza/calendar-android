@@ -22,7 +22,7 @@ android {
 	compileSdk = 37
 
 	defaultConfig {
-		minSdk = 24
+		minSdk = 30
 		targetSdk = 37
 		versionCode = project.property("VERSION_CODE").toString().toInt()
 		versionName = project.property("VERSION_NAME").toString()
