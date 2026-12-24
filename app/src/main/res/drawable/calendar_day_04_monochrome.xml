@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- SPDX-License-Identifier: GPL-3.0-or-later. Day numbers from Etar (LineageOS, Apache-2.0). Made by tools/days.py -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Digits from Open Sans. Made by tools/days.py -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M40,36h28a6,6 0 0 1 6,6v26a6,6 0 0 1 -6,6h-28a6,6 0 0 1 -6,-6v-26a6,6 0 0 1 6,-6zM 59.647 63.255 V 65.656 H 48.502 L 48.353 63.797 L 54.802 53.565 H 57.235 L 54.600 57.974 L 51.392 63.255 H 59.647 Z M 57.894 53.565 V 69.035 H 54.834 V 53.565 H 57.894 Z" />
+    <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M40,36h28a6,6 0 0 1 6,6v26a6,6 0 0 1 -6,6h-28a6,6 0 0 1 -6,-6v-26a6,6 0 0 1 6,-6zM60.78 61.27H58.62V65H54.9V61.27H47.22V58.62L55.11 47H58.62V58.31H60.78ZM54.9 58.31V55.26Q54.9 54.68 54.93 53.86Q54.96 53.03 55 52.31Q55.03 51.59 55.06 51.36H54.96Q54.5 52.36 53.86 53.33L50.56 58.31Z" />
     <path android:fillColor="#FFFFFF" android:pathData="M43,35.5a1.5,1.5 0 0 1 3,0v5a1.5,1.5 0 0 1 -3,0zM62,35.5a1.5,1.5 0 0 1 3,0v5a1.5,1.5 0 0 1 -3,0z" />
 </vector>

@@ -18,8 +18,8 @@ Calendar shows and edits the events of an Android phone. It is a fork of
 - **Escale and Android's intents**: opens events, new events and calendar links the way a default calendar app
   should.
 
-What differs from Etar: the look above, Material Symbols icons, a new icon and name, and no colour themes, black
-mode, dynamic day icons or donation pages. Installs beside Etar. The rest follows its releases.
+What differs from Etar: the look above, Material Symbols icons, a new name, a new icon with the day of the month,
+and no colour themes, black mode or donation pages. Installs beside Etar. The rest follows its releases.
 
 ## Install
 
@@ -47,8 +47,7 @@ License 2.0 ([LICENSE.apache2](LICENSE.apache2)).
 
 - [Etar](https://github.com/Etar-Group/Etar-Calendar) (GPL-3.0) by the Etar Project and everyone who helps:
   nearly all of this app.
-- The day numbers in the launcher icon come from Etar's dynamic icons, by the
-  [LineageOS](https://lineageos.org) project (Apache-2.0).
+- [Open Sans](https://github.com/googlefonts/opensans) (OFL-1.1): the day numbers in the launcher icon.
 - [AOSP Calendar](https://android.googlesource.com/platform/packages/apps/Calendar/) (Apache-2.0) by the Android
   Open Source Project, where Etar began, and the
   [Free Software for Android](https://github.com/Free-Software-for-Android/Standalone-Calendar) team's standalone
