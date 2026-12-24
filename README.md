@@ -4,7 +4,7 @@ Calendar shows and edits the events of an Android phone. It is a fork of
 [Etar](https://github.com/Etar-Group/Etar-Calendar), made to look and work as one with
 [Escale](https://github.com/CommanderSouza/escale), a launcher. It does not use the network.
 
-<img src="docs/screenshot.png" alt="Calendar: the week, and the settings in the dark theme" width="480">
+<img src="docs/screenshot.png" alt="Calendar: the agenda, and the month in the dark theme" width="480">
 
 ## Features
 
