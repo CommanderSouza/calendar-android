@@ -67,8 +67,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center_vertical"
-                        android:layout_marginStart="4dp"
-                        app:thumbTint="@color/preference_material_switch_color"/>
+                        android:layout_marginStart="4dp"/>
                 </LinearLayout>
 
                 <LinearLayout
