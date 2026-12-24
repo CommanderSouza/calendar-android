@@ -20,8 +20,11 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Paint.Style;
+import android.graphics.Rect;
 import android.util.AttributeSet;
 import android.view.View;
+
+import local.escale.theme.EscaleShapes;
 
 
 
@@ -97,36 +100,17 @@ public class ColorChipView extends View {
             case DRAW_FADED:
             case DRAW_FULL:
                 mPaint.setStrokeWidth(mDefStrokeWidth);
-                c.drawRect(0, 0, right, bottom, mPaint);
+                EscaleShapes.drawEvent(getContext(), c, new Rect(0, 0, right, bottom), mPaint);
                 break;
             case DRAW_BORDER:
                 if (mBorderWidth <= 0) {
                     return;
                 }
-                int halfBorderWidth = mBorderWidth / 2;
-                int top = halfBorderWidth;
-                int left = halfBorderWidth;
+                int half = mBorderWidth / 2;
                 mPaint.setStrokeWidth(mBorderWidth);
-
-                float[] lines = new float[16];
-                int ptr = 0;
-                lines [ptr++] = 0;
-                lines [ptr++] = top;
-                lines [ptr++] = right;
-                lines [ptr++] = top;
-                lines [ptr++] = 0;
-                lines [ptr++] = bottom - halfBorderWidth;
-                lines [ptr++] = right;
-                lines [ptr++] = bottom - halfBorderWidth;
-                lines [ptr++] = left;
-                lines [ptr++] = 0;
-                lines [ptr++] = left;
-                lines [ptr++] = bottom;
-                lines [ptr++] = right - halfBorderWidth;
-                lines [ptr++] = 0;
-                lines [ptr++] = right - halfBorderWidth;
-                lines [ptr++] = bottom;
-                c.drawLines(lines, mPaint);
+                mPaint.setStyle(Style.STROKE);
+                EscaleShapes.drawEvent(getContext(), c, new Rect(half, half, right - half, bottom - half), mPaint);
+                mPaint.setStyle(Style.FILL_AND_STROKE);
                 break;
         }
     }

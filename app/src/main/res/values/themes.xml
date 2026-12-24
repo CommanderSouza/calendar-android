@@ -50,7 +50,27 @@
         <item name="android:windowBackground">@color/escale_background</item>
         <item name="android:forceDarkAllowed">false</item>
         <item name="autoCompleteTextViewStyle">@style/actionbar_cursor</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Calendar.Alert</item>
+        <item name="preferenceTheme">@style/ThemeOverlay.Calendar.Preference</item>
         <item name="calendarSpinnerDisabledTextColor">@color/calendar_item_disabled</item>
+    </style>
+
+    <!-- Dialog buttons stay plain text, disabled ones too -->
+    <style name="ThemeOverlay.Calendar.Alert" parent="ThemeOverlay.Material3Expressive.MaterialAlertDialog">
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Calendar.DialogButton</item>
+    </style>
+
+    <style name="Widget.Calendar.DialogButton" parent="Widget.Material3Expressive.Button.TextButton.Dialog">
+        <item name="backgroundTint">@android:color/transparent</item>
+    </style>
+
+    <!-- Settings with Material 3 switches -->
+    <style name="ThemeOverlay.Calendar.Preference" parent="PreferenceThemeOverlay">
+        <item name="switchPreferenceCompatStyle">@style/Preference.Calendar.Switch</item>
+    </style>
+
+    <style name="Preference.Calendar.Switch" parent="Preference.SwitchPreferenceCompat.Material">
+        <item name="android:widgetLayout">@layout/escale_preference_switch</item>
     </style>
 
     <style name="Theme.Calendar" parent="BaseTheme">

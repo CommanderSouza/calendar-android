@@ -16,14 +16,14 @@
 
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:background="@color/agenda_day_bar_background_color"
+    android:background="@color/escale_surface"
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
     <View
         android:id="@+id/top_divider_simple"
         android:layout_height="1px"
-        android:background="@color/agenda_list_separator_color"
+        android:background="@android:color/transparent"
         android:layout_width="match_parent" />
     <View
         android:id="@+id/top_divider_past_present"
@@ -34,22 +34,25 @@
     <LinearLayout
         android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_marginLeft="16dip"
+        android:layout_marginLeft="28dip"
+        android:gravity="center_vertical"
+        android:paddingBottom="8dip"
         android:layout_height="wrap_content"
         android:minHeight="48dip">
         <TextView
             android:id="@+id/day"
             android:layout_height="wrap_content"
             android:layout_width="match_parent"
-            android:layout_marginTop="4dip"
-            android:layout_marginBottom="-8dip"
+            android:layout_marginTop="8dip"
             android:singleLine="true"
+            android:textColor="@color/escale_secondary"
             android:textSize="12sp" />
         <TextView
             android:id="@+id/date"
             android:layout_height="wrap_content"
             android:layout_width="match_parent"
             android:singleLine="true"
-            android:textSize="24sp" />
+            android:textColor="@color/escale_on_surface"
+            android:textSize="16sp" />
     </LinearLayout>
 </LinearLayout>

@@ -43,7 +43,6 @@ import android.view.MotionEvent;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityManager;
 
-import androidx.core.content.ContextCompat;
 
 import com.android.calendar.Event;
 import com.android.calendar.LunarUtils;
@@ -61,6 +60,8 @@ import java.util.ListIterator;
 import java.util.Locale;
 
 import ws.xsoh.etar.R;
+
+import local.escale.theme.EscaleShapes;
 
 public class MonthWeekEventsView extends SimpleWeekView {
 
@@ -561,14 +562,7 @@ public class MonthWeekEventsView extends SimpleWeekView {
             canvas.drawRect(r, p);
         }
         if (mHasToday) {
-            int selectedColor = ContextCompat.getColor(mContext, R.color.escale_primary);
-
-            if (Utils.getSharedPreference(mContext, "pref_theme", "light").equals("light")) {
-                p.setColor(selectedColor);
-                p.setAlpha(72);
-            } else {
-                p.setColor(mMonthBGTodayColor);
-            }
+            p.setColor(mMonthBGTodayColor);
             r.left = computeDayLeftPosition(mTodayIndex);
             r.right = computeDayLeftPosition(mTodayIndex + 1);
             canvas.drawRect(r, p);
@@ -1551,7 +1545,7 @@ public class MonthWeekEventsView extends SimpleWeekView {
             mEventSquarePaint.setColor(getRectangleColor());
             mEventSquarePaint.setAlpha(Utils.getEventStatusAlpha(mEvent.status,
                     mEventSquarePaint.getAlpha()));
-            canvas.drawRect(r, mEventSquarePaint);
+            EscaleShapes.drawEvent(mContext, canvas, r, mEventSquarePaint);
         }
 
         protected int getAvailableSpaceForText(int spanningDays) {

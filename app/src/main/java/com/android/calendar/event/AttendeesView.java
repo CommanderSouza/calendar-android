@@ -103,7 +103,7 @@ public class AttendeesView extends LinearLayout implements View.OnClickListener 
         mPresenceQueryHandler = new PresenceQueryHandler(context.getContentResolver());
 
         final Resources resources = context.getResources();
-        mDefaultBadge = ContextCompat.getDrawable(context, R.drawable.ic_contact_picture);
+        mDefaultBadge = ContextCompat.getDrawable(context, R.drawable.escale_attendee);
         mNoResponsePhotoAlpha =
             resources.getInteger(R.integer.noresponse_attendee_photo_alpha_level);
         mDefaultPhotoAlpha = resources.getInteger(R.integer.default_attendee_photo_alpha_level);

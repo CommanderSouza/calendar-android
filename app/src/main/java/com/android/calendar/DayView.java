@@ -97,6 +97,8 @@ import java.util.regex.Pattern;
 
 import ws.xsoh.etar.R;
 
+import local.escale.theme.EscaleShapes;
+
 /**
  * View for multi-day view. So far only 1 and 7 day have been tested.
  */
@@ -763,8 +765,10 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
             DAY_HEADER_HEIGHT = (int) (DAY_HEADER_HEIGHT + DAY_HEADER_FONT_SIZE + 2);
         }
 
-        mCurrentTimeLine = ResourcesCompat.getDrawable(mResources, R.drawable.timeline_indicator_holo_light, null);
-        mCurrentTimeAnimateLine = ResourcesCompat.getDrawable(mResources, R.drawable.timeline_indicator_activated_holo_light, null);
+        mCurrentTimeLine = ResourcesCompat.getDrawable(mResources, R.drawable.timeline_indicator_holo_light, null).mutate();
+        mCurrentTimeLine.setTint(ResourcesCompat.getColor(mResources, R.color.escale_primary, null));
+        mCurrentTimeAnimateLine = ResourcesCompat.getDrawable(mResources, R.drawable.timeline_indicator_activated_holo_light, null).mutate();
+        mCurrentTimeAnimateLine.setTint(ResourcesCompat.getColor(mResources, R.color.escale_primary, null));
         mExpandAlldayDrawable = ResourcesCompat.getDrawable(mResources, R.drawable.sym_expand_more, null);
         mCollapseAlldayDrawable = ResourcesCompat.getDrawable(mResources, R.drawable.sym_expand_less, null);
         mNewEventHintColor =  ResourcesCompat.getColor(mResources, R.color.new_event_hint_text_color, null);
@@ -3566,12 +3570,12 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
             canvas.save();
             if (canvas.clipRect(visibleLeft, visibleTop, visibleRight, visibleBot)) {
                 p.setShadowLayer(STAGGERED_EVENT_SHADOW_WIDTH, 0f, 0f, mStaggeredEventShadowColor);
-                canvas.drawRect(r, p);
+                EscaleShapes.drawEvent(mContext, canvas, r, p);
                 p.clearShadowLayer();
             }
             canvas.restore();
         } else {
-            canvas.drawRect(r, p);
+            EscaleShapes.drawEvent(mContext, canvas, r, p);
         }
 
         // Restore paint settings
@@ -3596,7 +3600,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
 
             if (paintIt) {
                 p.setColor(color);
-                canvas.drawRect(r, p);
+                EscaleShapes.drawEvent(mContext, canvas, r, p);
             }
             p.setAntiAlias(true);
         }

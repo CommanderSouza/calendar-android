@@ -54,6 +54,8 @@ import java.util.Date;
 
 import ws.xsoh.etar.R;
 
+import local.escale.theme.EscaleShapes;
+
 /**
  * Allows the user to quickly create a new all-day event from the calendar's month view.
  */
@@ -300,7 +302,7 @@ public class CreateEventDialogFragment extends DialogFragment implements TextWat
 
         mCalendarId = cursor.getLong(calendarIdIndex);
         mCalendarOwner = cursor.getString(calendarOwnerIndex);
-        mColor.setBackgroundColor(Utils.getDisplayColorFromColor(getActivity(), cursor
+        EscaleShapes.chip(mColor, Utils.getDisplayColorFromColor(getActivity(), cursor
                 .getInt(colorIndex)));
         String accountName = cursor.getString(accountNameIndex);
         String calendarName = cursor.getString(calendarNameIndex);

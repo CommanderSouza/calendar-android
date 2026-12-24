@@ -27,7 +27,6 @@ import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.TextView;
 
-import com.android.calendar.theme.DynamicThemeKt;
 import com.android.calendar.Utils;
 import com.android.calendar.agenda.AgendaWindowAdapter.DayAdapterInfo;
 import com.android.calendar.calendarcommon2.Time;
@@ -39,6 +38,8 @@ import java.util.LinkedList;
 import java.util.Locale;
 
 import ws.xsoh.etar.R;
+
+import local.escale.theme.EscaleShapes;
 
 public class AgendaByDayAdapter extends BaseAdapter {
     static final int TYPE_LAST = 2;
@@ -235,14 +236,7 @@ public class AgendaByDayAdapter extends BaseAdapter {
             holder.dayView.setText(dayViewText);
             holder.dateView.setText(dateViewText);
 
-            // Set the background of the view, it is grayed for day that are in the past and today
-            if (row.mDay > mTodayJulianDay) {
-                agendaDayView.setBackgroundResource(DynamicThemeKt.getDrawableId(mContext, "agenda_item_bg_primary"));
-                holder.grayed = false;
-            } else {
-                agendaDayView.setBackgroundResource(DynamicThemeKt.getDrawableId(mContext, "agenda_item_bg_secondary"));
-                holder.grayed = true;
-            }
+            holder.grayed = row.mDay <= mTodayJulianDay;
             return agendaDayView;
         } else if (row.mType == TYPE_MEETING) {
             View itemView = mAgendaAdapter.getView(row.mPosition, convertView, parent);
@@ -259,18 +253,18 @@ public class AgendaByDayAdapter extends BaseAdapter {
                 title.setText(title.getText());
             }
 
-            // if event in the past or started already, un-bold the title and set the background
+            // if event in the past or started already, un-bold the title
             if ((!allDay && row.mEventStartTimeMilli <= System.currentTimeMillis()) ||
                     (allDay && row.mDay <= mTodayJulianDay)) {
-                itemView.setBackgroundResource(DynamicThemeKt.getDrawableId(mContext, "agenda_item_bg_secondary"));
                 title.setTypeface(Typeface.DEFAULT);
                 holder.grayed = true;
             } else {
-                itemView.setBackgroundResource(DynamicThemeKt.getDrawableId(mContext, "agenda_item_bg_primary"));
                 title.setTypeface(Typeface.DEFAULT_BOLD);
                 holder.grayed = false;
             }
             holder.julianDay = row.mDay;
+            EscaleShapes.agendaRow(itemView, position == 0 || mRowInfo.get(position - 1).mType == TYPE_DAY,
+                    position == mRowInfo.size() - 1 || mRowInfo.get(position + 1).mType == TYPE_DAY);
             return itemView;
         } else {
             // Error

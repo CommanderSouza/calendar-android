@@ -165,8 +165,7 @@
                     android:paddingRight="8dip"
                     android:layout_marginLeft="8dip"
                     android:layout_marginRight="8dip"
-                    android:textAppearance="?android:attr/textAppearanceMedium"
-                    style="?android:attr/listSeparatorTextViewStyle"
+                    style="@style/EscaleSectionLabel"
                     android:text="@string/view_event_response_label" />
                 <RadioGroup
                     android:id="@+id/response_value"
@@ -215,7 +214,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
                 <View
-                    android:background="?android:attr/listDivider"
+                    android:background="@android:color/transparent"
                     android:layout_height="1px"
                     android:layout_width="match_parent"
                     android:layout_marginLeft="8dip"
@@ -247,7 +246,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
                 <View
-                    android:background="?android:attr/listDivider"
+                    android:background="@android:color/transparent"
                     android:layout_height="1px"
                     android:layout_width="match_parent"
                     android:layout_marginLeft="8dip"
@@ -293,8 +292,7 @@
                 android:layout_marginEnd="8dp"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="0dp"
-                android:textAppearance="?android:attr/textAppearanceMedium"
-                style="?android:attr/listSeparatorTextViewStyle"
+                style="@style/EscaleSectionLabel"
                 android:text="@string/event_info_reminders_label" />
             <LinearLayout
                 android:id="@+id/reminder_items_container"

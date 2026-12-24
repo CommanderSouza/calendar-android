@@ -144,6 +144,8 @@ import java.util.stream.Stream;
 import ws.xsoh.etar.BuildConfig;
 import ws.xsoh.etar.R;
 
+import local.escale.theme.EscaleShapes;
+
 public class EventInfoFragment extends DialogFragment implements OnCheckedChangeListener,
         CalendarController.EventHandler, OnClickListener, DeleteEventHelper.DeleteNotifyListener,
         OnColorSelectedListener {
@@ -1579,7 +1581,7 @@ public class EventInfoFragment extends DialogFragment implements OnCheckedChange
         String description = mEventCursor.getString(EVENT_INDEX_DESCRIPTION);
         String rRule = mEventCursor.getString(EVENT_INDEX_RRULE);
 
-        mHeadlines.setBackgroundColor(mCurrentColor);
+        EscaleShapes.headline(mHeadlines, mCurrentColor);
 
         // What
         if (eventName != null) {
@@ -2411,7 +2413,7 @@ public class EventInfoFragment extends DialogFragment implements OnCheckedChange
     public void onColorSelected(int color) {
         mCurrentColor = color;
         mCurrentColorKey = mDisplayColorKeyMap.get(color);
-        mHeadlines.setBackgroundColor(color);
+        EscaleShapes.headline(mHeadlines, color);
 
         updateAdaptiveTextAndIconColors();
 

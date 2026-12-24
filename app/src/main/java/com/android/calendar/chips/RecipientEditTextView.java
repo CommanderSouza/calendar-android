@@ -1072,7 +1072,7 @@ public class RecipientEditTextView extends AppCompatMultiAutoCompleteTextView im
 
     private int getDefaultChipTextColor(RecipientEntry contact) {
         return contact.isValid() ? mUnselectedChipTextColor :
-                ContextCompat.getColor(getContext(), android.R.color.black);
+                ContextCompat.getColor(getContext(), R.color.escale_on_error_container);
     }
 
     private int getDefaultChipBackgroundColor(RecipientEntry contact) {
@@ -1251,7 +1251,7 @@ public class RecipientEditTextView extends AppCompatMultiAutoCompleteTextView im
 
         mUnselectedChipTextColor = a.getColor(
                 R.styleable.RecipientEditTextView_unselectedChipTextColor,
-                ContextCompat.getColor(context, R.color.chips_dropdown_text_default));
+                ContextCompat.getColor(context, R.color.escale_on_primary_container));
 
         mUnselectedChipBackgroundColor = a.getColor(
                 R.styleable.RecipientEditTextView_unselectedChipBackgroundColor,

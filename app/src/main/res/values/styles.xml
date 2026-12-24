@@ -110,7 +110,7 @@
 
     <style name="TextAppearance.EditEvent">
         <item name="android:textAppearance">?android:attr/textAppearanceMedium</item>
-        <item name="android:textSize">18sp</item>
+        <item name="android:textSize">16sp</item>
     </style>
 
     <style name="TextAppearance.EditEvent_Value" parent="TextAppearance.EditEvent">
@@ -135,13 +135,27 @@
     </style>
 
 
+    <!-- A date, time or zone of the event form: the shape of a content button -->
+    <style name="EscaleFieldButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="shapeAppearance">?attr/shapeAppearanceCornerMedium</item>
+        <item name="android:textColor">@color/escale_on_surface</item>
+    </style>
+
+    <!-- The small title over a group, as in Escale's settings -->
+    <style name="EscaleSectionLabel">
+        <item name="android:textAppearance">?attr/textAppearanceTitleSmall</item>
+        <item name="android:textColor">@color/escale_secondary</item>
+        <item name="android:paddingTop">16dp</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+
     <style name="EditEventSeparator">
-        <item name="android:layout_height">2dp</item>
+        <item name="android:layout_height">1dp</item>
         <item name="android:layout_width">0dp</item>
-        <item name="android:layout_marginStart">12dp</item>
-        <item name="android:layout_marginEnd">12dp</item>
+        <item name="android:layout_marginStart">11dp</item>
+        <item name="android:layout_marginEnd">11dp</item>
         <item name="android:layout_marginTop">16dp</item>
-        <item name="android:background">@color/edit_event_separator</item>
+        <item name="android:background">@color/escale_outline_variant</item>
     </style>
 
     <style name="EditEventCustomActionButtonText">

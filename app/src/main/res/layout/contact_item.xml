@@ -53,7 +53,7 @@
             android:layout_gravity="center_vertical"
             android:layout_width="48dip"
             android:layout_height="48dip"
-            android:src="@drawable/ic_contact_picture"
+            android:src="@drawable/escale_attendee"
             style="?android:attr/quickContactBadgeStyleWindowMedium" />
     </LinearLayout>
 
