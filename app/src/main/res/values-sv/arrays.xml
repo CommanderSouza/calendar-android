@@ -48,10 +48,6 @@
     <item msgid="4298472806133153766">"Månad"</item>
     <item msgid="5033084974413793845">"Program"</item>
   </string-array>
-  <string-array name="preferences_skip_reminders_labels">
-    <item msgid="2285927842308686988">"Endast vid minskade"</item>
-    <item msgid="6367412240524984286">"Om minskat eller inte svarat"</item>
-  </string-array>
   <string-array name="recurrence_freq">
     <item msgid="3388478383574917007">"UPPREPA VARJE DAG"</item>
     <item msgid="6300824484048337842">"UPPREPA VARJE VECKA"</item>

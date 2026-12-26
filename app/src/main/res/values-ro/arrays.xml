@@ -48,10 +48,6 @@
     <item msgid="4298472806133153766">"Lună"</item>
     <item msgid="5033084974413793845">"Agendă"</item>
   </string-array>
-  <string-array name="preferences_skip_reminders_labels">
-    <item msgid="2285927842308686988">"Numai dacă sunt respinse"</item>
-    <item msgid="6367412240524984286">"Dacă sunt respinse sau fără răspuns"</item>
-  </string-array>
   <string-array name="recurrence_freq">
     <item msgid="3388478383574917007">"REPETAȚI ZILNIC"</item>
     <item msgid="6300824484048337842">"REPETAȚI SĂPTĂMÂNAL"</item>

@@ -182,10 +182,6 @@
         <item quantity="other">+<xliff:g id="number">%d</xliff:g></item>
     </plurals>
     <string name="gadget_no_events" msgid="5209110911088302855">"Niciun eveniment viitor în calendar"</string>
-    <string name="preferences_experimental_category" msgid="8111213192001230350">"Experimentale"</string>
-    <string name="preferences_reminders_responded_label" msgid="1196570678238475838">Omite mementourile</string>
-    <string name="preferences_reminders_responded_dialog" msgid="1873289128793828352">Omite mementourile</string>
-    <string name="copy_db" msgid="437691290566699292">Trimite baza de date</string>
     <string name="directory_searching_fmt" msgid="1232037509095606687">Se caută <xliff:g id="domain">%s</xliff:g>…</string>
     <string name="accessibility_remove_attendee" msgid="7082751172654698863">Elimină participantul</string>
     <string name="accessibility_pick_start_date" msgid="3926641487042699037">Dată începerii</string>
@@ -361,8 +357,6 @@
     <string name="no_calendars_found">Înainte de a putea adăuga un eveniment, trebuie să adaugi cel puțin un calendar pe dispozitiv</string>
     <string name="add_calendar">Adaugă un calendar</string>
     <string name="preferences_manage_notifications">Gestionează notificările</string>
-    <string name="preferences_do_not_check_battery_optimization">Nu verifica optimizarea bateriei</string>
-    <string name="preferences_do_not_check_battery_optimization_summary">Utilizează pe propriul risc! Notificările nu vor mai funcționa, widget-urile nu se vor mai actualiza și serviciile din fundal se vor bloca. Dar nu vei mai fi întrebat din nou dacă dorești să activezi serviciul de fundal.</string>
     <string name="calendars">Calendare</string>
     <string name="no_snooze_label">Niciuna</string>
     <string name="hint_time_zone_search" msgid="804776560897143016">"Introdu numele țării"</string>

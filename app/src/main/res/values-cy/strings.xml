@@ -237,10 +237,6 @@
         </item>
     </plurals>
     <string name="gadget_no_events">Dim digwyddiadau calendr yn dod yn fuan</string>
-    <string name="preferences_experimental_category">Arbrofol</string>
-    <string name="preferences_reminders_responded_label">Neidio Nodiadau Atgoffa</string>
-    <string name="preferences_reminders_responded_dialog">Neidio Nodiadau Atgoffa</string>
-    <string name="copy_db">Anfon y gronfa ddata</string>
     <string name="directory_searching_fmt">Yn chwilio <xliff:g id="domain">%s</xliff:g>…</string>
     <string name="accessibility_remove_attendee">Tynnu\'r cyfranogwr</string>
     <string name="accessibility_pick_start_date">Dyddiad dechrau</string>
@@ -411,8 +407,6 @@
     <string name="preferences_list_add_offline_cancel">Na</string>
     <string name="preferences_menu_about">Ynglŷn ag Calendar</string>
     <string name="offline_account_name">Calendr All-lein</string>
-    <string name="preferences_do_not_check_battery_optimization">Peidiwch â gwirio optimeiddio batri</string>
-    <string name="preferences_do_not_check_battery_optimization_summary">Defnyddiwch ar eich risg eich hun! Bydd hysbysiadau ddim yn gweithio mwyach, bydd y teclyn ddim yn diweddaru mwyach a bydd y gwasanaethau cefndir yn chwalu. Ond byddwn ddim yn gofyn i chi eto a ydych chi am alluogi\'r gwasanaeth cefndir.</string>
     <string name="calendars">Calendrau</string>
     <string name="discard_event_changes">Ydych chi eisiau dileu newidiadau?</string>
     <string name="discard">Dileu</string>

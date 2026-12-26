@@ -174,10 +174,6 @@
         <item quantity="other" msgid="1997405398178470838">"+<xliff:g id="NUMBER">%d</xliff:g>"</item>
     </plurals>
     <string name="gadget_no_events" msgid="5209110911088302855">"Нема предстојећих догађаја у календару"</string>
-    <string name="preferences_experimental_category" msgid="8111213192001230350">"Експериментална"</string>
-    <string name="preferences_reminders_responded_label" msgid="1196570678238475838">"Прескочи подсетнике"</string>
-    <string name="preferences_reminders_responded_dialog" msgid="1873289128793828352">"Прескакање подсетника"</string>
-    <string name="copy_db" msgid="437691290566699292">"Пошаљи базу података"</string>
     <string name="directory_searching_fmt" msgid="1232037509095606687">"Претраживање <xliff:g id="DOMAIN">%s</xliff:g>…"</string>
     <string name="accessibility_remove_attendee" msgid="7082751172654698863">"Уклони учесника"</string>
     <string name="accessibility_pick_start_date" msgid="3926641487042699037">"Датум почетка"</string>

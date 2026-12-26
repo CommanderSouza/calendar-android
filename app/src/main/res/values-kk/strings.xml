@@ -111,7 +111,6 @@
     <string name="preferences_clear_search_history_title">Іздеу тарихын өшіру</string>
     <string name="preferences_alerts_ringtone_title">Дыбыс</string>
     <string name="changelog">Өзгерістер</string>
-    <string name="copy_db">Дерекқорды жіберу</string>
     <string name="accessibility_pick_time_zone">Уақыт белдеуі</string>
     <string name="accessibility_pick_end_time">Аяқталу уақыты</string>
     <string name="accessibility_pick_start_time">Басталу уақыты</string>

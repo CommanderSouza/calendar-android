@@ -76,10 +76,6 @@
     <string name="accessibility_pick_start_date">Ceann-là tòiseachaidh</string>
     <string name="accessibility_remove_attendee">Thoir am freastalaiche air falbh</string>
     <string name="directory_searching_fmt">A’ lorg <xliff:g id="domain">%s</xliff:g>…</string>
-    <string name="copy_db">Cuir an stòr-dàta</string>
-    <string name="preferences_reminders_responded_dialog">Thoir leum thairis air cuimhneachain</string>
-    <string name="preferences_reminders_responded_label">Thoir leum thairis air cuimhneachain</string>
-    <string name="preferences_experimental_category">Deuchainneil</string>
     <string name="gadget_no_events">Chan eil tachartas ri thighinn air a’ mhìosachan</string>
     <plurals name="month_more_events">
         <item quantity="one">+<xliff:g id="number">%d</xliff:g></item>

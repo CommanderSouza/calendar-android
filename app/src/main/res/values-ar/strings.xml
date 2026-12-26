@@ -209,10 +209,6 @@
         <item quantity="other">+<xliff:g id="number">%d</xliff:g></item>
     </plurals>
     <string name="gadget_no_events" msgid="5209110911088302855">"لا توجد أحداث تقويم قادمة"</string>
-    <string name="preferences_experimental_category" msgid="8111213192001230350">تجريبي</string>
-    <string name="preferences_reminders_responded_label" msgid="1196570678238475838">"تخطي التذكيرات"</string>
-    <string name="preferences_reminders_responded_dialog" msgid="1873289128793828352">"تخطي التذكيرات"</string>
-    <string name="copy_db" msgid="437691290566699292">"إرسال قاعدة البيانات"</string>
     <string name="directory_searching_fmt" msgid="1232037509095606687">"جارِ البحث في <xliff:g id="DOMAIN">%s</xliff:g>…"</string>
     <string name="accessibility_remove_attendee" msgid="7082751172654698863">"إزالة أحد الحضور"</string>
     <string name="accessibility_pick_start_date" msgid="3926641487042699037">"تاريخ البدء"</string>
@@ -397,12 +393,10 @@
     <string name="no_reminder_label">لا شيء</string>
     <string name="after_start_of_event">بعد بدء الحدث</string>
     <string name="foreground_notification_title">جارى اضافة التذكيرات جديد…</string>
-    <string name="preferences_do_not_check_battery_optimization">لا تتحقق من اعداد تحسين البطارية</string>
     <string name="duplicate_label">تكرار</string>
     <string name="hint_url">URL</string>
     <string name="no_calendars_found">قبل اضافة حدث, تحتاج الى اضافة تقويم واحد على الاقل الى جهازك</string>
     <string name="preferences_manage_notifications">إدارة الاشعارات</string>
-    <string name="preferences_do_not_check_battery_optimization_summary">استخدمها على مسؤليتك! لن تعمل التنبيهات, لن يتم تحديث الويدجيت ولن تعمل الخدمات التى تعمل فى الخلفية بشكل جيد. لكنه لن يسالك مرة اخرى اذا كنت لاتريد للخدمات التى تعمل فى الخلفية ان تعمل.</string>
     <string name="calendars">التقويمات</string>
     <string name="add_calendar">أضف تقوييم</string>
     <string name="no_snooze_label">بدون</string>

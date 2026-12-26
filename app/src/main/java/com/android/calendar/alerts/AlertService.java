@@ -440,15 +440,6 @@ public class AlertService {
             final long currentTime, ArrayList<NotificationInfo> highPriorityEvents,
             ArrayList<NotificationInfo> mediumPriorityEvents,
             ArrayList<NotificationInfo> lowPriorityEvents) {
-        // Experimental reminder setting to only remind for events that have
-        // been responded to with "yes" or "maybe".
-        String skipRemindersPref = Utils.getSharedPreference(context,
-                GeneralPreferences.KEY_OTHER_REMINDERS_RESPONDED, "");
-        // Skip no-response events if the "Skip Reminders" preference has the second option,
-        // "If declined or not responded", is selected.
-        // Note that by default, the first option will be selected, so this will be false.
-        boolean remindRespondedOnly = skipRemindersPref.equals(context.getResources().
-                getStringArray(R.array.preferences_skip_reminders_values)[1]);
         Time time = new Time();
 
         ContentResolver cr = context.getContentResolver();
@@ -465,8 +456,6 @@ public class AlertService {
                 final String location = alertCursor.getString(ALERT_INDEX_EVENT_LOCATION);
                 final int status = alertCursor.getInt(ALERT_INDEX_SELF_ATTENDEE_STATUS);
                 final boolean declined = status == Attendees.ATTENDEE_STATUS_DECLINED;
-                final boolean responded = status != Attendees.ATTENDEE_STATUS_NONE
-                        && status != Attendees.ATTENDEE_STATUS_INVITED;
                 final long beginTime = alertCursor.getLong(ALERT_INDEX_BEGIN);
                 final long endTime = alertCursor.getLong(ALERT_INDEX_END);
                 final Uri alertUri = ContentUris
@@ -501,7 +490,6 @@ public class AlertService {
                             .append(" state: ").append(state)
                             .append(" minutes:").append(minutes)
                             .append(" declined:").append(declined)
-                            .append(" responded:").append(responded)
                             .append(" beginTime:").append(beginTime)
                             .append(" endTime:").append(endTime)
                             .append(" allDay:").append(allDay)
@@ -526,12 +514,6 @@ public class AlertService {
 
                 // Remove declined events
                 boolean sendAlert = !declined;
-                // Check for experimental reminder settings.
-                if (remindRespondedOnly) {
-                    // If the experimental setting is turned on, then only send
-                    // the alert if you've responded to the event.
-                    sendAlert = sendAlert && responded;
-                }
                 if (sendAlert) {
                     if (state == CalendarAlerts.STATE_SCHEDULED || newAlertOverride) {
                         newState = CalendarAlerts.STATE_FIRED;

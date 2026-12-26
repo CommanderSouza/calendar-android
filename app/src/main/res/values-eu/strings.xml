@@ -142,10 +142,6 @@
     <string name="preferences_alerts_custom_snooze_delay_title">Galdetu utzi gerokorako atzerapen oroitzapena</string>
     <string name="preferences_build_version">Konpilazio bertsioa</string>
     <string name="preferences_issues">Arazoen berri eman</string>
-    <string name="preferences_experimental_category">Esperimentala</string>
-    <string name="preferences_reminders_responded_label">Saltatu Abisuak</string>
-    <string name="preferences_reminders_responded_dialog">Saltatu Abisuak</string>
-    <string name="copy_db">Bidali datu-basea</string>
     <string name="directory_searching_fmt">Bilatzen <xliff:g id="domain">%s</xliff:g>…</string>
     <string name="accessibility_remove_attendee">Ezabatu parte-hartzailea</string>
     <string name="accessibility_pick_start_date">Hasiera data</string>

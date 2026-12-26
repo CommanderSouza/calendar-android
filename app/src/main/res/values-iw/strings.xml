@@ -188,10 +188,6 @@
         <item quantity="other">‎+<xliff:g id="number">%d</xliff:g></item>
     </plurals>
     <string name="gadget_no_events" msgid="5209110911088302855">"אין אירועים צפויים בלוח השנה"</string>
-    <string name="preferences_experimental_category" msgid="8111213192001230350">"ניסיוני"</string>
-    <string name="preferences_reminders_responded_label" msgid="1196570678238475838">דילוג על תזכורות</string>
-    <string name="preferences_reminders_responded_dialog" msgid="1873289128793828352">דילוג על תזכורות</string>
-    <string name="copy_db" msgid="437691290566699292">שליחת מסד נתונים</string>
     <string name="directory_searching_fmt" msgid="1232037509095606687">בחיפוש אחר <xliff:g id="domain">%s</xliff:g>…</string>
     <string name="accessibility_remove_attendee" msgid="7082751172654698863">הסרת משתתף</string>
     <string name="accessibility_pick_start_date" msgid="3926641487042699037">"תאריך התחלה"</string>
@@ -375,9 +371,7 @@
     <string name="add_calendar">הוספת לוח שנה</string>
     <string name="no_calendars_found">לפני שיתאפשר לך להוסיף אירוע, יש להוסיף לפחות לוח שנה אחד למכשיר שלך</string>
     <string name="preferences_manage_notifications">ניהול התראות</string>
-    <string name="preferences_do_not_check_battery_optimization">לא לבדוק מיטוב סוללה</string>
     <string name="no_snooze_label">ללא</string>
-    <string name="preferences_do_not_check_battery_optimization_summary">השימוש באחריותך בלבד! ההתראות לא תעבודנה יותר, הווידג׳ט לא יתעדכן יותר ושירותי הרקע יקרסו. אבל לא תופיע בקשה שוב להפעלת שירות הרקע.</string>
     <string name="calendars">לוחות שנה</string>
     <string name="discard_event_changes">למחוק שינויים?</string>
     <string name="discard">התעלמות</string>

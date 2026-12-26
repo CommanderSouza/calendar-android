@@ -48,10 +48,6 @@
     <item msgid="4298472806133153766">"Mesiac"</item>
     <item msgid="5033084974413793845">"Agenda"</item>
   </string-array>
-  <string-array name="preferences_skip_reminders_labels">
-    <item msgid="2285927842308686988">"Iba ak sú odmietnuté"</item>
-    <item msgid="6367412240524984286">"Ak sú odmietnuté alebo bez odpovede"</item>
-  </string-array>
   <string-array name="recurrence_freq">
     <item msgid="3388478383574917007">"OPAKOVAŤ DENNE"</item>
     <item msgid="6300824484048337842">"OPAKOVAŤ TÝŽDENNE"</item>

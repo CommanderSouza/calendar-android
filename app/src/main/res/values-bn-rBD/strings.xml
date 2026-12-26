@@ -125,7 +125,6 @@
     <string name="visibility_default">ডিফল্ট</string>
     <string name="recurrence_end_continously">সর্বদা</string>
     <string name="accessibility_reminder_privacy">গোপনীয়তা</string>
-    <string name="preferences_experimental_category">পরীক্ষামূলক</string>
     <plurals name="month_more_events">
         <item quantity="one">+১</item>
         <item quantity="other">+<xliff:g id="number">%d</xliff:g></item>

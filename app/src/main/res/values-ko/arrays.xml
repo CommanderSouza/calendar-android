@@ -48,10 +48,6 @@
     <item msgid="4298472806133153766">"월"</item>
     <item msgid="5033084974413793845">"일정목록"</item>
   </string-array>
-  <string-array name="preferences_skip_reminders_labels">
-    <item msgid="2285927842308686988">"거부한 경우에만 해당"</item>
-    <item msgid="6367412240524984286">"거부했거나 응답이 없는 경우만 해당"</item>
-  </string-array>
   <string-array name="recurrence_freq">
     <item msgid="3388478383574917007">"매일 반복"</item>
     <item msgid="6300824484048337842">"매주 반복"</item>

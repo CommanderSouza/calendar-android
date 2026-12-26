@@ -165,10 +165,6 @@
         <item quantity="other" msgid="1997405398178470838">"+<xliff:g id="NUMBER">%d</xliff:g>"</item>
     </plurals>
     <string name="gadget_no_events" msgid="5209110911088302855">"近日中の予定はありません"</string>
-    <string name="preferences_experimental_category" msgid="8111213192001230350">試験運用</string>
-    <string name="preferences_reminders_responded_label" msgid="1196570678238475838">リマインダーをスキップ</string>
-    <string name="preferences_reminders_responded_dialog" msgid="1873289128793828352">リマインダーをスキップ</string>
-    <string name="copy_db" msgid="437691290566699292">"データベースを送信"</string>
     <string name="directory_searching_fmt" msgid="1232037509095606687"><xliff:g id="domain">%s</xliff:g> を検索中…</string>
     <string name="accessibility_remove_attendee" msgid="7082751172654698863">"参加者を削除"</string>
     <string name="accessibility_pick_start_date" msgid="3926641487042699037">"開始日"</string>
@@ -327,9 +323,7 @@
     <string name="hint_url">URL</string>
     <string name="no_calendars_found">予定を追加するには、端末にカレンダーアカウントを少なくとも 1 つ追加してカレンダーを表示できるようにする必要があります</string>
     <string name="add_calendar">カレンダーを追加</string>
-    <string name="preferences_do_not_check_battery_optimization">バッテリー最適化について確認しない</string>
     <string name="preferences_manage_notifications">通知を管理</string>
-    <string name="preferences_do_not_check_battery_optimization_summary">ご自身の責任で使用してください！ 通知がなくなり、ウィジェットも更新されなくなり、バックグラウンドサービスがクラッシュします。バックグラウンドサービスを有効にすれば問題ありません。</string>
     <string name="calendars">カレンダー</string>
     <string name="discard_event_changes">本当に変更を破棄しますか？</string>
     <string name="discard">破棄</string>

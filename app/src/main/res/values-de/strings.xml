@@ -177,10 +177,6 @@
         <item quantity="other">+<xliff:g id="number">%d</xliff:g></item>
     </plurals>
     <string name="gadget_no_events" msgid="5209110911088302855">"Keine anstehenden Termine"</string>
-    <string name="preferences_experimental_category" msgid="8111213192001230350">"Experimentell"</string>
-    <string name="preferences_reminders_responded_label" msgid="1196570678238475838">"Erinnerungen überspringen"</string>
-    <string name="preferences_reminders_responded_dialog" msgid="1873289128793828352">"Erinnerungen überspringen"</string>
-    <string name="copy_db" msgid="437691290566699292">"Datenbank senden"</string>
     <string name="directory_searching_fmt" msgid="1232037509095606687"><xliff:g id="domain">%s</xliff:g> wird durchsucht …</string>
     <string name="accessibility_remove_attendee" msgid="7082751172654698863">"Teilnehmer entfernen"</string>
     <string name="accessibility_pick_start_date" msgid="3926641487042699037">"Startdatum"</string>
@@ -342,9 +338,7 @@
     <string name="no_calendars_found">Bevor du einen Termin hinzufügen kannst, musst du mindestens einen Kalender auf deinem Gerät hinzufügen</string>
     <string name="add_calendar">Kalender hinzufügen</string>
     <string name="preferences_manage_notifications">Benachrichtigungen verwalten</string>
-    <string name="preferences_do_not_check_battery_optimization">Akkuoptimierung nicht prüfen</string>
     <string name="calendars">Kalender</string>
-    <string name="preferences_do_not_check_battery_optimization_summary">Verwendung auf eigene Gefahr! Benachrichtigungen funktionieren nicht mehr, das Widget wird nicht mehr aktualisiert und Hintergrunddienste stürzen ab. Dafür wird nicht mehr danach gefragt, ob der Hintergrunddienst aktiviert werden soll.</string>
     <string name="no_snooze_label">Kein</string>
     <string name="discard_event_changes">Änderungen wirklich verwerfen?</string>
     <string name="discard">Verwerfen</string>

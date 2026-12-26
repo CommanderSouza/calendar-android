@@ -182,10 +182,6 @@
         <item quantity="other">+<xliff:g id="number">%d</xliff:g></item>
     </plurals>
     <string name="gadget_no_events" msgid="5209110911088302855">"Ingen kommende kalenderaktiviteter"</string>
-    <string name="preferences_experimental_category" msgid="8111213192001230350">"På forsøksstadiet"</string>
-    <string name="preferences_reminders_responded_label" msgid="1196570678238475838">"Hopp over påminnelser"</string>
-    <string name="preferences_reminders_responded_dialog" msgid="1873289128793828352">"Hopp over påminnelser"</string>
-    <string name="copy_db" msgid="437691290566699292">"Send databasen"</string>
     <string name="directory_searching_fmt" msgid="1232037509095606687">"Søker på <xliff:g id="DOMAIN">%s</xliff:g> …"</string>
     <string name="accessibility_remove_attendee" msgid="7082751172654698863">"Fjern deltaker"</string>
     <string name="accessibility_pick_start_date" msgid="3926641487042699037">"Startdato"</string>

@@ -192,10 +192,6 @@
         <item quantity="other">+<xliff:g id="number">%d</xliff:g></item>
     </plurals>
     <string name="gadget_no_events" msgid="5209110911088302855">"Nessun evento di calendario imminente"</string>
-    <string name="preferences_experimental_category" msgid="8111213192001230350">"Sperimentali"</string>
-    <string name="preferences_reminders_responded_label" msgid="1196570678238475838">"Salta promemoria"</string>
-    <string name="preferences_reminders_responded_dialog" msgid="1873289128793828352">"Salta promemoria"</string>
-    <string name="copy_db" msgid="437691290566699292">"Invia database"</string>
     <string name="directory_searching_fmt" msgid="1232037509095606687">Cercando <xliff:g id="domain">%s</xliff:g>…</string>
     <string name="accessibility_remove_attendee" msgid="7082751172654698863">"Rimuovi partecipante"</string>
     <string name="accessibility_pick_start_date" msgid="3926641487042699037">"Data inizio"</string>
@@ -360,8 +356,6 @@
     <string name="hint_url">URL</string>
     <string name="no_calendars_found">Prima di poter aggiungere un evento, devi aggiungere almeno un calendario al tuo dispositivo</string>
     <string name="add_calendar">Aggiungi calendario</string>
-    <string name="preferences_do_not_check_battery_optimization_summary">Usa a tuo rischio! Le notifiche non funzioneranno più, il widget non si aggiornerà e i servizi in secondo piano verranno terminati. Ma non ti verrà più chiesto se vuoi attivare il servizio in secondo piano.</string>
-    <string name="preferences_do_not_check_battery_optimization">Non controllare l\'ottimizzazione della batteria</string>
     <string name="preferences_manage_notifications">Gestisci le notifiche</string>
     <string name="calendars">Calendari</string>
     <string name="no_snooze_label">Nessuno</string>

@@ -182,10 +182,6 @@
         <item quantity="other">+<xliff:g id="NUMBER">%d</xliff:g></item>
     </plurals>
     <string name="gadget_no_events" msgid="5209110911088302855">No hay eventos futuros en el calendario</string>
-    <string name="preferences_experimental_category" msgid="8111213192001230350">En produción</string>
-    <string name="preferences_reminders_responded_label" msgid="1196570678238475838">"Omitir recordatorios"</string>
-    <string name="preferences_reminders_responded_dialog" msgid="1873289128793828352">"Omitir recordatorios"</string>
-    <string name="copy_db" msgid="437691290566699292">"Enviar base de datos"</string>
     <string name="directory_searching_fmt" msgid="1232037509095606687">"Buscando <xliff:g id="DOMAIN">%s</xliff:g>…"</string>
     <string name="accessibility_remove_attendee" msgid="7082751172654698863">"Eliminar asistente"</string>
     <string name="accessibility_pick_start_date" msgid="3926641487042699037">"Fecha de inicio"</string>
@@ -359,8 +355,6 @@
     <string name="no_calendars_found">Antes de poder añadir un evento, debes añadir al menos un calendario a tu dispositivo</string>
     <string name="add_calendar">Añadir un calendario</string>
     <string name="preferences_manage_notifications">Gestionar las notificaciones</string>
-    <string name="preferences_do_not_check_battery_optimization">No comprobar la optimización de la batería</string>
-    <string name="preferences_do_not_check_battery_optimization_summary">¡Use bajo su propio riesgo! Las notificaciones dejarán de funcionar, el widget dejará de actualizarse y los servicios en segundo plano se bloquearán. Pero no se le preguntará de nuevo si desea habilitar el servicio en segundo plano.</string>
     <string name="calendars">Calendarios</string>
     <string name="no_snooze_label">Ninguno</string>
     <string name="discard_event_changes">¿Desea descartar los cambios?</string>

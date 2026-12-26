@@ -130,7 +130,6 @@
     <string name="accessibility_remove_reminder">Forigi memorigilon</string>
     <string name="accessibility_add_reminder">Aldoni memorigilon</string>
     <string name="directory_searching_fmt">Serĉado por</string>
-    <string name="copy_db">Sendi datumbazon</string>
     <string name="license">Permesilo</string>
     <string name="changelog">Ŝanĝprotokolo</string>
     <string name="authors">Aŭtoroj</string>
@@ -263,7 +262,6 @@
     <string name="recurrence_end_continously">Ĉiam</string>
     <string name="display_time">Montri tempon</string>
     <string name="display_location">Montri lokon</string>
-    <string name="preferences_experimental_category">Eksperimentaĵoj</string>
     <string name="accessibility_pick_end_date">Fina dato</string>
     <string name="accessibility_pick_time_zone">Horzono</string>
     <string name="accessibility_pick_start_time">Komenca tempo</string>
@@ -282,8 +280,6 @@
     <string name="preferences_alerts_custom_snooze_delay_title">Demandi malfruon de ripeto de memorigo</string>
     <string name="preferences_default_snooze_delay_title">Daŭro defaŭlta de malfruo de ripeto</string>
     <string name="preferences_default_snooze_delay_dialog">Malfruo defaŭlta de ripeto</string>
-    <string name="preferences_reminders_responded_label">Ignori memorigojn</string>
-    <string name="preferences_reminders_responded_dialog">Ignori memorigojn</string>
     <string name="accessibility_remove_attendee">Forigi ĉeestanton</string>
     <string name="accessibility_add_attendee">Aldoni ĉeestanton</string>
     <string name="hint_url">URL</string>

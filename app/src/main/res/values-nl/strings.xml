@@ -173,10 +173,6 @@
         <item quantity="other">+<xliff:g id="number">%d</xliff:g></item>
     </plurals>
     <string name="gadget_no_events" msgid="5209110911088302855">Geen naderende gebeurtenissen</string>
-    <string name="preferences_experimental_category" msgid="8111213192001230350">"Experimenteel"</string>
-    <string name="preferences_reminders_responded_label" msgid="1196570678238475838">"Herinneringen overslaan"</string>
-    <string name="preferences_reminders_responded_dialog" msgid="1873289128793828352">"Herinneringen overslaan"</string>
-    <string name="copy_db" msgid="437691290566699292">Database verzenden</string>
     <string name="directory_searching_fmt" msgid="1232037509095606687">Zoekt <xliff:g id="domain">%s</xliff:g>…</string>
     <string name="accessibility_remove_attendee" msgid="7082751172654698863">Genodigde verwijderen</string>
     <string name="accessibility_pick_start_date" msgid="3926641487042699037">Begindatum</string>
@@ -344,8 +340,6 @@
     <string name="no_calendars_found">Voor je een gebeurtenis kunt toevoegen, moet je minstens één agenda aan je toestel toevoegen</string>
     <string name="add_calendar">Agenda toevoegen</string>
     <string name="preferences_manage_notifications">Meldingen beheren</string>
-    <string name="preferences_do_not_check_battery_optimization">Batterijoptimalisatie niet controleren</string>
-    <string name="preferences_do_not_check_battery_optimization_summary">Gebruik op eigen risico! Meldingen zullen niet meer werken, de widget wordt niet meer bijgewerkt en achtergronddiensten kunnen vastlopen. Maar u wordt niet opnieuw gevraagd of u de achtergronddienst wilt inschakelen.</string>
     <string name="calendars">Agenda\'s</string>
     <string name="no_snooze_label">Geen</string>
     <string name="discard_event_changes">Wil je veranderingen weggooien?</string>

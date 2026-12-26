@@ -19,7 +19,6 @@ package com.android.calendar.settings
 
 import android.annotation.TargetApi
 import android.app.backup.BackupManager
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -64,7 +63,6 @@ class GeneralPreferences : PreferenceFragmentCompat(),
 
     private lateinit var themePref: ListPreference
     private lateinit var realEventColors: SwitchPreferenceCompat
-    private lateinit var doNotCheckBatteryOptimizationPref: SwitchPreferenceCompat
     private lateinit var defaultStartPref: ListPreference
     private lateinit var hideDeclinedPref: SwitchPreferenceCompat
     private lateinit var staggeredDisplayPref: SwitchPreferenceCompat
@@ -76,8 +74,6 @@ class GeneralPreferences : PreferenceFragmentCompat(),
     private lateinit var snoozeDelayPref: ListPreference
     private lateinit var useDefaultCustomSnoozeDelayPref: Preference
     private lateinit var defaultReminderPref: ListPreference
-    private lateinit var copyDbPref: Preference
-    private lateinit var skipRemindersPref: ListPreference
 
     // >= 26
     private lateinit var notificationPref: Preference
@@ -108,7 +104,6 @@ class GeneralPreferences : PreferenceFragmentCompat(),
 
         themePref = preferenceScreen.findPreference(KEY_THEME_PREF)!!
         realEventColors = preferenceScreen.findPreference(KEY_REAL_EVENT_COLORS)!!
-        doNotCheckBatteryOptimizationPref = preferenceScreen.findPreference(KEY_DO_NOT_CHECK_BATTERY_OPTIMIZATION)!!
         defaultStartPref = preferenceScreen.findPreference(KEY_DEFAULT_START)!!
         hideDeclinedPref = preferenceScreen.findPreference(KEY_HIDE_DECLINED)!!
         staggeredDisplayPref = preferenceScreen.findPreference(KEY_STAGGERED_DISPLAY)!!
@@ -120,8 +115,6 @@ class GeneralPreferences : PreferenceFragmentCompat(),
         snoozeDelayPref = preferenceScreen.findPreference(KEY_DEFAULT_SNOOZE_DELAY)!!
         useDefaultCustomSnoozeDelayPref = preferenceScreen.findPreference(KEY_USE_CUSTOM_SNOOZE_DELAY)!!
         defaultReminderPref = preferenceScreen.findPreference(KEY_DEFAULT_REMINDER)!!
-        copyDbPref = preferenceScreen.findPreference(KEY_OTHER_COPY_DB)!!
-        skipRemindersPref = preferenceScreen.findPreference(KEY_OTHER_REMINDERS_RESPONDED)!!
 
         val prefs = CalendarUtils.getSharedPreferences(requireActivity(),
                 Utils.SHARED_PREFS_NAME)
@@ -160,7 +153,6 @@ class GeneralPreferences : PreferenceFragmentCompat(),
         defaultReminderPref.summary = defaultReminderPref.entry
         snoozeDelayPref.summary = snoozeDelayPref.entry
         defaultStartPref.summary = defaultStartPref.entry
-        skipRemindersPref.summary = skipRemindersPref.entry
 
         // This triggers an asynchronous call to the provider to refresh the data in shared pref
         timeZoneId = Utils.getTimeZone(activity, null)
@@ -215,7 +207,6 @@ class GeneralPreferences : PreferenceFragmentCompat(),
      */
     private fun setPreferenceListeners(listener: Preference.OnPreferenceChangeListener) {
         themePref.onPreferenceChangeListener = listener
-        doNotCheckBatteryOptimizationPref.onPreferenceChangeListener = listener
         defaultStartPref.onPreferenceChangeListener = listener
         hideDeclinedPref.onPreferenceChangeListener = listener
         staggeredDisplayPref.onPreferenceChangeListener = listener
@@ -226,7 +217,6 @@ class GeneralPreferences : PreferenceFragmentCompat(),
         homeTzPref.onPreferenceChangeListener = listener
         snoozeDelayPref.onPreferenceChangeListener = listener
         defaultReminderPref.onPreferenceChangeListener = listener
-        skipRemindersPref.onPreferenceChangeListener = listener
         if (!Utils.isOreoOrLater()) {
             vibratePref.onPreferenceChangeListener = listener
         }
@@ -328,10 +318,6 @@ class GeneralPreferences : PreferenceFragmentCompat(),
                 defaultStartPref.summary = defaultStartPref.entries[i]
                 return true
             }
-            skipRemindersPref -> {
-                skipRemindersPref.value = newValue as String
-                skipRemindersPref.summary = skipRemindersPref.entry
-            }
             else -> {
                 return true
             }
@@ -408,19 +394,8 @@ class GeneralPreferences : PreferenceFragmentCompat(),
                 showNotificationChannel()
                 return true
             }
-            KEY_OTHER_COPY_DB -> {
-                showDbCopy()
-                return true
-            }
             else -> return super.onPreferenceTreeClick(preference)
         }
-    }
-
-    private fun showDbCopy() {
-        val intent = Intent(Intent.ACTION_MAIN)
-        intent.component = ComponentName("com.android.providers.calendar",
-                "com.android.providers.calendar.CalendarDebugActivity")
-        startActivity(intent)
     }
 
     private fun clearSearchHistory() {
@@ -497,7 +472,6 @@ class GeneralPreferences : PreferenceFragmentCompat(),
         const val KEY_THEME_PREF = "pref_theme"
         const val KEY_REAL_EVENT_COLORS = "pref_real_event_colors"
         /** Show buttons to switch between the day, week and month views in the toolbar */
-        const val KEY_DO_NOT_CHECK_BATTERY_OPTIMIZATION = "pref_do_not_check_battery_optimization"
         const val KEY_DEFAULT_START = "preferences_default_start"
         const val KEY_HIDE_DECLINED = "preferences_hide_declined"
         const val KEY_STAGGERED_DISPLAY = "preferences_staggered_display"
@@ -557,10 +531,6 @@ class GeneralPreferences : PreferenceFragmentCompat(),
         private const val KEY_HOME_TZ_ENABLED = "preferences_home_tz_enabled"
         private const val KEY_HOME_TZ = "preferences_home_tz"
         private const val FRAG_TAG_TIME_ZONE_PICKER = "TimeZonePicker"
-
-        // experimental
-        const val KEY_OTHER_COPY_DB = "preferences_copy_db"
-        const val KEY_OTHER_REMINDERS_RESPONDED = "preferences_reminders_responded"
 
         internal const val REQUEST_CODE_ALERT_RINGTONE = 42
 

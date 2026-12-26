@@ -585,17 +585,6 @@
     <!-- Caption to show on gadget when there are no upcoming calendar events -->
     <string name="gadget_no_events">No upcoming calendar events</string>
 
-    <!-- Experimental settings [CHAR LIMIT = 30]-->
-    <string name="preferences_experimental_category">Experimental</string>
-
-    <!-- Reminders settings [CHAR LIMIT = 30]-->
-    <!-- Preference label for when to skip reminders [CHAR LIMIT = 25] -->
-    <string name="preferences_reminders_responded_label">Skip Reminders</string>
-    <!-- Dialog title for when to skip reminders [CHAR LIMIT = 25] -->
-    <string name="preferences_reminders_responded_dialog">Skip Reminders</string>
-    <!-- Send a copy of the database to developers for debugging [CHAR LIMIT="NONE"] -->
-    <string name="copy_db">Send database</string>
-
     <!-- Displayed in email address autocomplete list when searching for contacts
          in corporate directories. Example:  "Searching bigcompany.com..." [CHAR LIMIT=64] -->
     <string name="directory_searching_fmt">Searching <xliff:g id="domain">%s</xliff:g>\u2026</string>
@@ -814,8 +803,6 @@
     <string name="after_start_of_event">after start of event</string>
 
     <string name="pref_theme_default" translatable="false">system</string>
-    <string name="preferences_do_not_check_battery_optimization">Don\'t check battery optimization</string>
-    <string name="preferences_do_not_check_battery_optimization_summary">Use at your own risk! Notifications will no longer work, widget will no longer update and background services will crash. But you won\'t get asked again if you want to enable the background service.</string>
 
     <!-- Name of notification channel group -->
     <string name="calendars">Calendars</string>

@@ -142,10 +142,6 @@
     <string name="preferences_build_version">Versão da compilação</string>
     <string name="preferences_issues">Relatar erros</string>
     <string name="gadget_no_events">Não há eventos futuros na agenda</string>
-    <string name="preferences_experimental_category">Experimentais</string>
-    <string name="preferences_reminders_responded_label">Ignorar lembretes</string>
-    <string name="preferences_reminders_responded_dialog">Ignorar lembretes</string>
-    <string name="copy_db">Enviar banco de dados</string>
     <string name="directory_searching_fmt">Pesquisando <xliff:g id="domain">%s</xliff:g>…</string>
     <string name="accessibility_remove_attendee">Remover participante</string>
     <string name="accessibility_pick_start_date">Data de início</string>
@@ -340,8 +336,6 @@
     <string name="add_calendar">Adicionar calendário</string>
     <string name="no_calendars_found">Antes de adicionar um evento, você precisa adicionar pelo menos um calendário ao seu dispositivo</string>
     <string name="preferences_manage_notifications">Gerenciar notificações</string>
-    <string name="preferences_do_not_check_battery_optimization">Não verifique a otimização da bateria</string>
-    <string name="preferences_do_not_check_battery_optimization_summary">Use por sua própria conta e risco! Notificações não funcionarão mais, o widget não atualizará mais, e serviços em segundo plano irão quebrar. Você não será perguntado novamente se você quer ativar o serviço em segundo plano.</string>
     <string name="no_snooze_label">Nenhuma</string>
     <string name="calendars">Calendários</string>
     <string name="discard_event_changes">Você gostaria de descartar as alterações?</string>

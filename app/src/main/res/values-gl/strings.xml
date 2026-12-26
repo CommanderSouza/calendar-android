@@ -116,10 +116,6 @@
     <string name="accessibility_pick_start_date">Data de inicio</string>
     <string name="accessibility_remove_attendee">Eliminar asistente</string>
     <string name="directory_searching_fmt">Buscando <xliff:g id="DOMAIN">%s</xliff:g>…</string>
-    <string name="copy_db">Enviar base de datos</string>
-    <string name="preferences_reminders_responded_dialog">Ignorar Recordatorios</string>
-    <string name="preferences_reminders_responded_label">Ignorar Recordatorios</string>
-    <string name="preferences_experimental_category">Configuración experimentais</string>
     <string name="gadget_no_events">Non hai eventos próximos</string>
     <plurals name="month_more_events">
         <item quantity="one">+1</item>
