@@ -247,6 +247,8 @@ public class CalendarAppWidgetService extends RemoteViewsService {
             Cursor cursor = null;
             try {
                 cursor = mContext.getContentResolver().query(uri, EVENT_PROJECTION, selection, null, EVENT_SORT_ORDER);
+                cursor = WidgetUtils.addTasks(mContext, mAppWidgetId, cursor, EVENT_PROJECTION, begin, end,
+                        Instances.START_DAY, Instances.BEGIN);
                 if (cursor != null) {
                     mModel = buildAppWidgetModel(mContext, cursor, tz);
                 }

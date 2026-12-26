@@ -38,6 +38,7 @@ import java.util.Calendar
 import java.util.Locale
 import android.util.SparseIntArray
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.preference.CheckBoxPreference
 import androidx.preference.ListPreference
 import androidx.preference.Preference
@@ -54,6 +55,8 @@ import com.android.calendar.event.EventViewUtils
 import com.android.calendar.timezonepicker.TimeZoneInfo
 import com.android.calendar.timezonepicker.TimeZonePickerDialog
 import com.android.calendar.timezonepicker.TimeZonePickerUtils
+import local.escale.tasks.Tasks
+import local.escale.tasks.TasksWorker
 import ws.xsoh.etar.R
 import java.util.TimeZone
 
@@ -74,6 +77,11 @@ class GeneralPreferences : PreferenceFragmentCompat(),
     private lateinit var snoozeDelayPref: ListPreference
     private lateinit var useDefaultCustomSnoozeDelayPref: Preference
     private lateinit var defaultReminderPref: ListPreference
+    private lateinit var tasksPref: SwitchPreferenceCompat
+
+    private val askForTasks = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        if (Tasks.isAllowed(requireContext())) tasksPref.isChecked = true
+    }
 
     // >= 26
     private lateinit var notificationPref: Preference
@@ -115,6 +123,7 @@ class GeneralPreferences : PreferenceFragmentCompat(),
         snoozeDelayPref = preferenceScreen.findPreference(KEY_DEFAULT_SNOOZE_DELAY)!!
         useDefaultCustomSnoozeDelayPref = preferenceScreen.findPreference(KEY_USE_CUSTOM_SNOOZE_DELAY)!!
         defaultReminderPref = preferenceScreen.findPreference(KEY_DEFAULT_REMINDER)!!
+        tasksPref = preferenceScreen.findPreference(Tasks.KEY_SHOW)!!
 
         val prefs = CalendarUtils.getSharedPreferences(requireActivity(),
                 Utils.SHARED_PREFS_NAME)
@@ -198,6 +207,11 @@ class GeneralPreferences : PreferenceFragmentCompat(),
 
     override fun onStart() {
         super.onStart()
+        val hasTasks = Tasks.isInstalled(requireContext())
+        tasksPref.isEnabled = hasTasks
+        tasksPref.setSummary(if (hasTasks) R.string.preferences_tasks_summary else R.string.preferences_tasks_missing)
+        // The permission can be taken away in Android's settings.
+        if (tasksPref.isChecked && !Tasks.isAllowed(requireContext())) tasksPref.isChecked = false
         preferenceScreen.sharedPreferences?.registerOnSharedPreferenceChangeListener(this)
         setPreferenceListeners(this)
     }
@@ -217,6 +231,7 @@ class GeneralPreferences : PreferenceFragmentCompat(),
         homeTzPref.onPreferenceChangeListener = listener
         snoozeDelayPref.onPreferenceChangeListener = listener
         defaultReminderPref.onPreferenceChangeListener = listener
+        tasksPref.onPreferenceChangeListener = listener
         if (!Utils.isOreoOrLater()) {
             vibratePref.onPreferenceChangeListener = listener
         }
@@ -251,6 +266,7 @@ class GeneralPreferences : PreferenceFragmentCompat(),
             KEY_REAL_EVENT_COLORS -> {
                 Utils.sendUpdateWidgetIntent(a)
             }
+            Tasks.KEY_SHOW, Tasks.KEY_COMPLETED -> TasksWorker.update(a)
         }
     }
 
@@ -291,6 +307,10 @@ class GeneralPreferences : PreferenceFragmentCompat(),
             staggeredDisplayPref -> {
                 staggeredDisplayPref.isChecked = newValue as Boolean
                 return true
+            }
+            tasksPref -> {
+                if (newValue == false || Tasks.isAllowed(requireContext())) return true
+                askForTasks.launch(Tasks.PERMISSIONS)
             }
             weekStartPref -> {
                 weekStartPref.value = newValue as String

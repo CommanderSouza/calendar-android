@@ -47,6 +47,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import local.escale.tasks.Tasks;
 import ws.xsoh.etar.R;
 
 // TODO: should Event be Parcelable so it can be passed via Intents?
@@ -230,6 +231,10 @@ public class Event implements Cloneable {
                     endDay, where, null, SORT_EVENTS_BY);
             cAllday = instancesQuery(context.getContentResolver(), EVENT_PROJECTION, startDay,
                     endDay, whereAllday, null, SORT_ALLDAY_BY);
+            cEvents = Tasks.add(context, cEvents, EVENT_PROJECTION, startDay, endDay,
+                    new String[] {Instances.BEGIN, "-" + Instances.END, Instances.TITLE}, null, false);
+            cAllday = Tasks.add(context, cAllday, EVENT_PROJECTION, startDay, endDay,
+                    new String[] {Instances.START_DAY, "-" + Instances.END_DAY, Instances.TITLE}, null, true);
 
             // Check if we should return early because there are more recent
             // load requests waiting.

@@ -32,6 +32,7 @@ import com.android.calendar.settings.SettingsActivity
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
+import local.escale.tasks.TaskDialog
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -70,6 +71,7 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
         shadowOf(context as Application).grantPermissions(Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR)
         SampleLook.use(context, corner)
         SampleCalendar.use()
+        SampleTasks.use()
     }
 
     /** Robolectric only notes started services; the calendar's queries run in one. */
@@ -122,6 +124,15 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
 
     @Test
     fun event_view() = shoot("event", event())
+
+    @Test
+    fun task() {
+        val activity = main(ViewType.AGENDA)
+        settle()
+        TaskDialog.show(activity, Long.MIN_VALUE + 1)
+        settle()
+        shoot("task", activity, dialog = true)
+    }
 
     @Test
     fun event_delete() {

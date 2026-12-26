@@ -363,4 +363,15 @@
     <string name="cal_export_calendar_title">Exportar calendário</string>
     <string name="cal_export_calendar_summary">Exporte todos os eventos de um calendário para um arquivo .ics</string>
     <string name="cal_export_select_calendar_title">Selecione o calendário a ser exportado</string>
+    <string name="preferences_tasks_category">Tarefas</string>
+    <string name="preferences_tasks_title">Mostrar tarefas</string>
+    <string name="preferences_tasks_summary">Tarefas com vencimento, do aplicativo Tasks.org</string>
+    <string name="preferences_tasks_missing">Precisa do aplicativo Tasks.org, 15.12 ou mais novo</string>
+    <string name="preferences_tasks_completed_title">Mostrar tarefas concluídas</string>
+    <string name="task_new">Nova tarefa</string>
+    <string name="task_complete">Concluir</string>
+    <string name="task_not_done">Não concluída</string>
+    <string name="task_repeats">Repete</string>
+    <string name="task_gone">Esta tarefa não existe mais</string>
+    <string name="task_failed">O Tasks.org não aceitou a mudança</string>
 </resources>

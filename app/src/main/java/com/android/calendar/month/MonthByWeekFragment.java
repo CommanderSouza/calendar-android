@@ -60,6 +60,7 @@ import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
 
+import local.escale.tasks.EventsLoader;
 import ws.xsoh.etar.R;
 
 public class MonthByWeekFragment extends SimpleDayPickerFragment implements
@@ -348,9 +349,9 @@ public class MonthByWeekFragment extends SimpleDayPickerFragment implements
             mEventUri = updateUri();
             String where = updateWhere();
 
-            loader = new CursorLoader(
-                    requireActivity(), mEventUri, Event.EVENT_PROJECTION, where,
-                    null /* WHERE_CALENDARS_SELECTED_ARGS */, INSTANCES_SORT_ORDER);
+            loader = new EventsLoader(
+                    requireActivity(), mEventUri, Event.EVENT_PROJECTION, where, INSTANCES_SORT_ORDER,
+                    new String[] {Instances.START_DAY, Instances.START_MINUTE, Instances.TITLE});
             loader.setUpdateThrottle(LOADER_THROTTLE_DELAY);
         }
         if (Log.isLoggable(TAG, Log.DEBUG)) {

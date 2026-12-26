@@ -40,6 +40,7 @@ import com.android.calendar.EventInfoActivity;
 import com.android.calendar.Utils;
 import com.android.calendar.calendarcommon2.Time;
 
+import local.escale.tasks.Tasks;
 import ws.xsoh.etar.R;
 
 /**
@@ -115,8 +116,8 @@ public class CalendarAppWidgetProvider extends AppWidgetProvider {
                     Intent.FLAG_ACTIVITY_TASK_ON_HOME);
 
             dataString += "/" + id;
-            // If we have an event id - start the event info activity
-            fillInIntent.setClass(context, EventInfoActivity.class);
+            // If we have an event id - start the event info activity. A task is shown over the calendar.
+            fillInIntent.setClass(context, Tasks.isTask(id) ? AllInOneActivity.class : EventInfoActivity.class);
         } else {
             // If we do not have an event id - start AllInOne
             fillInIntent.setClass(context, AllInOneActivity.class);

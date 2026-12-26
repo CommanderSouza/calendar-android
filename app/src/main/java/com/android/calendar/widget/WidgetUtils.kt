@@ -20,6 +20,7 @@ import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
+import android.database.Cursor
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -38,7 +39,9 @@ import androidx.core.content.edit
 import com.android.calendar.AllInOneActivity
 import com.android.calendar.CalendarUtils
 import com.android.calendar.Utils
+import com.android.calendar.calendarcommon2.Time
 import com.android.calendar.event.EditEventActivity
+import local.escale.tasks.Tasks
 
 object WidgetUtils {
 
@@ -113,6 +116,14 @@ object WidgetUtils {
         } else {
             baseSelection
         }
+    }
+
+    /** The tasks among the [events] of a widget from [begin] to [end], see [Tasks.add]. A widget for some calendars only shows none. */
+    @JvmStatic
+    fun addTasks(context: Context, appWidgetId: Int, events: Cursor?, projection: Array<String>, begin: Long, end: Long, vararg order: String): Cursor? {
+        if (!getWidgetCalendarIds(context, appWidgetId).isNullOrEmpty()) return events
+        fun day(millis: Long) = Time.getJulianDay(millis, Time(Utils.getTimeZone(context, null)).apply { set(millis) }.gmtOffset)
+        return Tasks.add(context, events, projection, day(begin), day(end), arrayOf(*order))
     }
 
     @JvmStatic

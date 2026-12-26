@@ -25,6 +25,8 @@ import android.content.res.Resources;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
 import android.provider.CalendarContract;
 import android.provider.CalendarContract.Attendees;
 import android.provider.CalendarContract.Calendars;
@@ -54,6 +56,7 @@ import java.util.LinkedList;
 import java.util.Locale;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
+import local.escale.tasks.Tasks;
 import ws.xsoh.etar.R;
 
 /*
@@ -1067,6 +1070,32 @@ public class AgendaWindowAdapter extends BaseAdapter
 
         public QueryHandler(ContentResolver cr) {
             super(cr);
+        }
+
+        /** Adds the tasks to the events, before they are given to {@link #onQueryComplete}. */
+        @Override
+        protected Handler createHandler(Looper looper) {
+            return new WorkerHandler(looper) {
+                @Override
+                public void handleMessage(Message msg) {
+                    WorkerArgs args = (WorkerArgs) msg.obj;
+                    Cursor cursor = null;
+                    try {
+                        cursor = mContext.getContentResolver().query(args.uri, args.projection,
+                                args.selection, args.selectionArgs, args.orderBy);
+                    } catch (Exception e) {
+                        Log.w(TAG, "Could not read the events", e);
+                    }
+                    QuerySpec spec = (QuerySpec) args.cookie;
+                    args.result = Tasks.add(mContext, cursor, args.projection, spec.start, spec.end,
+                            new String[] {Instances.START_DAY, Instances.BEGIN, Instances.TITLE},
+                            spec.searchQuery);
+                    Message reply = args.handler.obtainMessage(msg.what);
+                    reply.obj = args;
+                    reply.arg1 = msg.arg1;
+                    reply.sendToTarget();
+                }
+            };
         }
 
         @Override

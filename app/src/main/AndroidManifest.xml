@@ -33,11 +33,16 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Of Tasks.org, to show its tasks -->
+    <uses-permission android:name="org.tasks.permission.READ_TASKS" />
+    <uses-permission android:name="org.tasks.permission.WRITE_TASKS" />
 
     <queries>
         <!-- Escale, the launcher, whose palette Calendar wears -->
         <package android:name="local.escale.android" />
         <package android:name="local.escale.android.debug" />
+
+        <provider android:authorities="org.tasks.api" />
 
         <intent>
             <action android:name="android.content.SyncAdapter" />

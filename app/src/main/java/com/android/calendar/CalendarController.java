@@ -51,6 +51,9 @@ import java.util.LinkedList;
 import java.util.Map.Entry;
 import java.util.WeakHashMap;
 
+import local.escale.tasks.TaskDialog;
+import local.escale.tasks.Tasks;
+
 public class CalendarController {
     public static final String EVENT_EDIT_ON_LAUNCH = "editMode";
     public static final int MIN_CALENDAR_YEAR = 1970;
@@ -261,6 +264,12 @@ public class CalendarController {
 
         if (DEBUG) {
             Log.d(TAG, eventInfoToString(event));
+        }
+
+        if (Tasks.isTask(event.id) && (event.eventType & (EventType.VIEW_EVENT
+                | EventType.VIEW_EVENT_DETAILS | EventType.EDIT_EVENT | EventType.DELETE_EVENT)) != 0) {
+            TaskDialog.show(mContext, event.id);
+            return;
         }
 
         Long filteredTypes = filters.get(sender);

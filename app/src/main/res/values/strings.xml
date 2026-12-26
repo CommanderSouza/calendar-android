@@ -886,4 +886,18 @@
     <string name="reminder_before">%1$s before</string>
     <string name="reminder_after">%1$s after</string>
     <string name="reminder_email_suffix">as email</string>
+    <!-- Tasks of Tasks.org among the events -->
+    <string name="preferences_tasks_category">Tasks</string>
+    <string name="preferences_tasks_title">Show tasks</string>
+    <string name="preferences_tasks_summary">Tasks with a due date, from the Tasks.org app</string>
+    <string name="preferences_tasks_missing">Needs the Tasks.org app, 15.12 or newer</string>
+    <string name="preferences_tasks_completed_title">Show completed tasks</string>
+    <string name="task_open" translatable="false">○ %1$s</string>
+    <string name="task_done" translatable="false">✓ %1$s</string>
+    <string name="task_new">New task</string>
+    <string name="task_complete">Complete</string>
+    <string name="task_not_done">Not done</string>
+    <string name="task_repeats">Repeats</string>
+    <string name="task_gone">This task is gone</string>
+    <string name="task_failed">Tasks.org did not take the change</string>
 </resources>

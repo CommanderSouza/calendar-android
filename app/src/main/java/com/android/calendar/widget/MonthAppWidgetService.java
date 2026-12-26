@@ -60,6 +60,7 @@ public class MonthAppWidgetService extends RemoteViewsService {
                 Instances.TITLE,
                 Instances.END_DAY,
                 Instances.ALL_DAY,
+                Instances.START_MINUTE,
         };
         private static final int INDEX_START_DAY = 0;
         private static final int INDEX_DISPLAY_COLOR = 1;
@@ -380,6 +381,8 @@ public class MonthAppWidgetService extends RemoteViewsService {
             try {
                 cursor = mContext.getContentResolver().query(uri, INSTANCES_PROJECTION,
                         selection, null, SORT_ORDER);
+                cursor = WidgetUtils.addTasks(mContext, mAppWidgetId, cursor, INSTANCES_PROJECTION, startMillis,
+                        endMillis, "-" + Instances.ALL_DAY, Instances.START_DAY, Instances.START_MINUTE);
                 if (cursor != null) {
                     while (cursor.moveToNext()) {
                         int eventStartDay = cursor.getInt(INDEX_START_DAY);

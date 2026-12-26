@@ -354,6 +354,8 @@ public class WeekAppWidgetService extends RemoteViewsService {
             try {
                 cursor = mContext.getContentResolver().query(uri, INSTANCES_PROJECTION,
                         selection, null, SORT_ORDER);
+                cursor = WidgetUtils.addTasks(mContext, mAppWidgetId, cursor, INSTANCES_PROJECTION, startMillis,
+                        endMillis, "-" + Instances.ALL_DAY, Instances.START_MINUTE, Instances.TITLE);
                 if (cursor != null) {
                     while (cursor.moveToNext()) {
                         String title = cursor.getString(INDEX_TITLE);
