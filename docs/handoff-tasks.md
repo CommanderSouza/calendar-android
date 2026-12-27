@@ -27,10 +27,10 @@ branch of the same name in `escale`. Either works without the other.
 ## How it was tested
 
 On an emulator with Android 12, with a small app that stands in for Tasks.org after its documentation (the real one was not
-tried): the settings, the agenda, week and month, the search in the dark theme, and completing a task from its window were
+tried): the settings, the agenda, day, week and month, the search in the dark theme, and completing a task from its window were
 looked at and work. The new menu entry shows, but there was no Tasks.org for it to open.
 
-Not tried: the widgets, the day view with tasks in it, the pt-BR texts on the screen, and a release build.
+Not tried: the widgets, the pt-BR texts on the screen, and a release build.
 
 The Robolectric tests did not run here: Maven Central refused the Android image that they need. That leaves `ScreensTest`,
 now with sample tasks, and the new `MergedCursorTest` compiled but never run. The older tests in `com.android.calendar` give
