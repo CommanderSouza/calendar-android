@@ -1,65 +1,67 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package local.escale.tasks
 
-import android.content.ActivityNotFoundException
-import android.content.ContentResolver
 import android.content.Context
-import android.content.Intent
-import android.content.pm.PackageManager
 import android.database.Cursor
 import android.database.MatrixCursor
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
 import android.provider.CalendarContract.Events
 import android.provider.CalendarContract.Instances
 import android.util.Log
-import androidx.core.content.contentValuesOf
 import androidx.core.net.toUri
 import com.android.calendar.Utils
 import com.android.calendar.settings.GeneralPreferences
+import ws.xsoh.etar.BuildConfig
 import ws.xsoh.etar.R
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.temporal.JulianFields
+import kotlin.concurrent.thread
 
 /**
- * The tasks of Tasks.org among the events. They stay in Tasks.org, which other apps read and change since 15.12:
- * https://github.com/tasks/tasks/blob/main/CONTENT_PROVIDER.md
+ * The tasks among the events.
  *
  * The views, the search and the widgets read events as rows of Android's calendar store, so tasks with a due date are
  * added there as rows of the same columns.
  */
 object Tasks {
     private const val TAG = "Tasks"
-    private const val AUTHORITY = "org.tasks.api"
-    private const val PACKAGE = "org.tasks"
-    private const val PAGE = 1000
 
-    const val KEY_SHOW = "preferences_tasks"
+    const val KEY_SHOW = "preferences_show_tasks"
     const val KEY_COMPLETED = "preferences_tasks_completed"
 
+    /** What tells of every change. */
     @JvmField
-    val CONTENT: Uri = "content://$AUTHORITY/v0".toUri()
-    private val TASKS: Uri = Uri.withAppendedPath(CONTENT, "tasks")
+    val CONTENT: Uri = "content://${BuildConfig.APPLICATION_ID}.tasks".toUri()
 
-    @JvmField
-    val PERMISSIONS = arrayOf("org.tasks.permission.READ_TASKS", "org.tasks.permission.WRITE_TASKS")
-
-    /** @param due the time, or the start of the day in the device's time zone when [allDay] */
-    data class Task(val id: Long, val title: String, val notes: String, val list: Long, val due: Long, val allDay: Boolean, val completed: Boolean, val repeats: Boolean, val readOnly: Boolean)
-
-    data class TaskList(val title: String, val color: Int)
-
-    /** Whether there is a Tasks.org new enough. */
+    /** Whether tasks are shown among the events. */
     @JvmStatic
-    fun isInstalled(context: Context) = context.packageManager.resolveContentProvider(AUTHORITY, 0)?.packageName == PACKAGE
+    fun isShown(context: Context) = GeneralPreferences.getSharedPreferences(context)!!.getBoolean(KEY_SHOW, true)
 
-    fun isAllowed(context: Context) = PERMISSIONS.all { context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
+    // ---- Changes ----
 
-    /** Whether tasks are shown: someone turned them on, and Tasks.org may be read. */
-    @JvmStatic
-    fun isShown(context: Context) = GeneralPreferences.getSharedPreferences(context)!!.getBoolean(KEY_SHOW, false) && isInstalled(context) && isAllowed(context)
+    private val main = Handler(Looper.getMainLooper())
+    private var follow: Runnable? = null
+
+    /** After something was written: tells the screens and Escale, and a moment later, once for many changes, the reminders and the widgets. */
+    fun changed(context: Context) {
+        val app = context.applicationContext
+        app.contentResolver.notifyChange(CONTENT, null)
+        synchronized(this) {
+            follow?.let(main::removeCallbacks)
+            follow = Runnable {
+                Utils.sendUpdateWidgetIntent(app)
+                thread(name = "task reminders") { TaskReminders.update(app) }
+            }.also { main.postDelayed(it, 500) }
+        }
+    }
+
+    /** What a search for [text] is in SQL. */
+    internal fun like(text: String) = "%" + text.trim().replace(Regex("[\\\\%_]")) { "\\" + it.value } + "%"
 
     // ---- Event ids ----
 
@@ -103,47 +105,48 @@ object Tasks {
     }
 
     private fun rows(context: Context, startDay: Int, endDay: Int, search: String?): List<Map<String, Any?>> {
-        val device = ZoneId.systemDefault()
-        val uri = TASKS.buildUpon()
-            .appendQueryParameter("due_after", (day(startDay).atStartOfDay(device).toInstant().toEpochMilli() - 1).toString())
-            .appendQueryParameter("due_before", day(endDay + 1).atStartOfDay(device).toInstant().toEpochMilli().toString())
-        if (!GeneralPreferences.getSharedPreferences(context)!!.getBoolean(KEY_COMPLETED, true)) uri.appendQueryParameter("completed", "0")
-        if (!search.isNullOrBlank()) uri.appendQueryParameter("search", search)
-        val tasks = query(context, uri.build()) { task() }
+        val where = mutableListOf("due<>0", "due>=?", "due<?")
+        val args = listOf(day(startDay), day(endDay + 1)).map { it.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli().toString() }.toMutableList()
+        if (!GeneralPreferences.getSharedPreferences(context)!!.getBoolean(KEY_COMPLETED, true)) where += "completed=0"
+        if (!search.isNullOrBlank()) {
+            where += TasksProvider.SEARCH
+            args += listOf(like(search), like(search))
+        }
+        val store = TaskStore.of(context)
+        val tasks = store.tasks(where.joinToString(" AND "), *args.toTypedArray())
         if (tasks.isEmpty()) return emptyList()
-        val lists = lists(context)
+        val lists = store.lists().associateBy { it.id }
         val calendar = Utils.getTimeZone(context, null)
-        return tasks.map { row(it, lists[it.list], context, calendar) }
+        return tasks.map { row(it, it.due!!, lists[it.list], context, calendar) }
     }
 
-    private fun row(task: Task, list: TaskList?, context: Context, calendar: String): Map<String, Any?> {
-        val at = Instant.ofEpochMilli(task.due).atZone(if (task.allDay) ZoneId.systemDefault() else ZoneId.of(calendar))
+    private fun row(task: Task, due: TaskDate, list: TaskList?, context: Context, calendar: String): Map<String, Any?> {
+        val at = Instant.ofEpochMilli(due.millis).atZone(if (due.allDay) ZoneOffset.UTC else ZoneId.of(calendar))
         val day = at.toLocalDate()
         // All-day events are in UTC. One with a time has no length: it is due then.
-        val begin = if (task.allDay) day.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli() else task.due
-        val end = if (task.allDay) day.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli() else task.due
-        val minute = if (task.allDay) 0 else at.hour * 60 + at.minute
+        val end = if (due.allDay) day.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli() else due.millis
+        val minute = if (due.allDay) 0 else at.hour * 60 + at.minute
         val julian = day.getLong(JulianFields.JULIAN_DAY).toInt()
         return mapOf(
             Instances._ID to eventId(task.id),
             Instances.EVENT_ID to eventId(task.id),
-            Instances.TITLE to context.getString(if (task.completed) R.string.task_done else R.string.task_open, task.title),
+            Instances.TITLE to context.getString(if (task.done) R.string.task_done else R.string.task_open, task.title),
             Instances.EVENT_LOCATION to list?.title.orEmpty(),
             Instances.DISPLAY_COLOR to (list?.color?.takeIf { it != 0 } ?: context.getColor(R.color.escale_primary)),
-            Instances.ALL_DAY to if (task.allDay) 1 else 0,
-            "dispAllday" to if (task.allDay) 1 else 0,
+            Instances.ALL_DAY to if (due.allDay) 1 else 0,
+            "dispAllday" to if (due.allDay) 1 else 0,
             Instances.EVENT_TIMEZONE to calendar,
-            Instances.BEGIN to begin,
+            Instances.BEGIN to due.millis,
             Instances.END to end,
             Instances.START_DAY to julian,
             Instances.END_DAY to julian,
             Instances.START_MINUTE to minute,
-            Instances.END_MINUTE to if (task.allDay) 1440 else minute,
+            Instances.END_MINUTE to if (due.allDay) 1440 else minute,
             Instances.HAS_ALARM to 0,
             Instances.RRULE to null,
             Instances.RDATE to null,
             // Shown struck through.
-            Instances.STATUS to if (task.completed) Events.STATUS_CANCELED else Events.STATUS_CONFIRMED,
+            Instances.STATUS to if (task.done) Events.STATUS_CANCELED else Events.STATUS_CONFIRMED,
             Instances.SELF_ATTENDEE_STATUS to 0,
             Events.ORGANIZER to "",
             Events.OWNER_ACCOUNT to "",
@@ -153,56 +156,4 @@ object Tasks {
     }
 
     private fun day(julian: Int): LocalDate = LocalDate.EPOCH.with(JulianFields.JULIAN_DAY, julian.toLong())
-
-    // ---- One task ----
-
-    /** Null when it is gone. */
-    fun task(context: Context, id: Long): Pair<Task, TaskList?>? {
-        val task = query(context, TASKS.buildUpon().appendQueryParameter("_id", id.toString()).build()) { task() }.firstOrNull() ?: return null
-        return task to lists(context)[task.list]
-    }
-
-    /** Tasks.org moves a task that repeats to its next date instead. */
-    fun complete(context: Context, id: Long, completed: Boolean) {
-        context.contentResolver.update(Uri.withAppendedPath(TASKS, id.toString()), contentValuesOf("completed_at" to if (completed) System.currentTimeMillis() else 0L), null, null)
-    }
-
-    /** Opens the task in Tasks.org. */
-    fun view(context: Context, id: Long) = open(context, Uri.withAppendedPath(TASKS, id.toString()))
-
-    /** Opens a new task in Tasks.org. */
-    @JvmStatic
-    fun create(context: Context) = open(context, TASKS)
-
-    private fun open(context: Context, uri: Uri) {
-        try {
-            context.startActivity(Intent(Intent.ACTION_VIEW, uri).setPackage(PACKAGE))
-        } catch (e: ActivityNotFoundException) {
-            Log.w(TAG, "Tasks.org can not show $uri", e)
-        }
-    }
-
-    // ---- The interface ----
-
-    private fun lists(context: Context) = query(context, Uri.withAppendedPath(CONTENT, "lists")) { long("_id") to TaskList(string("title"), long("color").toInt()) }.toMap()
-
-    private fun Cursor.task() = Task(
-        id = long("_id"), title = string("title"), notes = string("notes"), list = long("list_id"), due = long("due_date"), allDay = long("due_all_day") != 0L,
-        completed = long("completed_at") > 0, repeats = string("recurrence").isNotEmpty(), readOnly = long("is_read_only") != 0L,
-    )
-
-    private fun <T> query(context: Context, uri: Uri, row: Cursor.() -> T): List<T> {
-        val rows = mutableListOf<T>()
-        while (true) {
-            val page = uri.buildUpon().appendQueryParameter("limit", PAGE.toString()).appendQueryParameter("offset", rows.size.toString()).build()
-            val more = context.contentResolver.query(page, null, null, null, null)?.use { cursor ->
-                while (cursor.moveToNext()) rows += cursor.row()
-                cursor.count > 0 && rows.size < cursor.extras.getInt(ContentResolver.EXTRA_TOTAL_COUNT)
-            }
-            if (more != true) return rows
-        }
-    }
-
-    private fun Cursor.long(column: String) = getLong(getColumnIndexOrThrow(column))
-    private fun Cursor.string(column: String): String = getString(getColumnIndexOrThrow(column)).orEmpty()
 }

@@ -120,14 +120,14 @@
     </PreferenceCategory>
     <PreferenceCategory app:title="@string/preferences_tasks_category">
         <SwitchPreferenceCompat
-            app:key="preferences_tasks"
-            app:defaultValue="false"
+            app:key="preferences_show_tasks"
+            app:defaultValue="true"
             app:title="@string/preferences_tasks_title"
             app:summary="@string/preferences_tasks_summary" />
         <SwitchPreferenceCompat
             app:key="preferences_tasks_completed"
             app:defaultValue="true"
-            app:dependency="preferences_tasks"
+            app:dependency="preferences_show_tasks"
             app:title="@string/preferences_tasks_completed_title" />
     </PreferenceCategory>
 

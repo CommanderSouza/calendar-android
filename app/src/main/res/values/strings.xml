@@ -886,11 +886,10 @@
     <string name="reminder_before">%1$s before</string>
     <string name="reminder_after">%1$s after</string>
     <string name="reminder_email_suffix">as email</string>
-    <!-- Tasks of Tasks.org among the events -->
+    <!-- Tasks -->
     <string name="preferences_tasks_category">Tasks</string>
     <string name="preferences_tasks_title">Show tasks</string>
-    <string name="preferences_tasks_summary">Tasks with a due date, from the Tasks.org app</string>
-    <string name="preferences_tasks_missing">Needs the Tasks.org app, 15.12 or newer</string>
+    <string name="preferences_tasks_summary">Tasks with a due date, among the events</string>
     <string name="preferences_tasks_completed_title">Show completed tasks</string>
     <string name="task_open" translatable="false">○ %1$s</string>
     <string name="task_done" translatable="false">✓ %1$s</string>
@@ -899,5 +898,42 @@
     <string name="task_not_done">Not done</string>
     <string name="task_repeats">Repeats</string>
     <string name="task_gone">This task is gone</string>
-    <string name="task_failed">Tasks.org did not take the change</string>
+    <string name="task_overdue">Overdue</string>
+    <string name="task_today">Today</string>
+    <string name="task_tomorrow">Tomorrow</string>
+    <string name="task_later">Later</string>
+    <string name="task_no_date">No date</string>
+    <string name="task_completed">Completed</string>
+    <string name="task_list_first">Tasks</string>
+    <string name="task_list_all">All tasks</string>
+    <string name="task_list_new">New list</string>
+    <string name="task_list_edit">Edit list</string>
+    <string name="task_list_delete">Delete list</string>
+    <string name="task_list_name">Name</string>
+    <string name="task_list_delete_message">This also deletes its tasks.</string>
+    <string name="task_none">No tasks</string>
+    <string name="task_done_message">Task completed</string>
+    <string name="task_moved_message">Moved to %1$s</string>
+    <string name="task_deleted_message">Task deleted</string>
+    <string name="task_undo">Undo</string>
+    <string name="task_title">Title</string>
+    <string name="task_notes">Notes</string>
+    <string name="task_due">Due date</string>
+    <string name="task_time">Time</string>
+    <string name="task_due_clear">Remove the due date</string>
+    <string name="task_reminder_add">Add reminder</string>
+    <string name="task_reminder_due">When it is due</string>
+    <string name="task_reminder_same_day">On the day</string>
+    <string name="task_reminder_start">%1$s (start)</string>
+    <string name="task_reminder_pick">Date and time…</string>
+    <string name="task_repeat_none">Does not repeat</string>
+    <string name="task_priority_none">None</string>
+    <string name="task_priority_low">Low</string>
+    <string name="task_priority_medium">Medium</string>
+    <string name="task_priority_high">High</string>
+    <string name="task_tag_add">Add tag</string>
+    <string name="task_subtask">Subtask</string>
+    <string name="task_subtask_add">Add subtask</string>
+    <string name="task_subtask_remove">Remove subtask</string>
+    <string name="task_delete_message">Delete this task and its subtasks?</string>
 </resources>

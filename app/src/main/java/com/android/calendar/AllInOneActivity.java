@@ -107,7 +107,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.TimeZone;
 
+import local.escale.tasks.TaskEditActivity;
 import local.escale.tasks.Tasks;
+import local.escale.tasks.TasksActivity;
 import ws.xsoh.etar.R;
 import ws.xsoh.etar.databinding.AllInOneMaterialBinding;
 import ws.xsoh.etar.databinding.DateRangeTitleBinding;
@@ -602,9 +604,7 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
 
         mContentResolver.registerContentObserver(CalendarContract.Events.CONTENT_URI,
                 true, mObserver);
-        if (Tasks.isShown(this)) {
-            mContentResolver.registerContentObserver(Tasks.CONTENT, true, mObserver);
-        }
+        mContentResolver.registerContentObserver(Tasks.CONTENT, true, mObserver);
         if (mUpdateOnResume) {
             initFragments(mController.getTime(), mController.getViewType(), null);
             mUpdateOnResume = false;
@@ -829,8 +829,6 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
             item.setVisible(true);
         }
 
-        menu.findItem(R.id.action_new_task).setVisible(Tasks.isShown(this));
-
         mSearchMenu = menu.findItem(R.id.action_search);
         mSearchView = (SearchView) menu.findItem(R.id.action_search).getActionView();
         if (mSearchView != null) {
@@ -971,7 +969,9 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
             intent.putExtra(Intent.EXTRA_MIME_TYPES, mimetypes);
             startActivityForResult(intent, REQUEST_CODE_IMPORT);
         } else if (itemId == R.id.action_new_task) {
-            Tasks.create(this);
+            startActivity(TaskEditActivity.createOn(this, mController.getTime()));
+        } else if (itemId == R.id.action_tasks) {
+            startActivity(new Intent(this, TasksActivity.class));
         } else if (itemId == R.id.action_view_settings) {
             Intent intent = new Intent(this, SettingsActivity.class);
             intent.putExtra(SettingsActivityKt.EXTRA_SHOW_FRAGMENT, ViewDetailsPreferences.class.getName());

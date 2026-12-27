@@ -141,6 +141,35 @@
         <item name="android:textColor">@color/escale_on_surface</item>
     </style>
 
+    <!-- The buttons of the main toolbar, narrow enough for all of them and the date -->
+    <style name="ThemeOverlay.Calendar.MainToolbar" parent="">
+        <item name="actionButtonStyle">@style/Widget.Calendar.MainToolbarButton</item>
+    </style>
+
+    <style name="Widget.Calendar.MainToolbarButton" parent="Widget.AppCompat.ActionButton">
+        <item name="android:minWidth">40dp</item>
+        <item name="android:paddingLeft">8dp</item>
+        <item name="android:paddingRight">8dp</item>
+    </style>
+
+    <!-- A row of the task form, and the icon at its start -->
+    <style name="TaskField">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">12dp</item>
+        <item name="android:layout_marginEnd">24dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:baselineAligned">false</item>
+    </style>
+
+    <style name="TaskFieldIcon">
+        <item name="android:layout_width">24dp</item>
+        <item name="android:layout_height">24dp</item>
+        <item name="android:layout_marginTop">14dp</item>
+        <item name="android:layout_marginEnd">12dp</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
     <!-- The small title over a group, as in Escale's settings -->
     <style name="EscaleSectionLabel">
         <item name="android:textAppearance">?attr/textAppearanceTitleSmall</item>

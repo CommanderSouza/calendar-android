@@ -324,9 +324,7 @@ public class SearchActivity extends AppCompatActivity implements CalendarControl
 
         if (Utils.isCalendarPermissionGranted(getApplicationContext(), true)) {
             mContentResolver.registerContentObserver(Events.CONTENT_URI, true, mObserver);
-            if (Tasks.isShown(this)) {
-                mContentResolver.registerContentObserver(Tasks.CONTENT, true, mObserver);
-            }
+            mContentResolver.registerContentObserver(Tasks.CONTENT, true, mObserver);
             // We call this in case the user changed the time zone
             eventsChanged();
         }

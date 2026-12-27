@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The form of a task -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/include"
+        layout="@layout/app_bar" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:id="@+id/task_form"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="24dp">
+
+            <LinearLayout
+                style="@style/TaskField"
+                android:layout_marginTop="8dp">
+
+                <ImageView
+                    style="@style/TaskFieldIcon"
+                    android:src="@drawable/sym_edit" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="@string/task_title">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/task_title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textCapSentences|textAutoCorrect|textMultiLine" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/TaskField"
+                android:layout_marginTop="8dp">
+
+                <ImageView
+                    style="@style/TaskFieldIcon"
+                    android:src="@drawable/sym_list" />
+
+                <Button
+                    android:id="@+id/task_list"
+                    style="@style/EscaleFieldButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="start|center_vertical"
+                    android:paddingHorizontal="12dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/TaskField"
+                android:layout_marginTop="8dp">
+
+                <ImageView
+                    style="@style/TaskFieldIcon"
+                    android:src="@drawable/sym_calendar_today" />
+
+                <Button
+                    android:id="@+id/task_due"
+                    style="@style/EscaleFieldButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="start|center_vertical"
+                    android:paddingHorizontal="12dp" />
+
+                <Button
+                    android:id="@+id/task_time"
+                    style="@style/EscaleFieldButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:gravity="start|center_vertical"
+                    android:paddingHorizontal="12dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/task_due_clear"
+                    style="@style/Widget.Material3.Button.IconButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/task_due_clear"
+                    app:icon="@drawable/sym_close" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/TaskField"
+                android:layout_marginTop="8dp">
+
+                <ImageView
+                    style="@style/TaskFieldIcon"
+                    android:src="@drawable/sym_notifications" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/task_reminders"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <Button
+                        android:id="@+id/task_reminder_add"
+                        style="@style/EscaleFieldButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="start|center_vertical"
+                        android:paddingHorizontal="12dp"
+                        android:text="@string/task_reminder_add" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/TaskField"
+                android:layout_marginTop="8dp">
+
+                <ImageView
+                    style="@style/TaskFieldIcon"
+                    android:src="@drawable/sym_repeat" />
+
+                <Button
+                    android:id="@+id/task_repeat"
+                    style="@style/EscaleFieldButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="start|center_vertical"
+                    android:paddingHorizontal="12dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/TaskField"
+                android:layout_marginTop="8dp">
+
+                <ImageView
+                    style="@style/TaskFieldIcon"
+                    android:src="@drawable/sym_flag" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/task_priority"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    app:chipSpacingHorizontal="4dp"
+                    app:selectionRequired="true"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/task_priority_none"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/task_priority_none"
+                        app:checkedIconVisible="false" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/task_priority_low"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/task_priority_low"
+                        app:checkedIconVisible="false" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/task_priority_medium"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/task_priority_medium"
+                        app:checkedIconVisible="false" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/task_priority_high"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/task_priority_high"
+                        app:checkedIconVisible="false" />
+                </com.google.android.material.chip.ChipGroup>
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/TaskField"
+                android:layout_marginTop="8dp">
+
+                <ImageView
+                    style="@style/TaskFieldIcon"
+                    android:src="@drawable/sym_sell" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/task_tags"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/task_tag_add">
+
+                        <AutoCompleteTextView
+                            android:id="@+id/task_tag"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:imeOptions="actionDone"
+                            android:inputType="text"
+                            android:maxLines="1"
+                            android:minHeight="48dp"
+                            android:padding="15dp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/TaskField"
+                android:layout_marginTop="8dp">
+
+                <ImageView
+                    style="@style/TaskFieldIcon"
+                    android:src="@drawable/sym_notes" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="@string/task_notes">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/task_notes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textCapSentences|textAutoCorrect|textMultiLine" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/TaskField"
+                android:layout_marginTop="8dp">
+
+                <ImageView
+                    style="@style/TaskFieldIcon"
+                    android:src="@drawable/sym_checklist" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:id="@+id/task_subtasks"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                    <Button
+                        android:id="@+id/task_subtask_add"
+                        style="@style/EscaleFieldButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="start|center_vertical"
+                        android:paddingHorizontal="12dp"
+                        android:text="@string/task_subtask_add" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

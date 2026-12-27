@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/tasks_show_done"
+        android:checkable="true"
+        android:title="@string/preferences_tasks_completed_title"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/tasks_list_edit"
+        android:title="@string/task_list_edit"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/tasks_list_delete"
+        android:title="@string/task_list_delete"
+        app:showAsAction="never" />
+</menu>

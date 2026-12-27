@@ -33,16 +33,12 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-    <!-- Of Tasks.org, to show its tasks -->
-    <uses-permission android:name="org.tasks.permission.READ_TASKS" />
-    <uses-permission android:name="org.tasks.permission.WRITE_TASKS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <queries>
         <!-- Escale, the launcher, whose palette Calendar wears -->
         <package android:name="local.escale.android" />
         <package android:name="local.escale.android.debug" />
-
-        <provider android:authorities="org.tasks.api" />
 
         <intent>
             <action android:name="android.content.SyncAdapter" />
@@ -185,6 +181,37 @@
             android:name="com.android.calendar.settings.SettingsActivity"
             android:label="@string/preferences_title"
             android:parentActivityName="com.android.calendar.AllInOneActivity" />
+
+        <activity
+            android:name="local.escale.tasks.TasksActivity"
+            android:label="@string/preferences_tasks_category"
+            android:parentActivityName="com.android.calendar.AllInOneActivity" />
+
+        <!-- Escale opens a task from its search and widgets -->
+        <activity
+            android:name="local.escale.tasks.TaskEditActivity"
+            android:exported="true"
+            android:label="@string/task_new"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Only for Escale, which TasksProvider checks -->
+        <provider
+            android:name="local.escale.tasks.TasksProvider"
+            android:authorities="${applicationId}.tasks"
+            android:exported="true"
+            tools:ignore="ExportedContentProvider" />
+
+        <receiver
+            android:name="local.escale.tasks.TaskReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
 
         <!-- Declarations for search -->
         <!-- Make all activities a searchable context -->

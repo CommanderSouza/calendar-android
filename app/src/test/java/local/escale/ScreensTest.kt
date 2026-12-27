@@ -34,6 +34,8 @@ import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import local.escale.tasks.TaskDialog
+import local.escale.tasks.TaskEditActivity
+import local.escale.tasks.TasksActivity
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -138,6 +140,15 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
         settle()
         shoot("task", activity, dialog = true)
     }
+
+    @Test
+    fun tasks() = shoot("tasks", Robolectric.buildActivity(TasksActivity::class.java).setup().get())
+
+    @Test
+    fun task_edit() = shoot("task_edit", Robolectric.buildActivity(TaskEditActivity::class.java, TaskEditActivity.edit(context, 1)).setup().get())
+
+    @Test
+    fun task_new() = shoot("task_new", Robolectric.buildActivity(TaskEditActivity::class.java, TaskEditActivity.create(context, 0)).setup().get())
 
     @Test
     fun event_delete() {

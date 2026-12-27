@@ -1,6 +1,6 @@
 # Calendar
 
-Calendar shows and edits the events of an Android phone. It is a fork of
+Calendar shows and edits the events and tasks of an Android phone. It is a fork of
 [Etar](https://github.com/Etar-Group/Etar-Calendar), made to look and work as one with
 [Escale](https://github.com/CommanderSouza/escale), a launcher. It does not use the network.
 
@@ -11,8 +11,9 @@ Calendar shows and edits the events of an Android phone. It is a fork of
 - **Month, week, day and agenda views**, over every calendar Android has: the ones synced by Escale or DAVx5, and
   offline calendars made in the app. Settings are grouped as in Escale.
 - **Reminders** as notifications, with snooze and quick replies; event editing with repeats, guests and time zones.
-- **Tasks** from the [Tasks.org](https://tasks.org) app (15.12 or newer) on the day they are due, in every view, the
-  search and the widgets. Turn them on under Settings > General. A tap completes a task or opens it in Tasks.org.
+- **Tasks**, kept in Calendar itself: lists, subtasks, due dates and times, reminders with Complete and Snooze,
+  repeats, priorities, tags and notes. They have a page of their own, and those with a due date also show in every view,
+  the search and the widgets. Escale syncs lists with Nextcloud and other CalDAV servers.
 - **Import and export** of `.ics` files, and sharing of events.
 - **Widgets**: agenda, month and week.
 - **Colours and corners** from Escale when it is the launcher, else the phone's dynamic colours. They change at
@@ -49,7 +50,6 @@ License 2.0 ([LICENSE.apache2](LICENSE.apache2)).
 
 - [Etar](https://github.com/Etar-Group/Etar-Calendar) (GPL-3.0) by the Etar Project and everyone who helps:
   nearly all of this app.
-- [Tasks.org](https://github.com/tasks/tasks) (GPL-3.0): keeps the tasks, and lets other apps show them.
 - [Open Sans](https://github.com/googlefonts/opensans) (OFL-1.1): the day numbers in the launcher icon.
 - [AOSP Calendar](https://android.googlesource.com/platform/packages/apps/Calendar/) (Apache-2.0) by the Android
   Open Source Project, where Etar began, and the
