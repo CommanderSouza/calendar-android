@@ -5,6 +5,7 @@ import android.Manifest
 import android.app.Activity
 import android.app.Application
 import android.app.SearchManager
+import android.content.AsyncQueryHandler
 import android.content.ContentUris
 import android.content.Context
 import android.content.Intent
@@ -53,13 +54,17 @@ import java.time.ZoneId
 @Implements(AbsSpinner::class)
 class PlainSpinner : ShadowAdapterView<SpinnerAdapter>()
 
+/** Android's own again: Robolectric's leaves out the worker's handler, which adds the tasks to the agenda and the search. */
+@Implements(AsyncQueryHandler::class)
+class PlainQueries
+
 /**
  * The views, an event, its dialogs and the settings with made-up events, drawn on the JVM in light and dark and with Escale's square and
  * round corners. `gradle :app:recordRoborazziDebug` redraws src/test/screenshots.
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [36], qualifiers = "w400dp-h800dp-xhdpi", shadows = [PlainSpinner::class])
+@Config(sdk = [36], qualifiers = "w400dp-h800dp-xhdpi", shadows = [PlainSpinner::class, PlainQueries::class])
 @OptIn(ExperimentalRoborazziApi::class)
 class ScreensTest(private val dark: Boolean, private val corner: Int) {
     private val context: Context get() = ApplicationProvider.getApplicationContext()
