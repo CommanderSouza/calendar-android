@@ -5,37 +5,54 @@ import android.Manifest
 import android.app.Activity
 import android.app.Application
 import android.app.SearchManager
+import android.appwidget.AppWidgetManager
 import android.content.AsyncQueryHandler
 import android.content.ContentUris
 import android.content.Context
 import android.content.Intent
+import android.os.Bundle
 import android.os.Looper
 import android.provider.CalendarContract
 import android.provider.CalendarContract.Events
 import android.view.View
 import android.view.ViewGroup
 import android.widget.AbsSpinner
+import android.widget.CompoundButton
 import android.widget.SpinnerAdapter
+import androidx.appcompat.widget.Toolbar
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
+import androidx.preference.Preference
 import androidx.test.core.app.ApplicationProvider
+import com.android.calendar.AboutFragment
 import com.android.calendar.AllInOneActivity
 import com.android.calendar.AsyncQueryServiceHelper
 import com.android.calendar.CalendarController
 import com.android.calendar.CalendarController.ViewType
 import com.android.calendar.EventInfoActivity
 import com.android.calendar.SearchActivity
+import com.android.calendar.alerts.AlertActivity
+import com.android.calendar.alerts.QuickResponseActivity
+import com.android.calendar.alerts.SnoozeDelayActivity
 import com.android.calendar.calendarcommon2.Time
 import com.android.calendar.event.CreateEventDialogFragment
 import com.android.calendar.event.EditEventActivity
+import com.android.calendar.recurrencepicker.RecurrencePickerDialog
+import com.android.calendar.settings.AddOfflineCalendarDialogFragment
+import com.android.calendar.settings.CalendarPreferences
 import com.android.calendar.settings.EXTRA_SHOW_FRAGMENT
 import com.android.calendar.settings.GeneralPreferences
+import com.android.calendar.settings.QuickResponsePreferences
 import com.android.calendar.settings.SettingsActivity
+import com.android.calendar.settings.ViewDetailsPreferences
+import com.android.calendar.widget.CalendarWidgetConfigureActivity
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import local.escale.tasks.TaskDialog
 import local.escale.tasks.TaskEditActivity
 import local.escale.tasks.TasksActivity
+import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -154,7 +171,7 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
     fun event_delete() {
         val activity = event()
         settle()
-        activity.findViewById<androidx.appcompat.widget.Toolbar>(R.id.toolbar).menu.performIdentifierAction(R.id.info_action_delete, 0)
+        activity.findViewById<Toolbar>(R.id.toolbar).menu.performIdentifierAction(R.id.info_action_delete, 0)
         settle()
         shoot("event_delete", activity, dialog = true)
     }
@@ -184,6 +201,147 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
         "settings_general",
         Robolectric.buildActivity(SettingsActivity::class.java, Intent(context, SettingsActivity::class.java).putExtra(EXTRA_SHOW_FRAGMENT, GeneralPreferences::class.java.name)).setup().get(),
     )
+
+    // What follows is drawn twice only: light and square, dark and round.
+
+    private fun few() = assumeTrue(dark == (corner == 24))
+
+    private fun settings(fragment: Fragment, args: Bundle? = null): Activity {
+        val activity = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
+        fragment.arguments = args
+        activity.supportFragmentManager.beginTransaction().replace(R.id.body_frame, fragment).commit()
+        return activity
+    }
+
+    private fun new() = Robolectric.buildActivity(EditEventActivity::class.java, Intent(Intent.ACTION_EDIT, null, context, EditEventActivity::class.java).at(14)).setup().get().also { settle() }
+
+    @Test
+    fun day() { few(); shoot("day", main(ViewType.DAY)) }
+
+    @Test
+    fun menu() {
+        few()
+        val activity = main(ViewType.WEEK)
+        settle()
+        activity.findViewById<Toolbar>(R.id.toolbar).showOverflowMenu()
+        shoot("menu", activity, dialog = true)
+    }
+
+    @Test
+    fun agenda_empty() { few(); SampleCalendar.kind = SampleCalendar.Kind.NONE; SampleTasks.clear(); shoot("agenda_empty", main(ViewType.AGENDA)) }
+
+    @Test
+    fun tasks_empty() { few(); SampleTasks.clear(); shoot("tasks_empty", Robolectric.buildActivity(TasksActivity::class.java).setup().get()) }
+
+    @Test
+    fun no_permission() {
+        few()
+        shadowOf(context as Application).denyPermissions(Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR)
+        shoot("no_permission", main(ViewType.AGENDA))
+    }
+
+    @Test
+    fun busy_month() { few(); SampleCalendar.kind = SampleCalendar.Kind.BUSY; shoot("busy_month", main(ViewType.MONTH)) }
+
+    @Test
+    fun busy_week() { few(); SampleCalendar.kind = SampleCalendar.Kind.BUSY; shoot("busy_week", main(ViewType.WEEK)) }
+
+    @Test
+    fun busy_agenda() { few(); SampleCalendar.kind = SampleCalendar.Kind.BUSY; shoot("busy_agenda", main(ViewType.AGENDA)) }
+
+    /** Brazilian Portuguese at twice the size of the text. */
+    private fun big(qualifiers: String = "+pt-rBR") { few(); RuntimeEnvironment.setQualifiers(qualifiers); RuntimeEnvironment.setFontScale(2f) }
+
+    @Test
+    fun big_agenda() { big(); shoot("big_agenda", main(ViewType.AGENDA)) }
+
+    @Test
+    fun big_month() { big(); shoot("big_month", main(ViewType.MONTH)) }
+
+    @Test
+    fun big_week() { big(); shoot("big_week", main(ViewType.WEEK)) }
+
+    @Test
+    fun big_event() { big(); shoot("big_event", event()) }
+
+    @Test
+    fun big_event_new() { big(); shoot("big_event_new", new()) }
+
+    @Test
+    fun big_tasks() { big(); shoot("big_tasks", Robolectric.buildActivity(TasksActivity::class.java).setup().get()) }
+
+    @Test
+    fun land_week() { few(); RuntimeEnvironment.setQualifiers("+w800dp-h400dp-land"); shoot("land_week", main(ViewType.WEEK)) }
+
+    @Test
+    fun tablet_month() { few(); RuntimeEnvironment.setQualifiers("+w1280dp-h800dp-sw800dp-land-hdpi"); shoot("tablet_month", main(ViewType.MONTH)) }
+
+    @Test
+    fun about() { few(); shoot("about", settings(AboutFragment())) }
+
+    @Test
+    fun calendar_settings() { few(); shoot("calendar_settings", settings(CalendarPreferences(), Bundle().apply { putLong(CalendarPreferences.ARG_CALENDAR_ID, 2) })) }
+
+    @Test
+    fun calendar_color() {
+        few()
+        val activity = settings(CalendarPreferences(), Bundle().apply { putLong(CalendarPreferences.ARG_CALENDAR_ID, 2) }) as FragmentActivity
+        settle()
+        val page = activity.supportFragmentManager.findFragmentById(R.id.body_frame) as CalendarPreferences
+        page.findPreference<Preference>(CalendarPreferences.COLOR_KEY)!!.performClick()
+        shoot("calendar_color", activity, dialog = true)
+    }
+
+    @Test
+    fun calendar_offline() {
+        few()
+        val activity = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
+        AddOfflineCalendarDialogFragment().show(activity.supportFragmentManager, "new")
+        shoot("calendar_offline", activity, dialog = true)
+    }
+
+    @Test
+    fun view_details() { few(); shoot("view_details", settings(ViewDetailsPreferences())) }
+
+    @Test
+    fun quick_responses() { few(); shoot("quick_responses", settings(QuickResponsePreferences())) }
+
+    @Test
+    fun repeat() { few(); val a = new(); a.findViewById<View>(R.id.rrule).performClick(); settle(); shootRepeat(a) }
+
+    /** The dialog opens switched off. */
+    private fun shootRepeat(activity: Activity) {
+        val dialog = (activity as FragmentActivity).supportFragmentManager.fragments.filterIsInstance<RecurrencePickerDialog>().first()
+        dialog.requireDialog().findViewById<CompoundButton>(R.id.repeat_switch).isChecked = true
+        shoot("repeat", activity, dialog = true)
+    }
+
+    @Test
+    fun time_zone() { few(); val a = new(); a.findViewById<View>(R.id.timezone_button).performClick(); shoot("time_zone", a, dialog = true) }
+
+    @Test
+    fun event_color() { few(); val a = new(); a.findViewById<View>(R.id.change_color).performClick(); shoot("event_color", a, dialog = true) }
+
+    @Test
+    fun reminder_add() { few(); val a = new(); a.findViewById<View>(R.id.reminder_add).performClick(); shoot("reminder_add", a, dialog = true) }
+
+    @Test
+    fun alerts() { few(); shoot("alerts", Robolectric.buildActivity(AlertActivity::class.java).setup().get(), dialog = true) }
+
+    @Test
+    fun quick_response() {
+        few()
+        shoot("quick_response", Robolectric.buildActivity(QuickResponseActivity::class.java, Intent().putExtra(QuickResponseActivity.EXTRA_EVENT_ID, 2L)).setup().get(), dialog = true)
+    }
+
+    @Test
+    fun snooze() { few(); shoot("snooze", Robolectric.buildActivity(SnoozeDelayActivity::class.java).setup().get(), dialog = true) }
+
+    @Test
+    fun widget_configure() {
+        few()
+        shoot("widget_configure", Robolectric.buildActivity(CalendarWidgetConfigureActivity::class.java, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 1)).setup().get())
+    }
 
     companion object {
         @JvmStatic

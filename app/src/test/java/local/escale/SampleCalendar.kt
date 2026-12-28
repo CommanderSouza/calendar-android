@@ -37,6 +37,9 @@ class SampleCalendar : ContentProvider() {
         Sample(9, -6, null, 0, "Day off", "", 0),
         Sample(10, 8, "16:30", 60, "Guitar lesson", "", 1),
     )
+    /** Six events on one day, with long names. */
+    private val busy = List(6) { Sample(20L + it, 0, "%02d:00".format(9 + it / 2), 60, "Meeting about the plans for the second half of the year, part ${it + 1}", "Room ${it + 1}, second floor of the main building", it % 2) }
+    private val shown get() = when (kind) { Kind.NONE -> emptyList(); Kind.SOME -> samples; Kind.BUSY -> samples + busy }
     private val zone get() = ZoneId.of(TimeZone.getDefault().id)
 
     private val calendars = listOf("Work" to 0xFF3F7DD8.toInt(), "Home" to 0xFF4C9A5B.toInt()).mapIndexed { i, (name, color) ->
@@ -88,11 +91,12 @@ class SampleCalendar : ContentProvider() {
         val path = uri.pathSegments
         val rows: List<Map<String, Any?>> = when (path.first()) {
             "calendars" -> calendars
-            "events" -> samples.filter { path.size == 1 || it.id == ContentUris.parseId(uri) }.map(::row)
-            "instances" -> samples.map(::row).filter { it.isIn(path) }.filter { "dispAllday=0" !in selection.orEmpty() || it["dispAllday"] == 0 }
+            "events" -> shown.filter { path.size == 1 || it.id == ContentUris.parseId(uri) }.map(::row)
+            "instances" -> shown.map(::row).filter { it.isIn(path) }.filter { "dispAllday=0" !in selection.orEmpty() || it["dispAllday"] == 0 }
                 .filter { "dispAllday=1" !in selection.orEmpty() || it["dispAllday"] == 1 }.sortedBy { it[Instances.BEGIN] as Long }
             "attendees" -> guests
             "reminders" -> listOf(mapOf(Reminders._ID to 1L, Reminders.EVENT_ID to 2L, Reminders.MINUTES to 30, Reminders.METHOD to Reminders.METHOD_ALERT))
+            "calendar_alerts" -> samples.take(4).map { row(it) + mapOf("state" to 1, "alarmTime" to 0L, "rrule" to if (it.id == 1L) "FREQ=DAILY" else null) }
             else -> emptyList()
         }
         val columns = projection ?: rows.flatMap { it.keys }.distinct().toTypedArray()
@@ -105,8 +109,13 @@ class SampleCalendar : ContentProvider() {
     override fun delete(uri: Uri, s: String?, a: Array<out String>?) = 0
     override fun update(uri: Uri, values: ContentValues?, s: String?, a: Array<out String>?) = 0
 
+    enum class Kind { NONE, SOME, BUSY }
+
     companion object {
+        var kind = Kind.SOME
+
         fun use() {
+            kind = Kind.SOME
             Robolectric.buildContentProvider(SampleCalendar::class.java)
                 .create(ProviderInfo().apply { authority = CalendarContract.AUTHORITY; name = "Sample"; exported = true })
         }

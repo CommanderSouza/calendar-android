@@ -21,6 +21,8 @@ object SampleTasks {
 
     fun date(day: Long, time: String? = null): TaskDate = LocalDate.now().plusDays(day).let { if (time == null) TaskDate.of(it) else TaskDate.of(it.atTime(LocalTime.parse(time))) }
 
+    fun clear() = store().run { writableDatabase.delete("tasks", null, null) }
+
     fun use() = store().run {
         updateList(1, TaskList(1, "Home", 0xFFB3541E.toInt()).toValues())
         val office = insertList(TaskList(0, "Office", 0xFF6A4FBF.toInt(), "Disroot", "a|/office/").toValues())
