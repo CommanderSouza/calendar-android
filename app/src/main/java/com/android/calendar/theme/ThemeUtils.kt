@@ -17,7 +17,4 @@ object ThemeUtils {
             else -> Theme.SYSTEM
         }
     }
-
-    /** The suffix of the colours and drawables that differ in the dark theme. */
-    fun getSuffix(context: Context): String = if (isSystemInDarkTheme(context)) "_dark" else ""
 }

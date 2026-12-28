@@ -59,13 +59,11 @@
     </plurals>
     <string name="show_older_events">Tyknij, coby pokozać zdarzynia przed <xliff:g id="OLDEST_SEARCH_RANGE">%1$s</xliff:g>
     </string>
-    <string name="when_label">Kedy</string>
     <string name="preferences_alerts_custom_snooze_delay_title">Pytej, po jakim czasie spōmnieć ô zdarzyniu</string>
     <string name="search_title">Szukej w mojich kalyndorzach</string>
     <string name="cal_import_menu_title">Importuj zdarzynie</string>
     <string name="cal_export_succ_msg">Zadarzynie sprownie eksportowane: %1s</string>
     <string name="display_location">Pokoż lokalizacyjo</string>
-    <string name="view_event_organizer_label">Ôrganizatōr:</string>
     <string name="show_time_start_end_below">Czas zaczyńcio i kōńca pod zdarzyniym</string>
     <string name="event_info_reminders_label">Spōmniynia</string>
     <string name="calendar_square_color_picker_description">Ôbiyranie farbōw</string>
@@ -74,7 +72,6 @@
     <string name="preferences_dark_theme">Ciymny</string>
     <string name="event_create">Nowe zdarzynie</string>
     <string name="preferences_default_reminder_default">10</string>
-    <string name="event_info_organizer">Ôrganizatōr:</string>
     <string name="preferences_alerts_custom_snooze_delay_summary_off">Dycki używej wychodnyj dugości drzymki</string>
     <string name="tomorrow_at_time_fmt">Jutro ô <xliff:g id="time_interval">%s</xliff:g>
     </string>
@@ -202,7 +199,6 @@
         <xliff:g id="date">%1$s</xliff:g>, <xliff:g id="time_interval">%2$s</xliff:g>
     </string>
     <string name="response_maybe">Możno</string>
-    <string name="accessibility_reminder_showmeas">Pokoż mōj sztand za</string>
     <string name="accessibility_reminder_time">Godzina spōmniynio</string>
     <string name="preferences_default_event_duration_title">Wychodno dugość zdarzynio</string>
     <string name="accessibility_reminder_type">Zorta spōmniynio</string>
@@ -242,9 +238,7 @@
         <item quantity="other">
             <xliff:g id="COUNT">%d</xliff:g> dni</item>
     </plurals>
-    <string name="accessibility_reminder_privacy">Prywatność</string>
     <string name="loading">Wgrowanie…</string>
-    <string name="acessibility_selected_marker_description">Ôbrane zdarzynie</string>
     <string name="agenda_view">Plan dnia</string>
     <string name="accessibility_remove_attendee">Skasuj uczestnika</string>
     <string name="two_hours">2 godziny</string>
@@ -277,7 +271,6 @@
         <item quantity="other">tydziyń <xliff:g id="count">%d</xliff:g></item>
     </plurals>
     <string name="preferences_month_view_portrait">Widok miesiōnca (portret)</string>
-    <string name="view_event_calendar_label">Kalyndorz:</string>
     <string name="event_info_title">Pokoż zdarzynie</string>
     <string name="edit_event_label">Informacyje</string>
     <string name="email_guests_label">Napisz do gości</string>

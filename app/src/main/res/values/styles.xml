@@ -20,16 +20,6 @@
 
 
     <!-- Application theme. -->
-    <style name="CalendarAppThemeWithActionBar" parent="Base.CalendarAppThemeWithActionBar">
-
-    </style>
-
-    <style name="Base.CalendarAppThemeWithActionBar" parent="Theme.AppCompat.Light.DarkActionBar">
-        <item name="colorPrimary">@color/escale_primary</item>
-        <item name="colorPrimaryDark">@color/escale_surface</item>
-        <item name="colorAccent">@color/escale_primary</item>
-    </style>
-
     <style name="Widget.CalendarAppTheme.ActionBar" parent="Widget.AppCompat.ActionBar">
         <item name="android:theme">@style/ThemeOverlay.CalendarAppTheme.ActionBar</item>
         <item name="popupTheme">@style/ThemeOverlay.AppCompat.Light</item>
@@ -45,10 +35,6 @@
     </style>
     <!-- END Application theme -->
 
-    <style name="MinusButton">
-        <item name="android:background">?android:attr/selectableItemBackground</item>
-        <item name="android:src">@drawable/sym_close</item>
-    </style>
 
 
     <style name="MonthView_MiniMonthLabel">
@@ -99,41 +85,10 @@
         <item name="android:textColor">#FFAAAAAA</item>
     </style>
 
-    <style name="TextAppearance.EditEvent_LabelSmall" parent="TextAppearance.EditEvent_Small">
-        <item name="android:minHeight">24dip</item>
-        <item name="android:layout_width">144dip</item>
-        <item name="android:layout_marginLeft">16dip</item>
-        <item name="android:layout_marginRight">16dip</item>
-        <item name="android:paddingLeft">8dip</item>
-        <item name="android:paddingRight">8dip</item>
-        <item name="android:layout_marginBottom">4dip</item>
-    </style>
 
-    <style name="TextAppearance.EditEvent_Small">
-        <item name="android:textAppearance">?android:attr/textAppearanceSmall</item>
-        <item name="android:textSize">14sp</item>
-    </style>
 
-    <style name="TextAppearance.EditEvent">
-        <item name="android:textAppearance">?android:attr/textAppearanceMedium</item>
-        <item name="android:textSize">16sp</item>
-    </style>
 
-    <style name="TextAppearance.EditEvent_Value" parent="TextAppearance.EditEvent">
-        <item name="android:gravity">center_vertical</item>
-        <item name="android:layout_gravity">center_vertical</item>
-        <item name="android:layout_marginRight">12dip</item>
-        <item name="android:layout_marginLeft">12dip</item>
-        <item name="android:paddingLeft">12dp</item>
-    </style>
 
-    <style name="TextAppearance.EditEvent_homeTime">
-        <item name="android:textAppearance">?android:attr/textAppearanceSmall</item>
-        <item name="android:textSize">12sp</item>
-        <item name="android:textColor">@android:color/darker_gray</item>
-        <item name="android:paddingRight">2dip</item>
-        <item name="android:singleLine">true</item>
-    </style>
 
     <style name="TextAppearance.Date_Range_Title">
         <item name="android:textSize">18sp</item>
@@ -141,24 +96,7 @@
     </style>
 
 
-    <style name="EditEventSeparator">
-        <item name="android:layout_height">1dp</item>
-        <item name="android:layout_width">0dp</item>
-        <item name="android:layout_marginStart">11dp</item>
-        <item name="android:layout_marginEnd">11dp</item>
-        <item name="android:layout_marginTop">16dp</item>
-        <item name="android:background">@color/escale_outline_variant</item>
-    </style>
 
-    <style name="EditEventCustomActionButtonText">
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:textAppearance">?android:attr/actionMenuTextAppearance</item>
-        <item name="android:orientation">horizontal</item>
-        <item name="android:singleLine">true</item>
-        <item name="android:ellipsize">none</item>
-        <item name="android:padding">4dp</item>
-    </style>
 
     <style name="locationIconRounded">
         <item name="cornerFamily">rounded</item>

@@ -237,12 +237,6 @@
     </string-array>
 
     <!-- Strings for buttons in drop down menu -->
-    <string-array name="buttons_list">
-        <item>Day</item>
-        <item>Week</item>
-        <item>Month</item>
-        <item>Agenda</item>
-    </string-array>
 
     <!-- Recurrence picker: How events are to be repeated.  [CHAR LIMIT = 20] -->
     <string-array name="recurrence_freq">

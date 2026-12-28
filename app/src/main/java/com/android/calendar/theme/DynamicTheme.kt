@@ -15,7 +15,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import com.android.calendar.theme.ThemeUtils.getSuffix
 import com.android.calendar.theme.model.Theme
 import ws.xsoh.etar.R
 
@@ -81,27 +80,13 @@ private fun Context.getStyledAttributeColor(id: Int): Int {
 
 fun getDialogStyle(context: Context): Int = R.style.Theme_Calendar_Dialog
 
-/** The widget's background: Escale's surface, light or dark with the theme. */
-fun getWidgetBackgroundStyle(context: Context): Int = R.color.escale_surface_container
-
 fun getColor(context: Context, id: String?): Int {
-    val suffix = getSuffix(context)
     val res = context.resources
     // When aapt is called with --rename-manifest-package, the package name is changed for the
     // application, but not for the resources. This is to find the package name of a known
     // resource to know what package to lookup the colors in.
     val packageName = res.getResourcePackageName(R.string.app_label)
-    return res.getColor(res.getIdentifier(id + suffix, "color", packageName))
-}
-
-fun getDrawableId(context: Context, id: String?): Int {
-    val suffix = getSuffix(context)
-    val res = context.resources
-    // When aapt is called with --rename-manifest-package, the package name is changed for the
-    // application, but not for the resources. This is to find the package name of a known
-    // resource to know what package to lookup the drawables in.
-    val packageName = res.getResourcePackageName(R.string.app_label)
-    return res.getIdentifier(id + suffix, "drawable", packageName)
+    return res.getColor(res.getIdentifier(id, "color", packageName))
 }
 
 fun isSystemInDarkTheme(context: Context): Boolean {

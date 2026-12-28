@@ -89,7 +89,6 @@
         <item quantity="one">Cada <xliff:g id="count">%d</xliff:g> día</item>
         <item quantity="other">Cada <xliff:g id="count">%d</xliff:g> días</item>
     </plurals>
-    <string name="acessibility_selected_marker_description">Evento seleccionado</string>
     <plurals name="N_remaining_events">
         <item quantity="one">+1 evento</item>
         <item quantity="other">+<xliff:g id="COUNT">%d</xliff:g> eventos</item>
@@ -100,8 +99,6 @@
     </plurals>
     <string name="template_announce_item_index">Evento <xliff:g id="ITEM_INDEX">%1$s</xliff:g> de <xliff:g id="ITEM_COUNT">%2$s</xliff:g>.</string>
     <string name="day_view_new_event_hint">+ Novo evento</string>
-    <string name="accessibility_reminder_privacy">Privacidade</string>
-    <string name="accessibility_reminder_showmeas">Amosarme como</string>
     <string name="accessibility_reminder_type">Tipo de recordatorio</string>
     <string name="accessibility_reminder_time">Duración do recordatorio</string>
     <string name="accessibility_all_day">Evento de todo o día</string>
@@ -213,7 +210,6 @@
     <string name="agenda_yesterday">Onte, <xliff:g id="DATE">%1$s</xliff:g></string>
     <string name="agenda_today">Hoxe, <xliff:g id="DATE">%1$s</xliff:g></string>
     <string name="event_info_reminders_label">Recordatorios</string>
-    <string name="event_info_organizer">Organizador:</string>
     <string name="quick_response_email_failed">Non se atopou ningunha aplicación de email</string>
     <string name="quick_response_dialog_title">Elixir resposta rápida</string>
     <string name="email_guests_label">Enviar emails aos convidados</string>
@@ -236,8 +232,6 @@
     <string name="event_color_set_to_default">Definir como cor predefinida do calendário</string>
     <string name="event_color_picker_dialog_title">Cor do evento</string>
     <string name="choose_event_color_label">Elixe a cor do evento</string>
-    <string name="view_event_organizer_label">Organizador:</string>
-    <string name="view_event_calendar_label">Calendario:</string>
     <string name="no_syncable_calendars">Sen calendarios</string>
     <string name="reminders_label">Engadir recordatorio</string>
     <string name="privacy_label">Privacidade</string>
@@ -305,7 +299,6 @@
     <string name="today_at_time_fmt">Hoxe ás <xliff:g id="TIME_INTERVAL">%s</xliff:g></string>
     <string name="tomorrow">Mañá</string>
     <string name="today">Hoxe</string>
-    <string name="when_label">Cando</string>
     <string name="app_label">Calendario</string>
     <string name="after_start_of_event">despois do inicio do evento</string>
     <string name="preferences_real_event_colors">Usa cores de eventos reais</string>

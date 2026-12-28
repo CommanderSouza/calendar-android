@@ -56,7 +56,6 @@
     <string name="today_at_time_fmt">ഇന്ന് <xliff:g id="time_interval">%s</xliff:g> ന്</string>
     <string name="tomorrow">നാളെ</string>
     <string name="today">ഇന്ന്</string>
-    <string name="when_label">സമയം</string>
     <string name="app_label">കലണ്ടർ</string>
     <string name="empty_event">ശൂന്യമായ ഇവന്റ് സൃഷ്ടിച്ചിട്ടില്ല.</string>
     <string name="select_synced_calendars_button">സമന്വയിപ്പിക്കാനുള്ള കലണ്ടറുകൾ</string>

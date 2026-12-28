@@ -49,6 +49,7 @@
         <item name="shapeCornerSizeExtraLarge">@dimen/escale_corner_extra_large</item>
         <item name="android:windowBackground">@color/escale_surface_container</item>
         <item name="android:forceDarkAllowed">false</item>
+        <item name="searchViewStyle">@style/EscaleSearch</item>
         <item name="autoCompleteTextViewStyle">@style/actionbar_cursor</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.Calendar.Alert</item>
         <item name="preferenceTheme">@style/ThemeOverlay.Calendar.Preference</item>

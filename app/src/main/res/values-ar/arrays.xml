@@ -42,12 +42,6 @@
     <item msgid="3466644709343519437">"هذا الحدث فقط"</item>
     <item msgid="140670561403965380">"جميع الأحداث في سلسلة الأحداث"</item>
   </string-array>
-  <string-array name="buttons_list">
-    <item msgid="5917946202321434335">"يوم"</item>
-    <item msgid="6248480754959562740">"أسبوع"</item>
-    <item msgid="4298472806133153766">"شهر"</item>
-    <item msgid="5033084974413793845">"أجندة"</item>
-  </string-array>
   <string-array name="recurrence_freq">
     <item msgid="3388478383574917007">"التكرار يوميًا"</item>
     <item msgid="6300824484048337842">"التكرار أسبوعيًا"</item>

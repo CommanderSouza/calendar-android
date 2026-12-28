@@ -21,7 +21,6 @@
     <!-- Shared Labels. These labels are shared among the activities. -->
     <skip/>
     <!-- This is the label for the time of an event [CHAR LIMIT=30] -->
-    <string name="when_label">When</string>
     <!-- Text to show when an event starts on the current day -->
     <string name="today">Today</string>
     <!-- Text to show when an event starts on the next day -->
@@ -250,9 +249,7 @@
     <!-- View Event -->
     <skip/>
     <!-- Label for which calendar an event is part of -->
-    <string name="view_event_calendar_label">Calendar:</string>
     <!-- Label for the event organizer -->
-    <string name="view_event_organizer_label">Organizer:</string>
     <!-- Label for showing event color picker -->
     <string name="choose_event_color_label">Choose event color</string>
     <!-- Title for event color picker dialog -->
@@ -318,7 +315,6 @@
     <!-- Event Info strings-->
 
     <!-- Organizer Label [CHAR LIMIT=12]-->
-    <string name="event_info_organizer">Organizer:</string>
     <!-- Reminders label [CHAR LIMIT=15]-->
     <string name="event_info_reminders_label">Reminders</string>
 
@@ -630,9 +626,7 @@
     <!-- Set the type of the reminder (popup/email/sms)[CHAR LIMIT = NONE]-->
     <string name="accessibility_reminder_type">Reminder type</string>
     <!-- Select the way you are visible for the event (busy/free) [CHAR LIMIT = NONE]-->
-    <string name="accessibility_reminder_showmeas">Show me as</string>
     <!-- Set the event as private/public/default [CHAR LIMIT = NONE]-->
-    <string name="accessibility_reminder_privacy">Privacy</string>
     <!-- A "new event" hint for the user when selecting a specific hour in the day view [CHAR LIMIT = 30]-->
     <string name="day_view_new_event_hint">+ New event</string>
 
@@ -659,7 +653,6 @@
     </plurals>
 
     <!-- Description of the selected marker for accessibility support [CHAR LIMIT = NONE]-->
-    <string name="acessibility_selected_marker_description">Selected event</string>
 
     <!-- Tell user not to check a checkbox [CHAR LIMIT=30] -->
 

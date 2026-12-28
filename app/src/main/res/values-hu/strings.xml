@@ -14,7 +14,6 @@
      limitations under the License.
  --><resources xmlns:android="http://schemas.android.com/apk/res/android" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="app_label" msgid="5452708708398908131">"Naptár"</string>
-    <string name="when_label" msgid="894636567327261599">"Mikor"</string>
     <string name="today" msgid="8577375020252453006">"Ma"</string>
     <string name="tomorrow" msgid="614434811813859237">"Holnap"</string>
     <string name="today_at_time_fmt" msgid="1981279213130049736">Ma <xliff:g id="time_interval">%s</xliff:g> órakor</string>
@@ -76,8 +75,6 @@
     <string name="privacy_label" msgid="9215031965259597335">"Adatvédelem"</string>
     <string name="reminders_label" msgid="7292389181815525676">Emlékeztető hozzáadása</string>
     <string name="no_syncable_calendars" msgid="7019488867045436129">"Nincs naptár"</string>
-    <string name="view_event_calendar_label" msgid="6126231656338241140">"Naptár:"</string>
-    <string name="view_event_organizer_label" msgid="2753151795647402277">"Szervező:"</string>
     <string name="choose_event_color_label" msgid="2192923501857428854">Eseményszín választása</string>
     <string name="event_color_picker_dialog_title" msgid="4631938661655159511">Eseményszín</string>
     <string name="event_color_set_to_default" msgid="3447218820785647967">Az alap naptár színének követése</string>
@@ -105,7 +102,6 @@
         <item msgid="8036557974294987511">"Sajnálom, nem érek oda. Kénytelenek leszünk átütemezni."</item>
     </string-array>
     <string name="quick_response_custom_msg" msgid="8792374208224108798">Saját válasz írása…</string>
-    <string name="event_info_organizer" msgid="9138683335394832629">"Szervező:"</string>
     <string name="event_info_reminders_label" msgid="8913097552956388972">"Emlékeztetők"</string>
     <string name="agenda_today" msgid="5965841338467422191">Ma, <xliff:g id="date">%1$s</xliff:g></string>
     <string name="agenda_yesterday" msgid="4170964206728599693">Tegnap, <xliff:g id="date">%1$s</xliff:g></string>
@@ -187,8 +183,6 @@
     <string name="accessibility_all_day" msgid="4146955438811915282">"Egész napos esemény"</string>
     <string name="accessibility_reminder_time" msgid="3594100545814579575">"Emlékeztető ideje"</string>
     <string name="accessibility_reminder_type" msgid="5339120699701437227">"Emlékeztető típusa"</string>
-    <string name="accessibility_reminder_showmeas" msgid="6669129015980006570">"Állapotjelzés"</string>
-    <string name="accessibility_reminder_privacy" msgid="8669288484484022771">"Adatvédelem"</string>
     <string name="day_view_new_event_hint" msgid="2131483437911536229">"+ Új esemény"</string>
     <string name="template_announce_item_index" msgid="4067877800670753110"><xliff:g id="item_index">%2$s.</xliff:g> / <xliff:g id="item_count">%1$s</xliff:g> esemény.</string>
     <plurals name="Nevents">
@@ -199,7 +193,6 @@
         <item quantity="one">+1 esemény</item>
         <item quantity="other">+<xliff:g id="count">%d</xliff:g> esemény</item>
     </plurals>
-    <string name="acessibility_selected_marker_description" msgid="3010149843148810768">"Kiválasztott esemény"</string>
     <plurals name="recurrence_interval_daily">
         <item quantity="one"><xliff:g id="count">%d</xliff:g> naponta</item>
         <item quantity="other"><xliff:g id="count">%d</xliff:g> naponta</item>

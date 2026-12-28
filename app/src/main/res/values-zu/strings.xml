@@ -14,7 +14,6 @@
      limitations under the License.
  --><resources xmlns:android="http://schemas.android.com/apk/res/android" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="app_label" msgid="5452708708398908131">"Ikhalenda"</string>
-    <string name="when_label" msgid="894636567327261599">"Nini"</string>
     <string name="today" msgid="8577375020252453006">"Namhlanje"</string>
     <string name="tomorrow" msgid="614434811813859237">"Kusasa"</string>
     <string name="today_at_time_fmt" msgid="1981279213130049736">"Namuhla ngo-<xliff:g id="TIME_INTERVAL">%s</xliff:g>"</string>
@@ -77,8 +76,6 @@
     <string name="privacy_label" msgid="9215031965259597335">"Okwangasese"</string>
     <string name="reminders_label" msgid="7292389181815525676">"Faka isikhumbuzi"</string>
     <string name="no_syncable_calendars" msgid="7019488867045436129">"Awekho amakhalenda"</string>
-    <string name="view_event_calendar_label" msgid="6126231656338241140">"Ikhalenda:"</string>
-    <string name="view_event_organizer_label" msgid="2753151795647402277">"Umdidiyeli:"</string>
     <string name="choose_event_color_label" msgid="2192923501857428854">"Khetha umbala womcimbi"</string>
     <string name="event_color_picker_dialog_title" msgid="4631938661655159511">"Umbala womcimbi"</string>
     <string name="event_color_set_to_default" msgid="3447218820785647967">"Misela kumbala wekhalenda ozenzakalelayo"</string>
@@ -111,7 +108,6 @@
     <!-- no translation found for quick_response_defaults:2 (4485794001743679338) -->
     <!-- no translation found for quick_response_defaults:3 (8036557974294987511) -->
     <string name="quick_response_custom_msg" msgid="8792374208224108798">"Bhala okwakho…"</string>
-    <string name="event_info_organizer" msgid="9138683335394832629">"Umhleli:"</string>
     <string name="event_info_reminders_label" msgid="8913097552956388972">"Izikhumbuzi"</string>
     <string name="agenda_today" msgid="5965841338467422191">"namhlanje, <xliff:g id="DATE">%1$s</xliff:g>"</string>
     <string name="agenda_yesterday" msgid="4170964206728599693">"izolo, <xliff:g id="DATE">%1$s</xliff:g>"</string>
@@ -193,8 +189,6 @@
     <string name="accessibility_all_day" msgid="4146955438811915282">"Umcimbi wosuku lonke"</string>
     <string name="accessibility_reminder_time" msgid="3594100545814579575">"Isikhathi sesikhumbuzi"</string>
     <string name="accessibility_reminder_type" msgid="5339120699701437227">"Uhlobo lwesikhumbuzi"</string>
-    <string name="accessibility_reminder_showmeas" msgid="6669129015980006570">"Ngibonise njengo"</string>
-    <string name="accessibility_reminder_privacy" msgid="8669288484484022771">"Ubumfihlo"</string>
     <string name="day_view_new_event_hint" msgid="2131483437911536229">"+ Umcimbi omusha"</string>
     <string name="template_announce_item_index" msgid="4067877800670753110">"Umcimbi <xliff:g id="ITEM_INDEX">%1$s</xliff:g> kwengu-<xliff:g id="ITEM_COUNT">%2$s</xliff:g>."</string>
     <plurals name="Nevents">
@@ -205,7 +199,6 @@
         <item quantity="one" msgid="431585781647034528">"+1 umcimbi"</item>
         <item quantity="other" msgid="3609243840882275136">"+<xliff:g id="COUNT">%d</xliff:g> imicimbi"</item>
     </plurals>
-    <string name="acessibility_selected_marker_description" msgid="3010149843148810768">"Umcimbi okhethiwe"</string>
     <plurals name="recurrence_interval_daily">
         <item quantity="one" msgid="1205422710088692631">"Njalo ngosuku olungu-<xliff:g id="COUNT">%d</xliff:g>"</item>
         <item quantity="other" msgid="707566499994398250">"Njalo ngezinsuku ezingu-<xliff:g id="COUNT">%d</xliff:g>"</item>

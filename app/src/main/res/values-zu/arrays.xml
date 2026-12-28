@@ -42,12 +42,6 @@
     <item msgid="3466644709343519437">"Kuphela le senzakalo"</item>
     <item msgid="140670561403965380">"Zonke izenzakalo ochungechungeni"</item>
   </string-array>
-  <string-array name="buttons_list">
-    <item msgid="5917946202321434335">"Usuku"</item>
-    <item msgid="6248480754959562740">"Iviki"</item>
-    <item msgid="4298472806133153766">"Inyanga"</item>
-    <item msgid="5033084974413793845">"Ajenda"</item>
-  </string-array>
   <string-array name="recurrence_freq">
     <item msgid="3388478383574917007">"PHINDA NSUKU ZONKE"</item>
     <item msgid="6300824484048337842">"PHINDA NGEVIKI"</item>

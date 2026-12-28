@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="app_label">Awitay</string>
-    <string name="when_label">Melmi</string>
     <string name="today">Ass-a</string>
     <string name="tomorrow">Azekka</string>
     <string name="no_reminder_label">Ula yiwen</string>
@@ -46,7 +45,6 @@
     <string name="authors">Imeskaren</string>
     <string name="license">Turagt</string>
     <string name="source_code">Aɣbalu</string>
-    <string name="accessibility_reminder_privacy">Tabaḍnit</string>
     <string name="preferences_calendar_color">Ini</string>
     <string name="preferences_calendar_delete_cancel">Semmet</string>
     <string name="preferences_list_add_offline_name">Isem</string>
@@ -69,7 +67,6 @@
         <item quantity="one">Every <xliff:g id="count">%d</xliff:g> n useggas</item>
         <item quantity="other">Every <xliff:g id="count">%d</xliff:g> n iseggasen</item>
     </plurals>
-    <string name="view_event_calendar_label">Awitay:</string>
     <string name="visibility_private">Uslig</string>
     <string name="visibility_public">Azayaz</string>
     <string name="chips_action_copy">Nɣel</string>

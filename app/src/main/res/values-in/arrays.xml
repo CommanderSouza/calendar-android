@@ -42,12 +42,6 @@
     <item msgid="3466644709343519437">"Hanya acara ini"</item>
     <item msgid="140670561403965380">"Semua acara dalam rangkaian"</item>
   </string-array>
-  <string-array name="buttons_list">
-    <item msgid="5917946202321434335">"Hari"</item>
-    <item msgid="6248480754959562740">"Minggu"</item>
-    <item msgid="4298472806133153766">"Bulan"</item>
-    <item msgid="5033084974413793845">"Agenda"</item>
-  </string-array>
   <string-array name="recurrence_freq">
     <item msgid="3388478383574917007">"PENGULANGAN HARIAN"</item>
     <item msgid="6300824484048337842">"PENGULANGAN MINGGUAN"</item>

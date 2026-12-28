@@ -12,7 +12,6 @@
     <string name="delete_label">Бетерү</string>
     <string name="response_no">Юк</string>
     <string name="response_yes">Әйе</string>
-    <string name="view_event_calendar_label">Календарь:</string>
     <string name="no_syncable_calendars">Календарьлар юк</string>
     <string name="privacy_label">Хосусыйлык</string>
     <string name="edit_event_calendar_label">Календарь</string>

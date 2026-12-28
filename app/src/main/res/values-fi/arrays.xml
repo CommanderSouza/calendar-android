@@ -42,12 +42,6 @@
     <item msgid="3466644709343519437">"Vain tämä tapahtuma"</item>
     <item msgid="140670561403965380">"Kaikki toistokerrat"</item>
   </string-array>
-  <string-array name="buttons_list">
-    <item msgid="5917946202321434335">"Päivä"</item>
-    <item msgid="6248480754959562740">"Viikko"</item>
-    <item msgid="4298472806133153766">"Kuukausi"</item>
-    <item msgid="5033084974413793845">"Tapahtumat"</item>
-  </string-array>
   <string-array name="recurrence_freq">
     <item msgid="3388478383574917007">"TOISTA PÄIVITTÄIN"</item>
     <item msgid="6300824484048337842">"TOISTA VIIKOITTAIN"</item>
