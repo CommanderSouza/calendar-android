@@ -3,6 +3,7 @@ package local.escale.tasks
 
 import android.database.ContentObserver
 import android.graphics.drawable.GradientDrawable
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -53,6 +54,11 @@ class TasksActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // The page is one of the calendar's views: it comes and goes as they do, without sliding in from the side.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, 0, 0)
+            overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, 0, 0)
+        }
         applyTheme()
         binding = TasksActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -69,6 +75,12 @@ class TasksActivity : AppCompatActivity() {
         }
         binding.tasksList.adapter = adapter
         binding.tasksNew.setOnClickListener { startActivity(TaskEditActivity.create(this, list = shown)) }
+    }
+
+    override fun finish() {
+        super.finish()
+        @Suppress("DEPRECATION")
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) overridePendingTransition(0, 0)
     }
 
     override fun onStart() {
