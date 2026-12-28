@@ -114,7 +114,7 @@ dependencies {
     testImplementation(libs.junit)
 	testImplementation(libs.androidx.test.runner)
 	// Screenshot tests of the main screens (src/test/screenshots), drawn on the JVM.
-	testImplementation("org.robolectric:robolectric:4.17")
+	testImplementation("org.robolectric:robolectric:4.18.1")
 	testImplementation("io.github.takahirom.roborazzi:roborazzi:1.83.0")
 	androidTestImplementation(libs.androidx.test.runner)
 
