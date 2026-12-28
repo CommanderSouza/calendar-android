@@ -49,7 +49,6 @@ import com.android.calendar.CalendarController;
 import com.android.calendar.CalendarController.EventInfo;
 import com.android.calendar.CalendarController.EventType;
 import com.android.calendar.CalendarController.ViewType;
-import com.android.calendar.theme.DynamicThemeKt;
 import com.android.calendar.Event;
 import com.android.calendar.Utils;
 import com.android.calendar.event.CreateEventDialogFragment;
@@ -306,10 +305,6 @@ public class MonthByWeekFragment extends SimpleDayPickerFragment implements
         mListView.setSelector(new StateListDrawable());
         mListView.setOnTouchListener(this);
 
-        if (!mIsMiniMonth) {
-            mListView.setBackgroundColor(DynamicThemeKt.getColor(getActivity(), "month_bgcolor"));
-        }
-
         // To get a smoother transition when showing this fragment, delay loading of events until
         // the fragment is expended fully and the calendar controls are gone.
         if (Utils.isCalendarPermissionGranted(mContext, true) && !mIsMiniMonth) {
@@ -333,7 +328,7 @@ public class MonthByWeekFragment extends SimpleDayPickerFragment implements
         mDayLabels = new String[7];
         for (int i = Calendar.SUNDAY; i <= Calendar.SATURDAY; i++) {
             mDayLabels[i - Calendar.SUNDAY] = DateUtils.getDayOfWeekString(i,
-                    DateUtils.LENGTH_MEDIUM).toUpperCase();
+                    DateUtils.LENGTH_MEDIUM);
         }
     }
 

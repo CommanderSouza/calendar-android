@@ -987,15 +987,15 @@ public class Utils {
     }
 
     public static int getAdaptiveTextColor(Context context, int color, int eventColor) {
-        if (Utils.getSharedPreference(context, GeneralPreferences.KEY_REAL_EVENT_COLORS, false)) {
-            if (Utils.getBrightnessFromColor(eventColor) > BRIGHTNESS_THRESHOLD) {
-                color = ColorUtils.setAlphaComponent(Color.BLACK,
+        boolean real = Utils.getSharedPreference(context, GeneralPreferences.KEY_REAL_EVENT_COLORS, false);
+        // Darkened colours too can be too light for white text.
+        if (real ? Utils.getBrightnessFromColor(eventColor) > BRIGHTNESS_THRESHOLD
+                : ColorUtils.calculateContrast(Color.WHITE, eventColor | 0xff000000) < 3) {
+            color = ColorUtils.setAlphaComponent(Color.BLACK,
                     (int) Math.round(Color.alpha(color) * ADAPTIVE_DARK_TEXT_ALPHA_FACTOR));
-            }
-            else {
-                color = ColorUtils.setAlphaComponent(Color.WHITE,
+        } else if (real) {
+            color = ColorUtils.setAlphaComponent(Color.WHITE,
                     (int) Math.round(Color.alpha(color) * ADAPTIVE_LIGHT_TEXT_ALPHA_FACTOR));
-            }
         }
         return color;
     }

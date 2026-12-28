@@ -156,17 +156,9 @@ public class CalendarToolbarHandler {
     private String buildFullDate() {
         mStringBuilder.setLength(0);
         String date = DateUtils.formatDateRange(mContext, mFormatter, mMilliTime, mMilliTime,
-                DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_YEAR | abbrevMonthFlag(),
+                DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_YEAR | DateUtils.FORMAT_ABBREV_MONTH,
                 mTimeZone).toString();
         return date;
-    }
-
-    /**
-     * The month is abbreviated (ie. "23 Sept 2026") so that the title fits next to the view
-     * buttons in the toolbar
-     */
-    private int abbrevMonthFlag() {
-        return DateUtils.FORMAT_ABBREV_MONTH;
     }
 
     private String buildMonthYearDate() {
@@ -177,7 +169,7 @@ public class CalendarToolbarHandler {
                 mMilliTime,
                 mMilliTime,
                 DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_NO_MONTH_DAY
-                        | DateUtils.FORMAT_SHOW_YEAR | abbrevMonthFlag(), mTimeZone).toString();
+                        | DateUtils.FORMAT_SHOW_YEAR, mTimeZone).toString();
         return date;
     }
 

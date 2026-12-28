@@ -88,10 +88,7 @@ public class MonthWeekEventsView extends SimpleWeekView {
     private static int mConflictColor = Color.BLACK;
     private static int mEventTextColor = Color.WHITE;
     private static int mDefaultEdgeSpacing = 0;
-    private static int mSidePaddingMonthNumber = 4;
     private static int mTopPaddingMonthNumber = 3;
-    private static int mTopPaddingWeekNumber = 4;
-    private static int mSidePaddingWeekNumber = 12;
     private static int mDaySeparatorInnerWidth = 1;
     private static int mMinWeekWidth = 50;
     private static int mLunarPaddingLunar = 2;
@@ -102,7 +99,8 @@ public class MonthWeekEventsView extends SimpleWeekView {
     private static int mEventLinePadding = 2;
     private static int mEventRightPadding = 4;
     private static int mEventBottomPadding = 1;
-    private static int mTodayHighlightWidth = 2;
+    /** Half of the gap between two tiles */
+    private static int mTileInset = 1;
     private static int mSpacingWeekNumber = 0;
     private static int mBorderSpace;
     private static int mStrokeWidthAdj;
@@ -137,7 +135,6 @@ public class MonthWeekEventsView extends SimpleWeekView {
     protected int mExtrasAscentHeight;
     protected int mExtrasDescent;
     protected int mWeekNumAscentHeight;
-    protected int mMonthBGColor;
     protected int mMonthBGOtherColor;
     protected int mMonthBGTodayColor;
     protected int mMonthBGFocusMonthColor;
@@ -153,7 +150,6 @@ public class MonthWeekEventsView extends SimpleWeekView {
     protected int mMonthWeekNumColor;
     protected int mMonthBusyBitsBusyTimeColor;
     protected int mMonthBusyBitsConflictTimeColor;
-    protected int mDaySeparatorInnerColor;
     protected int mTodayAnimateColor;
     HashMap<Integer, Utils.DNAStrand> mDna = null;
     private int mClickedDayIndex = -1;
@@ -246,8 +242,6 @@ public class MonthWeekEventsView extends SimpleWeekView {
         mMonthBGTodayColor = DynamicThemeKt.getColor(context, "month_today_bgcolor");
         mMonthBGFocusMonthColor = DynamicThemeKt.getColor(context, "month_focus_month_bgcolor");
         mMonthBGOtherColor = DynamicThemeKt.getColor(context, "month_other_bgcolor");
-        mMonthBGColor = DynamicThemeKt.getColor(context, "month_bgcolor");
-        mDaySeparatorInnerColor = DynamicThemeKt.getColor(context, "month_grid_lines");
         mTodayAnimateColor = DynamicThemeKt.getColor(context, "today_highlight_color");
         mClickedDayColor = DynamicThemeKt.getColor(context, "day_clicked_background_color");
     }
@@ -265,14 +259,10 @@ public class MonthWeekEventsView extends SimpleWeekView {
             mShowDetailsInMonth = Utils.getConfigBool(getContext(), R.bool.show_details_in_month);
             mTextSizeEventTitle = resources.getInteger(R.integer.text_size_event_title);
             mTextSizeMonthNumber = resources.getInteger(R.integer.text_size_month_number);
-            mSidePaddingMonthNumber = resources.getInteger(R.integer.month_day_number_margin);
             mConflictColor = resources.getColor(R.color.month_dna_conflict_time_color);
             mEventTextColor = resources.getColor(R.color.calendar_event_text_color);
             if (mScale != 1) {
                 mTopPaddingMonthNumber *= mScale;
-                mTopPaddingWeekNumber *= mScale;
-                mSidePaddingMonthNumber *= mScale;
-                mSidePaddingWeekNumber *= mScale;
                 mSpacingWeekNumber *= mScale;
                 mTextSizeMonthNumber *= mScale;
                 mTextSizeLunar *= mScale;
@@ -294,7 +284,7 @@ public class MonthWeekEventsView extends SimpleWeekView {
                 mDnaSidePadding *= mScale;
                 mDefaultEdgeSpacing *= mScale;
                 mDnaAllDayWidth *= mScale;
-                mTodayHighlightWidth *= mScale;
+                mTileInset *= mScale;
             }
             mBorderSpace = mEventSquareBorder + 1;      // want a 1-pixel gap inside border
             mStrokeWidthAdj = mEventSquareBorder / 2;   // adjust bounds for stroke width
@@ -313,7 +303,7 @@ public class MonthWeekEventsView extends SimpleWeekView {
         mMonthNumPaint.setTextSize(mTextSizeMonthNumber);
         mMonthNumPaint.setColor(mMonthNumColor);
         mMonthNumPaint.setStyle(Style.FILL);
-        mMonthNumPaint.setTextAlign(Align.RIGHT);
+        mMonthNumPaint.setTextAlign(Align.CENTER);
         mMonthNumPaint.setTypeface(Typeface.DEFAULT);
 
         mMonthNumAscentHeight = (int) (-mMonthNumPaint.ascent() + 0.5f);
@@ -365,7 +355,7 @@ public class MonthWeekEventsView extends SimpleWeekView {
         mWeekNumPaint.setTextSize(mTextSizeWeekNum);
         mWeekNumPaint.setColor(mWeekNumColor);
         mWeekNumPaint.setStyle(Style.FILL);
-        mWeekNumPaint.setTextAlign(Align.RIGHT);
+        mWeekNumPaint.setTextAlign(Align.LEFT);
 
         mWeekNumAscentHeight = (int) (-mWeekNumPaint.ascent() + 0.5f);
 
@@ -454,7 +444,6 @@ public class MonthWeekEventsView extends SimpleWeekView {
     protected void onDraw(Canvas canvas) {
         drawBackground(canvas);
         drawWeekNums(canvas);
-        drawDaySeparators(canvas);
         if (mHasToday && mAnimateToday) {
             drawToday(canvas);
         }
@@ -470,16 +459,19 @@ public class MonthWeekEventsView extends SimpleWeekView {
     }
 
     protected void drawToday(Canvas canvas) {
-        r.top = mDaySeparatorInnerWidth + (mTodayHighlightWidth / 2);
-        r.bottom = mHeight - (int) Math.ceil(mTodayHighlightWidth / 2.0f);
-        p.setStyle(Style.STROKE);
-        p.setStrokeWidth(mTodayHighlightWidth);
-        r.left = computeDayLeftPosition(mTodayIndex) + (mTodayHighlightWidth / 2);
-        r.right = computeDayLeftPosition(mTodayIndex + 1)
-                - (int) Math.ceil(mTodayHighlightWidth / 2.0f);
-        p.setColor(mTodayAnimateColor | (mAnimateTodayAlpha << 24));
-        canvas.drawRect(r, p);
+        p.setColor(mTodayAnimateColor);
+        p.setAlpha(mAnimateTodayAlpha / 3);
+        drawTile(canvas, mTodayIndex);
+    }
+
+    /** The tile of a day: the grid is the gaps between them. */
+    private void drawTile(Canvas canvas, int day) {
+        r.left = computeDayLeftPosition(day) + mTileInset;
+        r.right = computeDayLeftPosition(day + 1) - mTileInset;
+        r.top = mTileInset;
+        r.bottom = mHeight - mTileInset;
         p.setStyle(Style.FILL);
+        EscaleShapes.drawEvent(mContext, canvas, r, p);
     }
 
     // TODO move into SimpleWeekView
@@ -489,98 +481,21 @@ public class MonthWeekEventsView extends SimpleWeekView {
     }
 
     @Override
-    protected void drawDaySeparators(Canvas canvas) {
-        final int coordinatesPerLine = 4;
-        // There are mNumDays - 1 vertical lines and 1 horizontal, so the total is mNumDays
-        float[] lines = new float[mNumDays * coordinatesPerLine];
-        int i = 0;
-
-        // Horizontal line
-        lines[i++] = 0;
-        lines[i++] = 0;
-        lines[i++] = mWidth;
-        lines[i++] = 0;
-        int y0 = 0;
-        int y1 = mHeight;
-
-        // 6 vertical lines
-        while (i < lines.length) {
-            int x = computeDayLeftPosition(i / coordinatesPerLine);
-            lines[i++] = x;
-            lines[i++] = y0;
-            lines[i++] = x;
-            lines[i++] = y1;
-        }
-        p.setColor(mDaySeparatorInnerColor);
-        p.setStrokeWidth(mDaySeparatorInnerWidth);
-        canvas.drawLines(lines, 0, lines.length, p);
-    }
-
-    @Override
     protected void drawBackground(Canvas canvas) {
-        int i = 0;
-        int offset = 0;
-        r.top = mDaySeparatorInnerWidth;
-        r.bottom = mHeight;
-        if (mShowWeekNum) {
-            i++;
-            offset++;
-        }
-        if (mFocusDay[i]) {
-            while (++i < mOddMonth.length && mFocusDay[i])
-                ;
-            r.right = computeDayLeftPosition(i - offset);
-            r.left = 0;
-            p.setColor(mMonthBGFocusMonthColor);
-            canvas.drawRect(r, p);
-            // compute left edge for i, set up r, draw
-        } else if (mFocusDay[(i = mFocusDay.length - 1)]) {
-            while (--i >= offset && mFocusDay[i])
-                ;
-            i++;
-            // compute left edge for i, set up r, draw
-            r.right = mWidth;
-            r.left = computeDayLeftPosition(i - offset);
-            p.setColor(mMonthBGFocusMonthColor);
-            canvas.drawRect(r, p);
-        } else if (!mOddMonth[i]) {
-            while (++i < mOddMonth.length && !mOddMonth[i])
-                ;
-            r.right = computeDayLeftPosition(i - offset);
-            r.left = 0;
-            p.setColor(mMonthBGOtherColor);
-            canvas.drawRect(r, p);
-            // compute left edge for i, set up r, draw
-        } else if (!mOddMonth[(i = mOddMonth.length - 1)]) {
-            while (--i >= offset && !mOddMonth[i])
-                ;
-            i++;
-            // compute left edge for i, set up r, draw
-            r.right = mWidth;
-            r.left = computeDayLeftPosition(i - offset);
-            p.setColor(mMonthBGOtherColor);
-            canvas.drawRect(r, p);
-        }
-        if (mHasToday) {
-            p.setColor(mMonthBGTodayColor);
-            r.left = computeDayLeftPosition(mTodayIndex);
-            r.right = computeDayLeftPosition(mTodayIndex + 1);
-            canvas.drawRect(r, p);
+        int offset = mShowWeekNum ? 1 : 0;
+        for (int i = 0; i < mNumDays; i++) {
+            p.setColor(mFocusDay[i + offset] ? mMonthBGFocusMonthColor : mMonthBGOtherColor);
+            drawTile(canvas, i);
         }
     }
 
     // Draw the "clicked" color on the tapped day
     private void drawClick(Canvas canvas) {
         if (mClickedDayIndex != -1) {
-            int alpha = p.getAlpha();
             p.setColor(mClickedDayColor);
             p.setAlpha(mClickedAlpha);
-            r.left = computeDayLeftPosition(mClickedDayIndex);
-            r.right = computeDayLeftPosition(mClickedDayIndex + 1);
-            r.top = mDaySeparatorInnerWidth;
-            r.bottom = mHeight;
-            canvas.drawRect(r, p);
-            p.setAlpha(alpha);
+            drawTile(canvas, mClickedDayIndex);
+            p.setAlpha(255);
         }
     }
 
@@ -594,8 +509,8 @@ public class MonthWeekEventsView extends SimpleWeekView {
         int x = 0;
         int numCount = mNumDays;
         if (mShowWeekNum) {
-            x = mSidePaddingWeekNumber + mPadding;
-            y = mWeekNumAscentHeight + mTopPaddingWeekNumber;
+            x = mTileInset * 4;
+            y = mWeekNumAscentHeight + mTileInset * 3;
             canvas.drawText(mDayNumbers[0], x, y, mWeekNumPaint);
             numCount++;
             i++;
@@ -604,7 +519,7 @@ public class MonthWeekEventsView extends SimpleWeekView {
 
         }
 
-        y = mMonthNumAscentHeight + mTopPaddingMonthNumber;
+        y = mMonthNumAscentHeight + mTileInset * 3;
 
         boolean isFocusMonth = mFocusDay[i];
         boolean isBold = false;
@@ -628,7 +543,15 @@ public class MonthWeekEventsView extends SimpleWeekView {
                 isFocusMonth = mFocusDay[i];
                 mMonthNumPaint.setColor(isFocusMonth ? mMonthNumColor : mMonthNumOtherColor);
             }
-            x = computeDayLeftPosition(i - offset) - (mSidePaddingMonthNumber);
+            // In the middle of its tile; today's in a filled block.
+            x = (computeDayLeftPosition(i - offset - 1) + computeDayLeftPosition(i - offset)) / 2;
+            if (isBold) {
+                int half = Math.max(mMonthNumHeight, (int) mMonthNumPaint.measureText(mDayNumbers[i]) + mTileInset * 8) / 2;
+                r.set(x - half, mTileInset * 3, x + half, mTileInset * 3 + mMonthNumHeight);
+                p.setColor(mMonthBGTodayColor);
+                p.setStyle(Style.FILL);
+                EscaleShapes.drawEvent(mContext, canvas, r, p);
+            }
             canvas.drawText(mDayNumbers[i], x, y, mMonthNumPaint);
             if (isBold) {
                 mMonthNumPaint.setFakeBoldText(isBold = false);
@@ -675,7 +598,7 @@ public class MonthWeekEventsView extends SimpleWeekView {
                         int infoX = 0;
                         int infoY = 0;
                         if (mOrientation == Configuration.ORIENTATION_LANDSCAPE) {
-                            infoX = x - mMonthNumHeight - mTopPaddingMonthNumber;
+                            infoX = x + mMonthNumHeight * 3 / 2;
                             infoY = y + (mMonthNumHeight + mLunarPaddingLunar) * num;
                         } else {
                             infoX = x;
@@ -1252,30 +1175,25 @@ public class MonthWeekEventsView extends SimpleWeekView {
      * When created it is set at first day (with index 0).
      */
     protected class DayBoxBoundaries {
-        private int mX;
+        private int mDay = 0;
         private int mY;
-        private int mRightEdge;
-        private int mYOffset;
-        private int mXWidth;
+        private int mYOffset = 0;
+        /** An event stays this far inside its tile */
+        private final int mInset = mTileInset * 3;
 
         public DayBoxBoundaries() {
-            mXWidth = mWidth / mNumDays;
-            mYOffset = 0;
-            mX = 1;
-            mY = mEventYOffsetPortrait + mMonthNumHeight + mTopPaddingMonthNumber;
-            mRightEdge = - 1;
+            mY = mEventYOffsetPortrait + mMonthNumHeight + mTileInset * 3;
         }
 
         public void nextDay() {
-            mX += mXWidth;
-            mRightEdge += mXWidth;
+            mDay++;
             mYOffset = 0;
         }
 
-        public int getX() { return  mX;}
+        public int getX() { return computeDayLeftPosition(mDay) + mInset;}
         public int getY() { return  mY + mYOffset;}
-        public int getRightEdge(int spanningDays) {return spanningDays * mXWidth + mRightEdge;}
-        public int getAvailableYSpace() { return  mHeight - getY() - mEventBottomPadding;}
+        public int getRightEdge(int spanningDays) {return computeDayLeftPosition(mDay + spanningDays) - mInset;}
+        public int getAvailableYSpace() { return mHeight - getY() - mEventBottomPadding - mTileInset;}
         public void moveDown(int y) { mYOffset += y; }
     }
 
@@ -1605,7 +1523,7 @@ public class MonthWeekEventsView extends SimpleWeekView {
                 // Text color needs to contrast with solid background.
                 // Make a copy of mSolidBackgroundEventPaint to apply the adaptive text color
                 TextPaint mEventTextPaint = new TextPaint(mSolidBackgroundEventPaint);
-                mEventTextPaint.setColor(Utils.getAdaptiveTextColor(mContext, mEventTextPaint.getColor(), mEvent.color));
+                mEventTextPaint.setColor(Utils.getAdaptiveTextColor(mContext, mEventTextPaint.getColor(), getRectangleColor()));
                 paint = mEventTextPaint;
             } else if (isDeclined()) {
                 // Use "declined event" color.
@@ -1721,7 +1639,7 @@ public class MonthWeekEventsView extends SimpleWeekView {
     }
 
     protected void drawMoreEvents(Canvas canvas, int remainingEvents, int x) {
-        int y = mHeight - (mExtrasDescent + mEventBottomPadding);
+        int y = mHeight - (mExtrasDescent + mEventBottomPadding + mTileInset);
         String text = getContext().getResources().getQuantityString(
                 R.plurals.month_more_events, remainingEvents);
         mEventExtrasPaint.setAntiAlias(true);

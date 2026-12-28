@@ -33,6 +33,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Paint.Align;
 import android.graphics.Paint.Style;
+import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
@@ -350,7 +351,6 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
     private final Paint mPaint = new Paint();
     private final Paint mEventTextPaint = new Paint();
     private final Paint mSelectionPaint = new Paint();
-    private float[] mLines;
 
     private int mFirstDayOfWeek; // First day of the week
 
@@ -366,8 +366,8 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
     private final EventLoader mEventLoader;
     protected final EventGeometry mEventGeometry;
 
-    private static float GRID_LINE_LEFT_MARGIN = 0;
-    private static final float GRID_LINE_INNER_WIDTH = 1;
+    /** The gaps between the hours, days and all-day events, as between the cards of a group */
+    private static float GRID_LINE_INNER_WIDTH = 2;
 
     private static final int DAY_GAP = 1;
     private static final int HOUR_GAP = 1;
@@ -403,8 +403,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
     private static int NEW_EVENT_WIDTH = 2;
     private static int NEW_EVENT_MAX_LENGTH = 16;
 
-    private static int CURRENT_TIME_LINE_SIDE_BUFFER = 4;
-    private static int CURRENT_TIME_LINE_TOP_OFFSET = 2;
+    private static int CURRENT_TIME_LINE_BLOCK = 8;
 
     /* package */ static final int MINUTES_PER_HOUR = 60;
     /* package */ static final int MINUTES_PER_DAY = MINUTES_PER_HOUR * 24;
@@ -417,7 +416,6 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
     private static int DAY_HEADER_ONE_DAY_LEFT_MARGIN = 0;
     private static int DAY_HEADER_ONE_DAY_RIGHT_MARGIN = 5;
     private static int DAY_HEADER_ONE_DAY_BOTTOM_MARGIN = 6;
-    private static int DAY_HEADER_RIGHT_MARGIN = 4;
     private static int DAY_HEADER_BOTTOM_MARGIN = 3;
     private static float DAY_HEADER_FONT_SIZE = 14;
     private static float DATE_HEADER_FONT_SIZE = 32;
@@ -449,7 +447,6 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
     private static int EXPAND_ALL_DAY_BOTTOM_MARGIN = 10;
     // sizing for "box +n" in allDay events
     private static int EVENT_SQUARE_WIDTH = 10;
-    private static int EVENT_LINE_PADDING = 4;
     private static int NEW_EVENT_HINT_FONT_SIZE = 12;
 
     private static int mPressedColor;
@@ -463,8 +460,10 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
     private static int mWeek_sundayColor;
     private static int mCalendarDateBannerTextColor;
     private static int mCalendarGridAreaSelected;
-    private static int mCalendarGridLineInnerHorizontalColor;
-    private static int mCalendarGridLineInnerVerticalColor;
+    private static int mCalendarGridLineColor;
+    private static int mPastBgColor;
+    private static int mTodayTextColor;
+    private static int mDateTextColor;
     private static int mFutureBgColor;
     private static int mFutureBgColorRes;
     private static int mBgColor;
@@ -580,11 +579,8 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
     private Event mPrevSelectedEvent;
     private final Rect mPrevBox = new Rect();
     protected final Resources mResources;
-    protected final Drawable mCurrentTimeLine;
-    protected final Drawable mCurrentTimeAnimateLine;
     protected final Drawable mExpandAlldayDrawable;
     protected final Drawable mCollapseAlldayDrawable;
-    protected Drawable mAcceptedOrTentativeEventBoxDrawable;
     private final DeleteEventHelper mDeleteEventHelper;
     private static int sCounter = 0;
 
@@ -685,7 +681,9 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         MIN_HOURS_WIDTH = (int) mResources.getDimension(R.dimen.min_hours_width);
         HOURS_LEFT_MARGIN = (int) mResources.getDimension(R.dimen.hours_left_margin);
         HOURS_RIGHT_MARGIN = (int) mResources.getDimension(R.dimen.hours_right_margin);
-        MULTI_DAY_HEADER_HEIGHT = (int) mResources.getDimension(R.dimen.day_header_height);
+        // The day's name over its number, both as big as the user's font
+        MULTI_DAY_HEADER_HEIGHT = (int) (DAY_HEADER_FONT_SIZE * 1.4f + DATE_HEADER_FONT_SIZE * 1.75f)
+                + 2 * DAY_HEADER_BOTTOM_MARGIN;
         int eventTextSizeId;
         if (mNumDays == 1) {
             eventTextSizeId = R.dimen.day_view_event_text_size;
@@ -709,24 +707,22 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
 
             mScale = mResources.getDisplayMetrics().density;
             if (mScale != 1) {
+                GRID_LINE_INNER_WIDTH *= mScale;
                 SINGLE_ALLDAY_HEIGHT *= mScale;
                 ALLDAY_TOP_MARGIN *= mScale;
                 MAX_HEIGHT_OF_ONE_ALLDAY_EVENT *= mScale;
 
                 NORMAL_FONT_SIZE *= mScale;
-                GRID_LINE_LEFT_MARGIN *= mScale;
                 HOURS_TOP_MARGIN *= mScale;
                 MIN_CELL_WIDTH_FOR_TEXT *= mScale;
                 MAX_UNEXPANDED_ALLDAY_HEIGHT *= mScale;
 
-                CURRENT_TIME_LINE_SIDE_BUFFER *= mScale;
-                CURRENT_TIME_LINE_TOP_OFFSET *= mScale;
+                CURRENT_TIME_LINE_BLOCK *= mScale;
 
                 MIN_Y_SPAN *= mScale;
                 MAX_CELL_HEIGHT *= mScale;
                 DEFAULT_CELL_HEIGHT *= mScale;
                 DAY_HEADER_HEIGHT *= mScale;
-                DAY_HEADER_RIGHT_MARGIN *= mScale;
                 DAY_HEADER_ONE_DAY_LEFT_MARGIN *= mScale;
                 DAY_HEADER_ONE_DAY_RIGHT_MARGIN *= mScale;
                 DAY_HEADER_ONE_DAY_BOTTOM_MARGIN *= mScale;
@@ -739,7 +735,6 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
                 EVENT_RECT_STROKE_WIDTH *= mScale;
                 STAGGERED_EVENT_SHADOW_WIDTH *= mScale;
                 EVENT_SQUARE_WIDTH *= mScale;
-                EVENT_LINE_PADDING *= mScale;
                 NEW_EVENT_MARGIN *= mScale;
                 NEW_EVENT_WIDTH *= mScale;
                 NEW_EVENT_MAX_LENGTH *= mScale;
@@ -765,14 +760,9 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
             DAY_HEADER_HEIGHT = (int) (DAY_HEADER_HEIGHT + DAY_HEADER_FONT_SIZE + 2);
         }
 
-        mCurrentTimeLine = ResourcesCompat.getDrawable(mResources, R.drawable.timeline_indicator_holo_light, null).mutate();
-        mCurrentTimeLine.setTint(ResourcesCompat.getColor(mResources, R.color.escale_primary, null));
-        mCurrentTimeAnimateLine = ResourcesCompat.getDrawable(mResources, R.drawable.timeline_indicator_activated_holo_light, null).mutate();
-        mCurrentTimeAnimateLine.setTint(ResourcesCompat.getColor(mResources, R.color.escale_primary, null));
         mExpandAlldayDrawable = ResourcesCompat.getDrawable(mResources, R.drawable.sym_expand_more, null);
         mCollapseAlldayDrawable = ResourcesCompat.getDrawable(mResources, R.drawable.sym_expand_less, null);
         mNewEventHintColor =  ResourcesCompat.getColor(mResources, R.color.new_event_hint_text_color, null);
-        mAcceptedOrTentativeEventBoxDrawable = ResourcesCompat.getDrawable(mResources, R.drawable.panel_month_event_holo_light, null);
 
         mEventLoader = eventLoader;
         mEventGeometry = new EventGeometry();
@@ -839,8 +829,10 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         mBgColor = DynamicThemeKt.getColor(mContext, "calendar_hour_background");
         mCalendarHourLabelColor = DynamicThemeKt.getColor(mContext, "calendar_hour_label");
         mCalendarGridAreaSelected = DynamicThemeKt.getColor(mContext, "calendar_grid_area_selected");
-        mCalendarGridLineInnerHorizontalColor = DynamicThemeKt.getColor(mContext, "calendar_grid_line_inner_horizontal_color");
-        mCalendarGridLineInnerVerticalColor = DynamicThemeKt.getColor(mContext, "calendar_grid_line_inner_vertical_color");
+        mCalendarGridLineColor = mBgColor;
+        mPastBgColor = mContext.getColor(R.color.escale_surface_container_low);
+        mTodayTextColor = mContext.getColor(R.color.escale_on_primary);
+        mDateTextColor = mContext.getColor(R.color.escale_on_surface);
         mPressedColor = DynamicThemeKt.getColor(mContext, "pressed");
         mClickedColor = DynamicThemeKt.getColor(mContext, "day_event_clicked_background_color");
         mEventTextColor = DynamicThemeKt.getColor(mContext, "calendar_event_text_color");
@@ -896,7 +888,6 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         p.setTextSize(HOURS_TEXT_SIZE);
         mHoursWidth = HOURS_MARGIN + computeMaxStringWidth(mHoursWidth, timeStrs, p);
 
-        GRID_LINE_LEFT_MARGIN = mHoursWidth;
 
         LayoutInflater inflater;
         inflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
@@ -925,13 +916,6 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         mEarliestStartHour = new int[mNumDays];
         mHasAllDayEvent = new boolean[mNumDays];
 
-        // mLines is the array of points used with Canvas.drawLines() in
-        // drawGridBackground() and drawAllDayEvents().  Its size depends
-        // on the max number of lines that can ever be drawn by any single
-        // drawLines() call in either of those methods.
-        final int maxGridLines = (24 + 1)  // max horizontal lines we might draw
-                + (mNumDays + 1); // max vertical lines we might draw
-        mLines = new float[maxGridLines * 4];
     }
 
     /**
@@ -2303,16 +2287,29 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
     }
 
     private void drawScrollLine(Rect r, Canvas canvas, Paint p) {
-        final int right = computeDayLeftPosition(mNumDays);
-        final int y = mFirstCell - 1;
-
-        p.setAntiAlias(false);
         p.setStyle(Style.FILL);
+        p.setColor(mBgColor);
+        canvas.drawRect(mHoursWidth, mFirstCell - GRID_LINE_INNER_WIDTH, mViewWidth, mFirstCell, p);
+        drawCorners(canvas, p);
+    }
 
-        p.setColor(mCalendarGridLineInnerHorizontalColor);
-        p.setStrokeWidth(GRID_LINE_INNER_WIDTH);
-        canvas.drawLine(GRID_LINE_LEFT_MARGIN, y, right, y, p);
-        p.setAntiAlias(true);
+    /** Rounds the upper corners of the grid as those of a group of cards, in the colour around it. */
+    private void drawCorners(Canvas canvas, Paint p) {
+        float radius = mResources.getDimension(R.dimen.escale_corner_medium);
+        if (radius == 0) {
+            return;
+        }
+        float top = DAY_HEADER_HEIGHT;
+        float[] radii = {radius, radius, radius, radius, 0, 0, 0, 0};
+        Path corners = new Path();
+        corners.addRect(mHoursWidth, top, mViewWidth, top + radius, Path.Direction.CW);
+        corners.addRoundRect(mHoursWidth, top, mViewWidth, top + radius * 2, radii, Path.Direction.CCW);
+        canvas.save();
+        canvas.clipRect(mHoursWidth, top, mViewWidth, top + radius);
+        corners.setFillType(Path.FillType.EVEN_ODD);
+        p.setColor(mBgColor);
+        canvas.drawPath(corners, p);
+        canvas.restore();
     }
 
     // Computes the x position for the left side of the given day (base 0)
@@ -2322,42 +2319,14 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
     }
 
     private void drawAllDayHighlights(Rect r, Canvas canvas, Paint p) {
-        if (mFutureBgColor != 0) {
-            // First, color the labels area light gray
-            r.top = 0;
-            r.bottom = DAY_HEADER_HEIGHT;
-            r.left = 0;
-            r.right = mViewWidth;
-            p.setColor(mBgColor);
-            p.setStyle(Style.FILL);
-            canvas.drawRect(r, p);
-            // and the area that says All day
-            r.top = DAY_HEADER_HEIGHT;
-            r.bottom = mFirstCell - 1;
-            r.left = 0;
-            r.right = mHoursWidth;
-            canvas.drawRect(r, p);
-
-            int startIndex = -1;
-
-            int todayIndex = mTodayJulianDay - mFirstJulianDay;
-            if (todayIndex < 0) {
-                // Future
-                startIndex = 0;
-            } else if (todayIndex >= 1 && todayIndex + 1 < mNumDays) {
-                // Multiday - tomorrow is visible.
-                startIndex = todayIndex + 1;
-            }
-
-            if (startIndex >= 0) {
-                // Draw the future highlight
-                r.top = 0;
-                r.bottom = mFirstCell - 1;
-                r.left = computeDayLeftPosition(startIndex) + 1;
-                r.right = computeDayLeftPosition(mNumDays);
-                p.setColor(mFutureBgColor);
-                p.setStyle(Style.FILL);
-                canvas.drawRect(r, p);
+        // The labels are on the screen's own grey, the all-day area is a part of the grid.
+        p.setStyle(Style.FILL);
+        p.setColor(mBgColor);
+        canvas.drawRect(0, 0, mViewWidth, mFirstCell, p);
+        if (mAlldayHeight > 0) {
+            for (int day = 0; day < mNumDays; day++) {
+                p.setColor(mFirstJulianDay + day < mTodayJulianDay ? mPastBgColor : mFutureBgColor);
+                canvas.drawRect(computeDayLeftPosition(day), DAY_HEADER_HEIGHT, computeDayLeftPosition(day + 1), mFirstCell, p);
             }
         }
 
@@ -2428,19 +2397,19 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
 
     private void drawCurrentTimeLine(Rect r, final int day, final int top, Canvas canvas,
             Paint p) {
-        r.left = computeDayLeftPosition(day) - CURRENT_TIME_LINE_SIDE_BUFFER + 1;
-        r.right = computeDayLeftPosition(day + 1) + CURRENT_TIME_LINE_SIDE_BUFFER + 1;
-
-        r.top = top - CURRENT_TIME_LINE_TOP_OFFSET;
-        r.bottom = r.top + mCurrentTimeLine.getIntrinsicHeight();
-
-        mCurrentTimeLine.setBounds(r);
-        mCurrentTimeLine.draw(canvas);
-        if (mAnimateToday) {
-            mCurrentTimeAnimateLine.setBounds(r);
-            mCurrentTimeAnimateLine.setAlpha(mAnimateTodayAlpha);
-            mCurrentTimeAnimateLine.draw(canvas);
-        }
+        // A line over the day, with a block at its start: the time is told by more than its colour.
+        int color = p.getColor();
+        int alpha = p.getAlpha();
+        int block = mAnimateToday ? CURRENT_TIME_LINE_BLOCK * 3 / 2 : CURRENT_TIME_LINE_BLOCK;
+        int half = (int) GRID_LINE_INNER_WIDTH / 2;
+        p.setColor(mWeek_todayColor);
+        p.setStyle(Style.FILL);
+        r.set(computeDayLeftPosition(day), top - half, computeDayLeftPosition(day + 1), top + half);
+        canvas.drawRect(r, p);
+        r.set(r.left - block / 2, top - block / 2, r.left + block / 2, top + block / 2);
+        EscaleShapes.drawEvent(mContext, canvas, r, p);
+        p.setColor(color);
+        p.setAlpha(alpha);
     }
 
     private void doDraw(Canvas canvas) {
@@ -2493,8 +2462,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
             p.setColor(mCalendarGridAreaSelected);
             r.top += HOUR_GAP;
             r.right -= DAY_GAP;
-            p.setAntiAlias(false);
-            canvas.drawRect(r, p);
+            EscaleShapes.drawEvent(mContext, canvas, r, p);
 
             // Draw a "new event hint" on top of the highlight
             // For the week view, show a "+", for day view, show "+ New event"
@@ -2566,24 +2534,35 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         if (mNumDays > 1) {
             float y = -1;
             if (LunarUtils.showLunar(mContext)) {
-                y = DAY_HEADER_HEIGHT - DAY_HEADER_BOTTOM_MARGIN - DATE_HEADER_FONT_SIZE - 2;
+                y = DAY_HEADER_HEIGHT - DAY_HEADER_BOTTOM_MARGIN - DAY_HEADER_FONT_SIZE - 2;
             } else {
                 y = DAY_HEADER_HEIGHT - DAY_HEADER_BOTTOM_MARGIN;
             }
-            // Draw day of the month
-            x = computeDayLeftPosition(day) + DAY_HEADER_RIGHT_MARGIN;
-            p.setTextAlign(Align.LEFT);
-            p.setTextSize(DATE_HEADER_FONT_SIZE);
-
-            p.setTypeface(todayIndex == day ? mBold : Typeface.DEFAULT);
-            p.setColor(todayIndex == day? mWeek_todayColor : color);
-            canvas.drawText(dateNumStr, x, y, p);
-
-            // Draw day of the week
-            y -= DATE_HEADER_FONT_SIZE;
-            p.setTextSize(DAY_HEADER_FONT_SIZE);
+            // The name of the day over its number, in the middle of its column
+            x = (computeDayLeftPosition(day) + computeDayLeftPosition(day + 1)) / 2;
+            p.setTextAlign(Align.CENTER);
             p.setTypeface(Typeface.DEFAULT);
-            canvas.drawText(dayStr, x, y, p);
+            p.setTextSize(DAY_HEADER_FONT_SIZE);
+            canvas.drawText(dayStr, x, DAY_HEADER_BOTTOM_MARGIN + DAY_HEADER_FONT_SIZE, p);
+
+            p.setTextSize(DATE_HEADER_FONT_SIZE);
+            if (todayIndex == day) {
+                // Today's number is bold in a filled block
+                int half = (int) (Math.max(DATE_HEADER_FONT_SIZE * 1.75f, p.measureText(dateNumStr) + DATE_HEADER_FONT_SIZE) / 2);
+                int middle = (int) (y - DATE_HEADER_FONT_SIZE * 0.87f);
+                Rect block = new Rect(x - half, (int) (middle - DATE_HEADER_FONT_SIZE * 0.87f), x + half, (int) (middle + DATE_HEADER_FONT_SIZE * 0.87f));
+                p.setColor(mWeek_todayColor);
+                EscaleShapes.drawEvent(mContext, canvas, block, p);
+                p.setTypeface(mBold);
+                p.setColor(mTodayTextColor);
+            } else {
+                p.setColor(mDateTextColor);
+            }
+            canvas.drawText(dateNumStr, x, y - DATE_HEADER_FONT_SIZE * 0.52f, p);
+            p.setColor(color);
+            p.setTypeface(Typeface.DEFAULT);
+            p.setTextSize(DAY_HEADER_FONT_SIZE);
+            y -= 2;
 
             // To show the lunar info.
             if (LunarUtils.showLunar(mContext)) {
@@ -2602,7 +2581,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
                         LunarUtils.FORMAT_LUNAR_SHORT | LunarUtils.FORMAT_ONE_FESTIVAL,
                         false, null);
                 if (!TextUtils.isEmpty(lunarInfo)) {
-                    canvas.drawText(lunarInfo, x, y + DAY_HEADER_FONT_SIZE + 2, p);
+                    canvas.drawText(lunarInfo, x, y + DAY_HEADER_FONT_SIZE, p);
                 }
             }
         } else {
@@ -2628,40 +2607,21 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         Paint.Style savedStyle = p.getStyle();
 
         final float stopX = computeDayLeftPosition(mNumDays);
-        float y = 0;
         final float deltaY = mCellHeight + HOUR_GAP;
-        int linesIndex = 0;
-        final float startY = 0;
-        final float stopY = HOUR_GAP + 24 * (mCellHeight + HOUR_GAP);
-        float x = mHoursWidth;
+        final float half = GRID_LINE_INNER_WIDTH / 2;
 
-        // Draw the inner horizontal grid lines
-        p.setColor(mCalendarGridLineInnerHorizontalColor);
-        p.setStrokeWidth(GRID_LINE_INNER_WIDTH);
+        // The grid is the gaps between the hours and between the days.
+        p.setStyle(Style.FILL);
         p.setAntiAlias(false);
-        y = 0;
-        for (int hour = 0; hour <= 24; hour++) {
-            mLines[linesIndex++] = GRID_LINE_LEFT_MARGIN;
-            mLines[linesIndex++] = y;
-            mLines[linesIndex++] = stopX;
-            mLines[linesIndex++] = y;
-            y += deltaY;
+        p.setColor(mCalendarGridLineColor);
+        for (int hour = 1; hour < 24; hour++) {
+            float y = hour * deltaY;
+            canvas.drawRect(mHoursWidth, y - half, stopX, y + half, p);
         }
-        if (mCalendarGridLineInnerVerticalColor != mCalendarGridLineInnerHorizontalColor) {
-            canvas.drawLines(mLines, 0, linesIndex, p);
-            linesIndex = 0;
-            p.setColor(mCalendarGridLineInnerVerticalColor);
+        for (int day = 1; day < mNumDays; day++) {
+            float x = computeDayLeftPosition(day);
+            canvas.drawRect(x - half, 0, x + half, 24 * deltaY, p);
         }
-
-        // Draw the inner vertical grid lines
-        for (int day = 0; day <= mNumDays; day++) {
-            x = computeDayLeftPosition(day);
-            mLines[linesIndex++] = x;
-            mLines[linesIndex++] = startY;
-            mLines[linesIndex++] = x;
-            mLines[linesIndex++] = stopY;
-        }
-        canvas.drawLines(mLines, 0, linesIndex, p);
 
         // Restore the saved style.
         p.setStyle(savedStyle);
@@ -2685,51 +2645,20 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         p.setAntiAlias(false);
         canvas.drawRect(r, p);
 
-        // Draw background for grid area
-        if (mNumDays == 1 && todayIndex == 0) {
-            // Draw a white background for the time later than current time
-            int lineY = mCurrentTime.getHour() * (mCellHeight + HOUR_GAP)
-                    + ((mCurrentTime.getMinute() * mCellHeight) / 60) + 1;
-            if (lineY < mViewStartY + mViewHeight) {
-                lineY = Math.max(lineY, mViewStartY);
-                r.left = mHoursWidth;
-                r.right = mViewWidth;
-                r.top = lineY;
-                r.bottom = mViewStartY + mViewHeight;
-                p.setColor(mFutureBgColor);
-                canvas.drawRect(r, p);
-            }
-        } else if (todayIndex >= 0 && todayIndex < mNumDays) {
-            // Draw today with a white background for the time later than current time
-            int lineY = mCurrentTime.getHour() * (mCellHeight + HOUR_GAP)
-                    + ((mCurrentTime.getMinute() * mCellHeight) / 60) + 1;
-            if (lineY < mViewStartY + mViewHeight) {
-                lineY = Math.max(lineY, mViewStartY);
-                r.left = computeDayLeftPosition(todayIndex) + 1;
-                r.right = computeDayLeftPosition(todayIndex + 1);
-                r.top = lineY;
-                r.bottom = mViewStartY + mViewHeight;
-                p.setColor(mFutureBgColor);
-                canvas.drawRect(r, p);
-            }
-
-            // Paint Tomorrow and later days with future color
-            if (todayIndex + 1 < mNumDays) {
-                r.left = computeDayLeftPosition(todayIndex + 1) + 1;
-                r.right = computeDayLeftPosition(mNumDays);
-                r.top = mDestRect.top;
-                r.bottom = mDestRect.bottom;
-                p.setColor(mFutureBgColor);
-                canvas.drawRect(r, p);
-            }
-        } else if (todayIndex < 0) {
-            // Future
-            r.left = computeDayLeftPosition(0) + 1;
-            r.right = computeDayLeftPosition(mNumDays);
+        // What is over is darker than what comes, today until now.
+        for (int day = 0; day < mNumDays; day++) {
+            r.left = computeDayLeftPosition(day);
+            r.right = computeDayLeftPosition(day + 1);
             r.top = mDestRect.top;
             r.bottom = mDestRect.bottom;
-            p.setColor(mFutureBgColor);
+            p.setColor(day < todayIndex ? mPastBgColor : mFutureBgColor);
             canvas.drawRect(r, p);
+            if (day == todayIndex) {
+                r.bottom = Math.min(r.bottom, mCurrentTime.getHour() * (mCellHeight + HOUR_GAP)
+                        + ((mCurrentTime.getMinute() * mCellHeight) / 60) + 1);
+                p.setColor(mPastBgColor);
+                if (r.bottom > r.top) canvas.drawRect(r, p);
+            }
         }
         p.setAntiAlias(true);
     }
@@ -2875,7 +2804,9 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
                     paint.setColor(event.color);
                     break;
                 case Attendees.ATTENDEE_STATUS_DECLINED:
-                    paint.setAlpha(Utils.DECLINED_EVENT_TEXT_ALPHA);
+                    paint.setColor(Utils.getAdaptiveTextColor(mContext, mEventTextColor,
+                            Utils.getDeclinedColorFromColor(event.color)));
+                    break;
                 case Attendees.ATTENDEE_STATUS_NONE: // Your own events
                 case Attendees.ATTENDEE_STATUS_ACCEPTED:
                 case Attendees.ATTENDEE_STATUS_TENTATIVE:
@@ -2908,30 +2839,13 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         p.setTextAlign(Paint.Align.LEFT);
         Paint eventTextPaint = mEventTextPaint;
 
-        final float startY = DAY_HEADER_HEIGHT;
-        final float stopY = startY + mAlldayHeight + ALLDAY_TOP_MARGIN;
-        float x = 0;
-        int linesIndex = 0;
-
-        // Draw the inner vertical grid lines
-        p.setColor(mCalendarGridLineInnerVerticalColor);
-        x = mHoursWidth;
-        p.setStrokeWidth(GRID_LINE_INNER_WIDTH);
-        // Line bounding the top of the all day area
-        mLines[linesIndex++] = GRID_LINE_LEFT_MARGIN;
-        mLines[linesIndex++] = startY;
-        mLines[linesIndex++] = computeDayLeftPosition(mNumDays);
-        mLines[linesIndex++] = startY;
-
-        for (int day = 0; day <= mNumDays; day++) {
-            x = computeDayLeftPosition(day);
-            mLines[linesIndex++] = x;
-            mLines[linesIndex++] = startY;
-            mLines[linesIndex++] = x;
-            mLines[linesIndex++] = stopY;
-        }
+        // The gaps between the days
+        p.setColor(mCalendarGridLineColor);
         p.setAntiAlias(false);
-        canvas.drawLines(mLines, 0, linesIndex, p);
+        for (int day = 1; day < mNumDays; day++) {
+            float x = computeDayLeftPosition(day);
+            canvas.drawRect(x - GRID_LINE_INNER_WIDTH / 2, DAY_HEADER_HEIGHT, x + GRID_LINE_INNER_WIDTH / 2, mFirstCell, p);
+        }
         p.setStyle(Style.FILL);
 
         int y = DAY_HEADER_HEIGHT + ALLDAY_TOP_MARGIN;
@@ -3039,7 +2953,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
             // If the more allday text should be visible, draw it.
             alpha = p.getAlpha();
             p.setAlpha(mEventsAlpha);
-            p.setColor(mMoreAlldayEventsTextAlpha << 24 & mMoreEventsTextColor);
+            p.setColor(mMoreEventsTextColor);
             for (int i = 0; i < mSkippedAlldayEvents.length; i++) {
                 if (mSkippedAlldayEvents[i] > 0) {
                     drawMoreAlldayEvents(canvas, mSkippedAlldayEvents[i], i, p);
@@ -3074,22 +2988,9 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         int x = computeDayLeftPosition(day) + EVENT_ALL_DAY_TEXT_LEFT_MARGIN;
         int y = (int) (mAlldayHeight - .5f * MIN_UNEXPANDED_ALLDAY_EVENT_HEIGHT - .5f
                 * EVENT_SQUARE_WIDTH + DAY_HEADER_HEIGHT + ALLDAY_TOP_MARGIN);
-        Rect r = mRect;
-        r.top = y;
-        r.left = x;
-        r.bottom = y + EVENT_SQUARE_WIDTH;
-        r.right = x + EVENT_SQUARE_WIDTH;
-        p.setColor(mMoreEventsTextColor);
-        p.setStrokeWidth(EVENT_RECT_STROKE_WIDTH);
-        p.setStyle(Style.STROKE);
-        p.setAntiAlias(false);
-        canvas.drawRect(r, p);
-        p.setAntiAlias(true);
-        p.setStyle(Style.FILL);
         p.setTextSize(EVENT_TEXT_FONT_SIZE);
         String text = mResources.getQuantityString(R.plurals.month_more_events, remainingEvents);
         y += EVENT_SQUARE_WIDTH;
-        x += EVENT_SQUARE_WIDTH + EVENT_LINE_PADDING;
         canvas.drawText(String.format(text, remainingEvents), x, y, p);
     }
 
