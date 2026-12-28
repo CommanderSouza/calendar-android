@@ -431,4 +431,8 @@
     <string name="widget_configure_save">Salvar</string>
     <string name="widget_no_title">(Sem título)</string>
     <string name="widget_event_overflow">+%d</string>
+    <string name="previous_month">Mês anterior</string>
+    <string name="next_month">Próximo mês</string>
+    <string name="previous_year">Ano anterior</string>
+    <string name="next_year">Próximo ano</string>
 </resources>

@@ -936,4 +936,8 @@
     <string name="task_subtask_add">Add subtask</string>
     <string name="task_subtask_remove">Remove subtask</string>
     <string name="task_delete_message">Delete this task and its subtasks?</string>
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
+    <string name="previous_year">Previous year</string>
+    <string name="next_year">Next year</string>
 </resources>

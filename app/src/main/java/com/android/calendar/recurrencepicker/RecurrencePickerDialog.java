@@ -17,7 +17,6 @@
 package com.android.calendar.recurrencepicker;
 
 import android.app.Activity;
-import android.app.DatePickerDialog;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.content.res.Resources;
@@ -42,7 +41,6 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CompoundButton;
 import android.widget.CompoundButton.OnCheckedChangeListener;
-import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
@@ -66,10 +64,11 @@ import java.util.Arrays;
 import java.util.Calendar;
 
 import ws.xsoh.etar.R;
+import local.escale.theme.DayPicker;
 
 public class RecurrencePickerDialog extends DialogFragment implements OnItemSelectedListener,
         OnCheckedChangeListener, OnClickListener,
-        android.widget.RadioGroup.OnCheckedChangeListener, DatePickerDialog.OnDateSetListener {
+        android.widget.RadioGroup.OnCheckedChangeListener {
 
     public static final String BUNDLE_START_TIME_MILLIS = "bundle_event_start_time";
     public static final String BUNDLE_TIME_ZONE = "bundle_event_time_zone";
@@ -105,7 +104,6 @@ public class RecurrencePickerDialog extends DialogFragment implements OnItemSele
             Calendar.FRIDAY,
             Calendar.SATURDAY,
     };
-    private DatePickerDialog mDatePickerDialog;
 
     // Call mStringBuilder.setLength(0) before formatting any string or else the
     // formatted text will accumulate.
@@ -909,8 +907,7 @@ public class RecurrencePickerDialog extends DialogFragment implements OnItemSele
     public void onNothingSelected(AdapterView<?> arg0) {
     }
 
-    @Override
-    public void onDateSet(DatePicker view, int year, int monthOfYear, int dayOfMonth) {
+    private void onDateSet(int year, int monthOfYear, int dayOfMonth) {
         if (mModel.endDate == null) {
             mModel.endDate = new Time(mTime.getTimezone());
             mModel.endDate.setHour(0);
@@ -956,12 +953,7 @@ public class RecurrencePickerDialog extends DialogFragment implements OnItemSele
     @Override
     public void onClick(View v) {
         if (mEndDateTextView == v) {
-            if (mDatePickerDialog != null) {
-                mDatePickerDialog.dismiss();
-            }
-            mDatePickerDialog = new DatePickerDialog(getActivity(), this,
-                    mModel.endDate.getYear(), mModel.endDate.getMonth(), mModel.endDate.getDay());
-            mDatePickerDialog.show();
+            DayPicker.change(getActivity(), mModel.endDate.getYear(), mModel.endDate.getMonth(), mModel.endDate.getDay(), this::onDateSet);
         } else if (mDone == v) {
             String rrule;
             if (mModel.recurrenceState == RecurrenceModel.STATE_NO_RECURRENCE) {

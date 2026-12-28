@@ -16,7 +16,6 @@
 
 package com.android.calendar.event;
 
-import android.app.DatePickerDialog;
 import android.app.ProgressDialog;
 import android.app.Service;
 import android.app.TimePickerDialog;
@@ -89,9 +88,6 @@ import com.android.calendar.timezonepicker.TimeZoneInfo;
 import com.android.calendar.timezonepicker.TimeZonePickerDialog;
 import com.android.calendar.timezonepicker.TimeZonePickerUtils;
 
-import com.google.android.material.datepicker.CalendarConstraints;
-import com.google.android.material.datepicker.MaterialDatePicker;
-import com.google.android.material.datepicker.MaterialPickerOnPositiveButtonClickListener;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.timepicker.MaterialTimePicker;
@@ -100,12 +96,12 @@ import com.google.android.material.timepicker.TimeFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
-import java.util.Date;
 import java.util.Formatter;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.TimeZone;
 
+import local.escale.theme.DayPicker;
 import local.escale.theme.EscaleShapes;
 import ws.xsoh.etar.R;
 
@@ -183,7 +179,6 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
     private Rfc822Validator mEmailValidator;
     private TimePickerDialog mStartTimePickerDialog;
     private TimePickerDialog mEndTimePickerDialog;
-    private DatePickerDialog mDatePickerDialog;
     /**
      * Contents of the "minutes" spinner.  This has default values from the XML file, augmented
      * with any additional values that were already associated with the event.
@@ -1671,31 +1666,9 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
     }
 
     private void showDatePickerDialog(View view) {
-        MaterialPickerOnPositiveButtonClickListener<Long> materialPickerOnPositiveButtonClickListener = timePicked -> {
-            Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
-            calendar.setTime(new Date(timePicked));
-            onDateSet(view, calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH), calendar.get(Calendar.DAY_OF_MONTH));
-        };
-
-        CalendarConstraints calendarConstraints = new CalendarConstraints.Builder()
-                .setFirstDayOfWeek(Utils.getFirstDayOfWeekAsCalendar(mActivity))
-                .build();
-
-        Calendar calPickTime = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
-        if (view == mStartDateButton) {
-            calPickTime.set(mStartTime.getYear(), mStartTime.getMonth(), mStartTime.getDay());
-        } else {
-            calPickTime.set(mEndTime.getYear(), mEndTime.getMonth(), mEndTime.getDay());
-        }
-
-        MaterialDatePicker<Long> datePickerDialog = MaterialDatePicker.Builder.datePicker()
-                .setSelection(calPickTime.getTimeInMillis())
-                .setCalendarConstraints(calendarConstraints)
-                .setTitleText(R.string.goto_date)
-                .build();
-
-        datePickerDialog.addOnPositiveButtonClickListener(materialPickerOnPositiveButtonClickListener);
-        datePickerDialog.show(mActivity.getSupportFragmentManager(), "DatePicker");
+        Time time = view == mStartDateButton ? mStartTime : mEndTime;
+        DayPicker.change(mActivity, time.getYear(), time.getMonth(), time.getDay(),
+                (year, month, day) -> onDateSet(view, year, month, day));
     }
 
     public void onDateSet(View view, int year, int month, int monthDay) {

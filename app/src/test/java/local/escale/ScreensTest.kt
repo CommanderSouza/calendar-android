@@ -16,6 +16,7 @@ import android.provider.CalendarContract
 import android.provider.CalendarContract.Events
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import android.widget.AbsSpinner
 import android.widget.CompoundButton
 import android.widget.SpinnerAdapter
@@ -53,6 +54,8 @@ import com.github.takahirom.roborazzi.captureScreenRoboImage
 import local.escale.tasks.TaskDialog
 import local.escale.tasks.TaskEditActivity
 import local.escale.tasks.TasksActivity
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Test
@@ -315,6 +318,38 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
 
     @Test
     fun quick_responses() { few(); shoot("quick_responses", settings(QuickResponsePreferences())) }
+
+    @Test
+    fun go_to() { val a = main(ViewType.MONTH); settle(); (a as AllInOneActivity).goToDate(); shoot("go_to", a, dialog = true) }
+
+    @Test
+    fun go_to_year() {
+        few()
+        val a = main(ViewType.MONTH)
+        settle()
+        (a as AllInOneActivity).goToDate()
+        ShadowDialog.getLatestDialog().findViewById<View>(R.id.title).performClick()
+        shoot("go_to_year", a, dialog = true)
+    }
+
+    /** A tap on a day of the event's date window changes the event. */
+    @Test
+    fun event_date() {
+        few()
+        val a = new()
+        val before = a.findViewById<TextView>(R.id.start_date).text.toString()
+        a.findViewById<View>(R.id.start_date).performClick()
+        shoot("event_date", a, dialog = true)
+        val dialog = ShadowDialog.getLatestDialog()
+        dialog.findViewById<View>(R.id.next).performClick()
+        dialog.findViewById<ViewGroup>(R.id.grid).let { (it.getChildAt(2) as ViewGroup).getChildAt(3).performClick() }
+        settle()
+        assertFalse(dialog.isShowing)
+        assertNotEquals(before, a.findViewById<TextView>(R.id.start_date).text.toString())
+    }
+
+    @Test
+    fun big_go_to() { big(); val a = main(ViewType.MONTH); settle(); (a as AllInOneActivity).goToDate(); shoot("big_go_to", a, dialog = true) }
 
     @Test
     fun repeat() { few(); val a = new(); a.findViewById<View>(R.id.rrule).performClick(); settle(); shootRepeat(a) }

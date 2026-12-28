@@ -19,19 +19,17 @@ import androidx.core.os.BundleCompat
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
-import com.android.calendar.Utils
 import com.android.calendar.recurrencepicker.RecurrencePickerDialog
 import com.android.calendar.settings.GeneralPreferences
 import com.android.calendar.theme.applyTheme
 import com.google.android.material.chip.Chip
-import com.google.android.material.datepicker.CalendarConstraints
-import com.google.android.material.datepicker.MaterialDatePicker
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.timepicker.MaterialTimePicker
 import com.google.android.material.timepicker.TimeFormat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import local.escale.theme.DayPicker
 import local.escale.theme.EscaleGroup
 import ws.xsoh.etar.R
 import ws.xsoh.etar.databinding.TaskEditActivityBinding
@@ -240,15 +238,8 @@ class TaskEditActivity : AppCompatActivity() {
             .show()
     }
 
-    private fun pickDay(day: LocalDate, then: (LocalDate) -> Unit) {
-        val picker = MaterialDatePicker.Builder.datePicker()
-            .setSelection(TaskDate.of(day).millis)
-            .setCalendarConstraints(CalendarConstraints.Builder().setFirstDayOfWeek(Utils.getFirstDayOfWeekAsCalendar(this)).build())
-            .setTitleText(R.string.task_due)
-            .build()
-        picker.addOnPositiveButtonClickListener { then(TaskDate(it, true).day) }
-        picker.show(supportFragmentManager, "day")
-    }
+    private fun pickDay(day: LocalDate, then: (LocalDate) -> Unit) =
+        DayPicker.change(this, day.year, day.monthValue - 1, day.dayOfMonth) { year, month, d -> then(LocalDate.of(year, month + 1, d)) }
 
     private fun pickTime(time: LocalTime, then: (LocalTime) -> Unit) {
         val picker = MaterialTimePicker.Builder().setHour(time.hour).setMinute(time.minute)

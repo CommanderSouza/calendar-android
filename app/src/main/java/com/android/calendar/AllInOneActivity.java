@@ -89,9 +89,6 @@ import com.android.calendar.settings.SettingsActivityKt;
 import com.android.calendar.settings.ViewDetailsPreferences;
 import com.android.calendar.theme.DynamicThemeKt;
 import com.android.calendar.calendarcommon2.Time;
-import com.google.android.material.datepicker.CalendarConstraints;
-import com.google.android.material.datepicker.MaterialDatePicker;
-import com.google.android.material.datepicker.MaterialPickerOnPositiveButtonClickListener;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.io.File;
@@ -104,7 +101,6 @@ import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
-import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.TimeZone;
@@ -112,6 +108,7 @@ import java.util.TimeZone;
 import local.escale.tasks.TaskEditActivity;
 import local.escale.tasks.Tasks;
 import local.escale.tasks.TasksActivity;
+import local.escale.theme.DayPicker;
 import local.escale.theme.EscaleCardKt;
 import ws.xsoh.etar.R;
 import ws.xsoh.etar.databinding.AllInOneMaterialBinding;
@@ -1260,35 +1257,18 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
     }
 
     public void goToDate() {
-        MaterialPickerOnPositiveButtonClickListener<Long> materialPickerOnPositiveButtonClickListener = new MaterialPickerOnPositiveButtonClickListener<>() {
-            @Override
-            public void onPositiveButtonClick(Long selection) {
-                Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
-                calendar.setTime(new Date(selection));
+        Time shown = new Time(mTimeZone);
+        shown.set(mController.getTime());
+        DayPicker.goTo(this, shown.getYear(), shown.getMonth(), LocalDate.now(getZoneId()), (year, month, day) -> {
+            Time selectedTime = new Time(mTimeZone);
+            selectedTime.set(System.currentTimeMillis());  // Needed for recalc function in DayView(time + gmtoff)
+            selectedTime.setYear(year);
+            selectedTime.setMonth(month);
+            selectedTime.setDay(day);
 
-                Time selectedTime = new Time(mTimeZone);
-                selectedTime.set(System.currentTimeMillis());  // Needed for recalc function in DayView(time + gmtoff)
-                selectedTime.setYear(calendar.get(Calendar.YEAR));
-                selectedTime.setMonth(calendar.get(Calendar.MONTH));
-                selectedTime.setDay(calendar.get(Calendar.DAY_OF_MONTH));
-
-                long extras = CalendarController.EXTRA_GOTO_TIME | CalendarController.EXTRA_GOTO_DATE;
-                mController.sendEvent(this, EventType.GO_TO, selectedTime, null, selectedTime, -1, ViewType.CURRENT, extras, null, null);
-            }
-        };
-
-        CalendarConstraints calendarConstraints = new CalendarConstraints.Builder()
-                .setFirstDayOfWeek(Utils.getFirstDayOfWeekAsCalendar(this))
-                .build();
-
-        MaterialDatePicker<Long> datePickerDialog = MaterialDatePicker.Builder.datePicker()
-                .setSelection(Calendar.getInstance().getTimeInMillis())
-                .setCalendarConstraints(calendarConstraints)
-                .setTitleText(R.string.goto_date)
-                .build();
-
-        datePickerDialog.addOnPositiveButtonClickListener(materialPickerOnPositiveButtonClickListener);
-        datePickerDialog.show(getSupportFragmentManager(), "GoTo");
+            long extras = CalendarController.EXTRA_GOTO_TIME | CalendarController.EXTRA_GOTO_DATE;
+            mController.sendEvent(this, EventType.GO_TO, selectedTime, null, selectedTime, -1, ViewType.CURRENT, extras, null, null);
+        });
     }
 
     @Override

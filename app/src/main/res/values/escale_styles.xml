@@ -206,6 +206,12 @@
         <item name="android:textColor">@color/escale_choice_text</item>
     </style>
 
+    <!-- A day of the day picker, and the letters over them -->
+    <style name="EscalePickerDay" parent="TextAppearance.Material3.BodyMedium" />
+    <style name="EscalePickerWeekDay" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textColor">@color/escale_on_surface_variant</item>
+    </style>
+
     <style name="EscalePickerText">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
