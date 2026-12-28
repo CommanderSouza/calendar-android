@@ -19,11 +19,12 @@
 
     <Button
         android:id="@+id/dismiss_all"
-        style="@style/Widget.Calendar.DialogButton"
+        style="@style/Widget.Material3.Button.TextButton.Dialog"
         android:layout_width="wrap_content"
         android:layout_height="48dp"
         android:layout_gravity="end"
         android:layout_marginEnd="12dp"
         android:layout_marginBottom="8dp"
-        android:text="@string/dismiss_all_label" />
+        android:text="@string/dismiss_all_label"
+        android:textColor="@color/escale_dialog_button" />
 </LinearLayout>

@@ -1,6 +1,12 @@
 package com.android.calendar;
 
 import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.RelativeSizeSpan;
+import android.text.Spanned;
+import android.text.SpannableString;
+import android.util.TypedValue;
+import android.util.DisplayMetrics;
 import android.os.Handler;
 import android.text.format.DateUtils;
 import android.view.LayoutInflater;
@@ -82,8 +88,8 @@ public class CalendarToolbarHandler {
     private void updateTitle() {
         switch (mCurrentViewType) {
             case CalendarController.ViewType.DAY:
-                mToolbar.setSubtitle(buildDayOfWeek());
-                mToolbar.setTitle(buildFullDate());
+                mToolbar.setSubtitle(fitted(buildDayOfWeek(), 14));
+                mToolbar.setTitle(fitted(buildFullDate(), 22));
                 break;
             case CalendarController.ViewType.WEEK:
                 if (Utils.getShowWeekNumber(mContext)) {
@@ -98,8 +104,8 @@ public class CalendarToolbarHandler {
                 mToolbar.setTitle(buildMonthYearDate());
                 break;
             case CalendarController.ViewType.AGENDA:
-                mToolbar.setSubtitle(buildDayOfWeek());
-                mToolbar.setTitle(buildFullDate());
+                mToolbar.setSubtitle(fitted(buildDayOfWeek(), 14));
+                mToolbar.setTitle(fitted(buildFullDate(), 22));
                 break;
         }
     }
@@ -161,7 +167,34 @@ public class CalendarToolbarHandler {
         return date;
     }
 
-    private String buildMonthYearDate() {
+    /** The month in full where it fits, else short. */
+    private CharSequence buildMonthYearDate() {
+        String date = buildMonthYearDate(0);
+        return fit(date, 22) >= 1 ? date : fitted(buildMonthYearDate(DateUtils.FORMAT_ABBREV_MONTH), 22);
+    }
+
+    /** The title, made smaller rather than cut when the font is large. */
+    private CharSequence fitted(String title, int size) {
+        float fit = fit(title, size);
+        if (fit >= 1) {
+            return title;
+        }
+        SpannableString smaller = new SpannableString(title);
+        smaller.setSpan(new RelativeSizeSpan(Math.max(fit, 0.5f)), 0, title.length(),
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return smaller;
+    }
+
+    /** How much of the title's width there is: the icon and the three actions take 248 dp. */
+    private float fit(String title, int size) {
+        DisplayMetrics metrics = mContext.getResources().getDisplayMetrics();
+        TextPaint paint = new TextPaint();
+        paint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, size, metrics));
+        int width = mToolbar.getWidth() > 0 ? mToolbar.getWidth() : metrics.widthPixels;
+        return (width - 248 * metrics.density) / paint.measureText(title);
+    }
+
+    private String buildMonthYearDate(int flags) {
         mStringBuilder.setLength(0);
         String date = DateUtils.formatDateRange(
                 mContext,
@@ -169,7 +202,7 @@ public class CalendarToolbarHandler {
                 mMilliTime,
                 mMilliTime,
                 DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_NO_MONTH_DAY
-                        | DateUtils.FORMAT_SHOW_YEAR, mTimeZone).toString();
+                        | DateUtils.FORMAT_SHOW_YEAR | flags, mTimeZone).toString();
         return date;
     }
 

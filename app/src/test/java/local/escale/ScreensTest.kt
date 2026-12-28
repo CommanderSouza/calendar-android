@@ -240,7 +240,7 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
     fun no_permission() {
         few()
         shadowOf(context as Application).denyPermissions(Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR)
-        SampleCalendar.kind = SampleCalendar.Kind.NONE
+        SampleCalendar.kind = SampleCalendar.Kind.DENIED
         SampleTasks.clear()
         shoot("no_permission", main(ViewType.AGENDA))
     }

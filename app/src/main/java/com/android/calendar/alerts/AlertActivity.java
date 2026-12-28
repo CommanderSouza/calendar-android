@@ -31,6 +31,7 @@ import android.provider.CalendarContract;
 import android.provider.CalendarContract.CalendarAlerts;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.View.OnClickListener;
 import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemClickListener;
@@ -138,6 +139,9 @@ public class AlertActivity extends Activity implements OnClickListener {
         AlertActivityBinding binding = AlertActivityBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         setTitle(R.string.alert_title);
+        // As wide as the screen lets it, whatever is in the list
+        getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
 
         mQueryHandler = new QueryHandler(this);
         mAdapter = new AlertAdapter(this, R.layout.alert_item);

@@ -408,4 +408,27 @@
     <string name="task_subtask_add">Adicionar subtarefa</string>
     <string name="task_subtask_remove">Remover subtarefa</string>
     <string name="task_delete_message">Excluir esta tarefa e as subtarefas dela?</string>
+    <string-array name="recurrence_freq">
+        <item>Repetir todo dia</item>
+        <item>Repetir toda semana</item>
+        <item>Repetir todo mês</item>
+        <item>Repetir todo ano</item>
+    </string-array>
+    <string name="custom_reminder_label">Personalizado…</string>
+    <string name="custom_reminder_title">Definir lembrete</string>
+    <string name="reminder_unit_minutes">Minutos</string>
+    <string name="reminder_unit_hours">Horas</string>
+    <string name="reminder_unit_days">Dias</string>
+    <string name="reminder_unit_weeks">Semanas</string>
+    <string name="reminder_notification">Notificação</string>
+    <string name="reminder_email">E-mail</string>
+    <string name="reminder_alarm">Alarme</string>
+    <string name="reminder_before">%1$s antes</string>
+    <string name="reminder_after">%1$s depois</string>
+    <string name="reminder_email_suffix">por e-mail</string>
+    <string name="widget_configure_title">Agendas do widget</string>
+    <string name="widget_configure_description">Escolha as agendas cujos eventos aparecem neste widget:</string>
+    <string name="widget_configure_save">Salvar</string>
+    <string name="widget_no_title">(Sem título)</string>
+    <string name="widget_event_overflow">+%d</string>
 </resources>

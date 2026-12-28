@@ -277,7 +277,7 @@
             android:name="com.android.calendar.alerts.SnoozeDelayActivity"
             android:excludeFromRecents="true"
             android:launchMode="singleInstance"
-            android:theme="@style/Theme.Calendar.Dialog" />
+            android:theme="@style/Theme.Calendar.Dialog.Only" />
 
         <receiver android:name="com.android.calendar.alerts.AlertReceiver"
             android:exported="true">

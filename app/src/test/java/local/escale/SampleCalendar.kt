@@ -39,7 +39,7 @@ class SampleCalendar : ContentProvider() {
     )
     /** Six events on one day, with long names. */
     private val busy = List(6) { Sample(20L + it, 0, "%02d:00".format(9 + it / 2), 60, "Meeting about the plans for the second half of the year, part ${it + 1}", "Room ${it + 1}, second floor of the main building", it % 2) }
-    private val shown get() = when (kind) { Kind.NONE -> emptyList(); Kind.SOME -> samples; Kind.BUSY -> samples + busy }
+    private val shown get() = when (kind) { Kind.DENIED, Kind.NONE -> emptyList(); Kind.SOME -> samples; Kind.BUSY -> samples + busy }
     private val zone get() = ZoneId.of(TimeZone.getDefault().id)
 
     private val calendars = listOf("Work" to 0xFF3F7DD8.toInt(), "Home" to 0xFF4C9A5B.toInt()).mapIndexed { i, (name, color) ->
@@ -87,7 +87,8 @@ class SampleCalendar : ContentProvider() {
         else number(Instances.BEGIN) <= to && number(Instances.END) >= from
     }
 
-    override fun query(uri: Uri, projection: Array<out String>?, selection: String?, args: Array<out String>?, order: String?): Cursor {
+    override fun query(uri: Uri, projection: Array<out String>?, selection: String?, args: Array<out String>?, order: String?): Cursor? {
+        if (kind == Kind.DENIED) return null
         val path = uri.pathSegments
         val rows: List<Map<String, Any?>> = when (path.first()) {
             "calendars" -> calendars
@@ -109,7 +110,7 @@ class SampleCalendar : ContentProvider() {
     override fun delete(uri: Uri, s: String?, a: Array<out String>?) = 0
     override fun update(uri: Uri, values: ContentValues?, s: String?, a: Array<out String>?) = 0
 
-    enum class Kind { NONE, SOME, BUSY }
+    enum class Kind { DENIED, NONE, SOME, BUSY }
 
     companion object {
         var kind = Kind.SOME

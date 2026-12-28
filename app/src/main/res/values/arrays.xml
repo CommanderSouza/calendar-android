@@ -240,10 +240,10 @@
 
     <!-- Recurrence picker: How events are to be repeated.  [CHAR LIMIT = 20] -->
     <string-array name="recurrence_freq">
-        <item >REPEAT DAILY</item>
-        <item >REPEAT WEEKLY</item>
-        <item >REPEAT MONTHLY</item>
-        <item >REPEAT YEARLY</item>
+        <item>Repeat daily</item>
+        <item>Repeat weekly</item>
+        <item>Repeat monthly</item>
+        <item>Repeat yearly</item>
     </string-array>
 
     <!-- The following sets of strings describe a monthly recurring event, which will repeat
