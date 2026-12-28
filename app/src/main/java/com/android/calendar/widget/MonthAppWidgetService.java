@@ -18,6 +18,7 @@ package com.android.calendar.widget;
 import android.appwidget.AppWidgetManager;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
@@ -77,10 +78,10 @@ public class MonthAppWidgetService extends RemoteViewsService {
         private static final int DEFAULT_CELL_HEIGHT_PX = 96;
         // Day number area: 18dp height + 2dp padding
         private static final int DAY_NUMBER_HEIGHT_DP = 20;
-        // Each event chip: 11dp height + 1dp margin
-        private static final int EVENT_CHIP_HEIGHT_DP = 12;
+        // Each event chip: 13dp height + 1dp margin
+        private static final int EVENT_CHIP_HEIGHT_DP = 14;
         // Overflow indicator text view height
-        private static final int OVERFLOW_HEIGHT_DP = 11;
+        private static final int OVERFLOW_HEIGHT_DP = 13;
         // Default padding for event rows in dp
         private static final int EVENT_ROW_PADDING_DP = 1;
 
@@ -131,29 +132,8 @@ public class MonthAppWidgetService extends RemoteViewsService {
 
             MonthAppWidgetModel.CellInfo cell = mModel.mCells.get(position);
 
-            // Set cell background color
-            views.setInt(R.id.month_cell_root, "setBackgroundColor",
-                    DynamicThemeKt.getColor(mContext, "month_focus_month_bgcolor"));
-
-            // Grid line borders
-            int gridLineColor = DynamicThemeKt.getColor(mContext, "month_grid_lines");
-            int totalCells = mModel.mCells.size();
-            boolean lastColumn = (position % BaseGridWidgetProvider.DAYS_PER_WEEK == BaseGridWidgetProvider.DAYS_PER_WEEK - 1);
-            boolean lastRow = (position >= totalCells - BaseGridWidgetProvider.DAYS_PER_WEEK);
-
-            if (lastColumn) {
-                views.setViewVisibility(R.id.month_cell_border_right, View.GONE);
-            } else {
-                views.setViewVisibility(R.id.month_cell_border_right, View.VISIBLE);
-                views.setInt(R.id.month_cell_border_right, "setBackgroundColor", gridLineColor);
-            }
-
-            if (lastRow) {
-                views.setViewVisibility(R.id.month_cell_border_bottom, View.GONE);
-            } else {
-                views.setViewVisibility(R.id.month_cell_border_bottom, View.VISIBLE);
-                views.setInt(R.id.month_cell_border_bottom, "setBackgroundColor", gridLineColor);
-            }
+            WidgetUtils.styleCard(mContext, views, R.id.month_cell_root,
+                    R.dimen.escale_corner_extra_small);
 
             // Set cell height to fill available grid space
             views.setInt(R.id.month_cell_root, "setMinimumHeight", mCellHeightPx);
@@ -161,21 +141,9 @@ public class MonthAppWidgetService extends RemoteViewsService {
             // Set day number
             views.setTextViewText(R.id.month_cell_day, String.valueOf(cell.dayNumber));
 
-            // Set text color based on current month / today status
-            if (cell.isToday) {
-                views.setTextColor(R.id.month_cell_day,
-                        DynamicThemeKt.getColor(mContext, "month_widget_today_text"));
-                views.setInt(R.id.month_cell_day, "setBackgroundResource",
-                        DynamicThemeKt.getDrawableId(mContext, "month_widget_today_circle"));
-            } else if (cell.isCurrentMonth) {
-                views.setTextColor(R.id.month_cell_day,
-                        DynamicThemeKt.getColor(mContext, "month_day_number"));
-                views.setInt(R.id.month_cell_day, "setBackgroundResource", 0);
-            } else {
-                views.setTextColor(R.id.month_cell_day,
-                        DynamicThemeKt.getColor(mContext, "month_day_number_other"));
-                views.setInt(R.id.month_cell_day, "setBackgroundResource", 0);
-            }
+            WidgetUtils.styleDay(mContext, views, R.id.month_cell_day, cell.isToday,
+                    mContext.getColor(cell.isCurrentMonth ? R.color.escale_on_surface
+                            : R.color.escale_on_surface_variant));
 
             // Event chip row/bar/text IDs
             int[] rowIds = {
@@ -198,8 +166,7 @@ public class MonthAppWidgetService extends RemoteViewsService {
             boolean showOverflow = totalEvents > mMaxEventsWithoutOverflow;
             int visibleLimit = showOverflow ? mMaxEventsWithOverflow : mMaxEventsWithoutOverflow;
             int visibleCount = Math.min(totalEvents, visibleLimit);
-            int dayTextColor = DynamicThemeKt.getColor(mContext, "month_day_number");
-            int eventTextColor = DynamicThemeKt.getColor(mContext, "calendar_event_text_color");
+            int dayTextColor = mContext.getColor(R.color.escale_on_surface);
             int pad = mEventRowPaddingPx;
 
             for (int i = 0; i < rowIds.length; i++) {
@@ -211,7 +178,8 @@ public class MonthAppWidgetService extends RemoteViewsService {
                         // Spanning event: hide color bar, color the row background
                         views.setViewVisibility(barIds[i], View.GONE);
                         views.setInt(rowIds[i], "setBackgroundColor", chip.color);
-                        views.setTextColor(textIds[i], eventTextColor);
+                        views.setTextColor(textIds[i],
+                                Utils.getAdaptiveTextColor(mContext, Color.WHITE, chip.color));
 
                         // Show title only on START/SINGLE
                         if (chip.spanType == MonthAppWidgetModel.EventChip.SPAN_START
@@ -256,7 +224,7 @@ public class MonthAppWidgetService extends RemoteViewsService {
                 views.setTextViewText(R.id.month_cell_overflow,
                         mContext.getString(R.string.widget_event_overflow, extra));
                 views.setTextColor(R.id.month_cell_overflow,
-                        DynamicThemeKt.getColor(mContext, "month_day_number"));
+                        mContext.getColor(R.color.escale_on_surface));
                 views.setViewVisibility(R.id.month_cell_overflow, View.VISIBLE);
             } else {
                 views.setViewVisibility(R.id.month_cell_overflow, View.GONE);

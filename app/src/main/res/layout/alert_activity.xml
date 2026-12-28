@@ -19,7 +19,7 @@
 
     <Button
         android:id="@+id/dismiss_all"
-        style="@style/Widget.Material3.Button.TextButton.Dialog"
+        style="@style/Widget.Calendar.DialogButton"
         android:layout_width="wrap_content"
         android:layout_height="48dp"
         android:layout_gravity="end"

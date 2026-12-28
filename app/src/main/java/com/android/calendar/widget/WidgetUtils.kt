@@ -23,10 +23,13 @@ import android.content.Intent
 import android.database.Cursor
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
+import android.os.Build
+import android.util.TypedValue
 import android.widget.RemoteViews
 import androidx.core.content.ContextCompat
 import ws.xsoh.etar.R
@@ -48,12 +51,37 @@ object WidgetUtils {
     // A widget is drawn by the launcher, which knows nothing of Escale's look, so every colour
     // and shape of it is made here and sent as a plain value.
 
-    /** The header over Escale's primary: its texts and settings icon in the colour for it. */
+    /** The widget is a small screen of Escale: its grey, with the title and the settings icon on it. */
     @JvmStatic
-    fun styleHeader(context: Context, views: RemoteViews, settingsId: Int, vararg textIds: Int) {
-        val onPrimary = context.getColor(R.color.escale_on_primary)
-        textIds.forEach { views.setTextColor(it, onPrimary) }
-        views.setInt(settingsId, "setColorFilter", onPrimary)
+    fun styleFrame(context: Context, views: RemoteViews, backgroundId: Int, settingsId: Int, titleId: Int) {
+        views.setInt(backgroundId, "setBackgroundColor", context.getColor(R.color.escale_surface_container))
+        round(context, views, backgroundId, R.dimen.escale_corner_large)
+        views.setTextColor(titleId, context.getColor(R.color.escale_on_surface))
+        views.setInt(settingsId, "setColorFilter", context.getColor(R.color.escale_on_surface_variant))
+    }
+
+    /** A card in the widget. */
+    @JvmStatic
+    @JvmOverloads
+    fun styleCard(context: Context, views: RemoteViews, viewId: Int, corner: Int = R.dimen.escale_corner_small, color: Int = R.color.escale_surface_bright) {
+        views.setInt(viewId, "setBackgroundColor", context.getColor(color))
+        round(context, views, viewId, corner)
+    }
+
+    /** Today's number in a filled block. */
+    @JvmStatic
+    fun styleDay(context: Context, views: RemoteViews, viewId: Int, today: Boolean, textColor: Int) {
+        views.setTextColor(viewId, if (today) context.getColor(R.color.escale_on_primary) else textColor)
+        views.setInt(viewId, "setBackgroundColor", if (today) context.getColor(R.color.escale_primary) else Color.TRANSPARENT)
+        round(context, views, viewId, R.dimen.escale_corner_extra_small)
+    }
+
+    /** Rounds what [viewId] draws. Android 11 cannot: there it stays square. */
+    @JvmStatic
+    fun round(context: Context, views: RemoteViews, viewId: Int, corner: Int) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        views.setViewOutlinePreferredRadius(viewId, context.resources.getDimension(corner), TypedValue.COMPLEX_UNIT_PX)
+        views.setBoolean(viewId, "setClipToOutline", true)
     }
 
     /** The add button: a rounded square in Escale's roundness, drawn as a bitmap. */

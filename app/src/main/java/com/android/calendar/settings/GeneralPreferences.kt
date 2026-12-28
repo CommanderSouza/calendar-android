@@ -168,7 +168,7 @@ class GeneralPreferences : PreferenceFragmentCompat(),
         tzPickerUtils = TimeZonePickerUtils(activity)
 
         val timezoneName = tzPickerUtils.getGmtDisplayName(activity, timeZoneId,
-                System.currentTimeMillis(), false)
+                System.currentTimeMillis())
         homeTzPref.summary = timezoneName ?: timeZoneId
 
         val tzpd = requireActivity().supportFragmentManager
@@ -463,7 +463,7 @@ class GeneralPreferences : PreferenceFragmentCompat(),
     override fun onTimeZoneSet(tzi: TimeZoneInfo) {
         timeZoneId = tzi.mTzId
         val timeZoneDisplayName = tzPickerUtils.getGmtDisplayName(
-                activity, tzi.mTzId, System.currentTimeMillis(), false)
+                activity, tzi.mTzId, System.currentTimeMillis())
         homeTzPref.summary = timeZoneDisplayName
         useHomeTzPref.isChecked = true
         Utils.setTimeZone(activity, tzi.mTzId)

@@ -75,7 +75,7 @@ class MainListPreferences : PreferenceFragmentCompat() {
                 accountCategory = PreferenceCategory(requireContext()).apply {
                     key = accountCategoryUniqueKey
                     title = calendar.accountName
-                    icon = ContextCompat.getDrawable(requireContext(), R.drawable.sym_account_circle)
+                    icon = EscaleShapes.icon(requireContext(), R.drawable.sym_account_circle)
                     order = if (calendar.isLocal) 10 else 11 // show offline calendar first
                     isOrderingAsAdded = false // use alphabetic ordering for children
                 }
@@ -145,12 +145,12 @@ class MainListPreferences : PreferenceFragmentCompat() {
     private fun addGeneralPreferences(screen: PreferenceScreen) {
         val generalPreference = Preference(requireContext()).apply {
             title = getString(R.string.preferences_list_general)
-            icon = ContextCompat.getDrawable(requireContext(), R.drawable.sym_settings)
+            icon = EscaleShapes.icon(requireContext(), R.drawable.sym_settings)
             fragment = GeneralPreferences::class.java.name
         }
         val addOfflinePreference = Preference(requireContext()).apply {
             title = getString(R.string.preferences_list_add_offline)
-            icon = ContextCompat.getDrawable(requireContext(), R.drawable.sym_add)
+            icon = EscaleShapes.icon(requireContext(), R.drawable.sym_add)
         }
         addOfflinePreference.setOnPreferenceClickListener {
             addOfflineCalendar()

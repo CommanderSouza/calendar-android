@@ -62,12 +62,11 @@
 
     <style name="Widget.Calendar.DialogButton" parent="Widget.Material3Expressive.Button.TextButton.Dialog">
         <item name="backgroundTint">@android:color/transparent</item>
+        <item name="android:textColor">@color/escale_dialog_button</item>
     </style>
 
     <!-- Settings with Material 3 switches -->
     <style name="ThemeOverlay.Calendar.Preference" parent="PreferenceThemeOverlay">
-        <!-- The icons of the rows -->
-        <item name="colorControlNormal">@color/escale_primary</item>
         <item name="preferenceCategoryStyle">@style/Preference.Calendar.Category</item>
         <item name="preferenceStyle">@style/Preference.Calendar</item>
         <item name="dialogPreferenceStyle">@style/Preference.Calendar.Dialog</item>
@@ -101,7 +100,8 @@
     </style>
 
     <!-- The alerts and quick responses, shown as dialogs -->
-    <style name="Theme.Calendar.Dialog" parent="Theme.Material3Expressive.DayNight.Dialog">
+    <style name="Theme.Calendar.Dialog" parent="Theme.Material3Expressive.DayNight.Dialog.MinWidth">
+        <item name="android:windowBackground">@drawable/escale_dialog</item>
         <item name="colorPrimary">@color/escale_primary</item>
         <item name="colorOnPrimary">@color/escale_on_primary</item>
         <item name="colorPrimaryContainer">@color/escale_primary_container</item>

@@ -220,21 +220,16 @@ public class CalendarAppWidgetProvider extends AppWidgetProvider {
             time.set(System.currentTimeMillis());
             long millis = time.toMillis();
             final String dayOfWeek = DateUtils.getDayOfWeekString(time.getWeekDay() + 1,
-                    DateUtils.LENGTH_MEDIUM);
+                    DateUtils.LENGTH_LONG);
             final String date = Utils.formatDateRange(context, millis, millis,
                     DateUtils.FORMAT_ABBREV_ALL | DateUtils.FORMAT_SHOW_DATE
                             | DateUtils.FORMAT_NO_YEAR);
             views.setTextViewText(R.id.day_of_week, dayOfWeek);
             views.setTextViewText(R.id.date, date);
 
-            // Set widget header background based on chosen primary app color
-            int headerColor = R.color.escale_primary;
-            views.setInt(R.id.header, "setBackgroundColor", context.getColor(headerColor));
-
-            // Set widget background color based on chosen app theme
-            int backgroundColor = DynamicThemeKt.getWidgetBackgroundStyle(context);
-            views.setInt(R.id.widget_background, "setBackgroundColor", context.getColor(backgroundColor));
-            WidgetUtils.styleHeader(context, views, R.id.iv_settings, R.id.day_of_week, R.id.date);
+            WidgetUtils.styleFrame(context, views, R.id.widget_background, R.id.iv_settings,
+                    R.id.day_of_week);
+            views.setTextColor(R.id.date, context.getColor(R.color.escale_on_surface_variant));
             WidgetUtils.styleAddButton(context, views, R.id.iv_add);
 
             // Attach to list of events

@@ -815,7 +815,8 @@ public class AgendaWindowAdapter extends BaseAdapter
                 formatDateString(start)));
         mFooterView.setText(mContext.getString(R.string.show_newer_events,
                 formatDateString(end)));
-        boolean empty = mRowCount == 0;
+        // A single row can only be the title of today
+        boolean empty = mRowCount <= 1;
         if (empty) {
             mHeaderView.setText(mContext.getString(R.string.agenda_empty) + "\n" + mHeaderView.getText());
         }

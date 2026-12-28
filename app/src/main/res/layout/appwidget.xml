@@ -1,91 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Copyright (C) 2009 The Android Open Source Project
-
-     Licensed under the Apache License, Version 2.0 (the "License");
-     you may not use this file except in compliance with the License.
-     You may obtain a copy of the License at
-
-          http://www.apache.org/licenses/LICENSE-2.0
-
-     Unless required by applicable law or agreed to in writing, software
-     distributed under the License is distributed on an "AS IS" BASIS,
-     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-     See the License for the specific language governing permissions and
-     limitations under the License.
--->
-
-<RelativeLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:clickable="true"
-    android:focusable="true">
+    android:orientation="vertical"
+    android:padding="8dp">
 
-    <!-- Header -->
-    <RelativeLayout
+    <LinearLayout
         android:id="@+id/header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:gravity="center_vertical|start"
-        android:minHeight="48dip"
-        android:paddingStart="8dip"
-        android:paddingEnd="2dip">
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        android:orientation="horizontal"
+        android:paddingStart="8dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/day_of_week"
+                style="@style/WidgetTitle" />
+
+            <TextView
+                android:id="@+id/date"
+                style="@style/WidgetSummary" />
+        </LinearLayout>
 
         <ImageView
             android:id="@+id/iv_settings"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"
-            android:paddingStart="8dip"
-            android:paddingEnd="8dip"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/widget_configure_title"
+            android:scaleType="center"
             android:src="@drawable/sym_settings_plain" />
+    </LinearLayout>
 
-        <TextView
-            android:id="@+id/day_of_week"
-            style="@style/WidgetDayOfWeekStyle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="3dip"
-            android:layout_toStartOf="@+id/iv_settings"
-            android:shadowColor="#0dffffff"
-            android:shadowRadius="3"
-            android:textColor="@color/appwidget_week" />
-
-        <TextView
-            android:id="@+id/date"
-            style="@style/WidgetDateStyle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/day_of_week"
-            android:layout_toStartOf="@+id/iv_settings"
-            android:textColor="@color/appwidget_month" />
-    </RelativeLayout>
-
-    <!-- Event list -->
-    <ListView
-        android:id="@+id/events_list"
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_below="@+id/header"
-        android:paddingTop="6dp"
-        android:clipToPadding="false"
-        android:cacheColorHint="@null"
-        android:divider="@null"
-        android:dividerHeight="4dp"
-        android:scrollbarThumbVertical="@color/appwidget_scrollbar"
-        android:listSelector="@android:color/transparent" />
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-    <!-- FAB in bottom right -->
-    <ImageView
-        android:id="@+id/iv_add"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:layout_alignParentBottom="true"
-        android:layout_alignParentEnd="true"
-        android:layout_marginEnd="12dp"
-        android:layout_marginBottom="12dp"
-        android:src="@drawable/sym_add_plain" />
-</RelativeLayout>
+        <ListView
+            android:id="@+id/events_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:divider="@null"
+            android:listSelector="@android:color/transparent"
+            android:scrollbars="none" />
+
+        <ImageView
+            android:id="@+id/iv_add"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="4dp"
+            android:contentDescription="@string/event_create"
+            android:scaleType="center"
+            android:src="@drawable/sym_add_plain" />
+    </FrameLayout>
+</LinearLayout>

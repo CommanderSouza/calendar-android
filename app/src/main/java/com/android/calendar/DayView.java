@@ -674,6 +674,10 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
 
         DATE_HEADER_FONT_SIZE = (int) mResources.getDimension(R.dimen.date_header_text_size);
         DAY_HEADER_FONT_SIZE = (int) mResources.getDimension(R.dimen.day_label_text_size);
+        // Seven of them share the width: they grow with the font only as far as they fit
+        final float density = mResources.getDisplayMetrics().density;
+        DATE_HEADER_FONT_SIZE = (int) Math.min(DATE_HEADER_FONT_SIZE, 22 * density);
+        DAY_HEADER_FONT_SIZE = (int) Math.min(DAY_HEADER_FONT_SIZE, 14 * density);
         ONE_DAY_HEADER_HEIGHT = (int) mResources.getDimension(R.dimen.one_day_header_height);
         DAY_HEADER_BOTTOM_MARGIN = (int) mResources.getDimension(R.dimen.day_header_bottom_margin);
         EXPAND_ALL_DAY_BOTTOM_MARGIN = (int) mResources.getDimension(R.dimen.all_day_bottom_margin);

@@ -1,83 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Copyright (C) 2011 The Android Open Source Project
-
-     Licensed under the Apache License, Version 2.0 (the "License");
-     you may not use this file except in compliance with the License.
-     You may obtain a copy of the License at
-
-          http://www.apache.org/licenses/LICENSE-2.0
-
-     Unless required by applicable law or agreed to in writing, software
-     distributed under the License is distributed on an "AS IS" BASIS,
-     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-     See the License for the specific language governing permissions and
-     limitations under the License.
--->
-
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- The outer layout keeps the 2 dp between two cards: a list in a widget has no gaps of its own on every launcher. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@android:id/content"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:minHeight="32sp">
-
-    <FrameLayout
-        android:id="@+id/widget_row"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
-
-    <ImageView
-            android:id="@+id/agenda_item_color"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_marginStart="4dp"
-            android:layout_marginEnd="4dp"
-            android:scaleType="fitXY" />
+    android:paddingBottom="2dp">
 
     <LinearLayout
-            android:layout_width="match_parent"
+        android:id="@+id/widget_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="6dp">
+
+        <ImageView
+            android:id="@+id/agenda_item_color"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_marginEnd="12dp"
+            android:importantForAccessibility="no" />
+
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:layout_marginEnd="4dip"
-            android:paddingTop="4dp"
-            android:paddingBottom="4dp"
+            android:layout_weight="1"
             android:orientation="vertical">
 
             <TextView
                 android:id="@+id/title"
-                style="?android:attr/textAppearanceMediumInverse"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:ellipsize="marquee"
-                android:maxLines="2"
-                android:paddingStart="8dip"
-                android:paddingEnd="8dip"
-                android:textColor="@color/appwidget_title"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                style="@style/WidgetRowTitle" />
 
             <TextView
                 android:id="@+id/when"
-                style="?android:attr/textAppearanceSmallInverse"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:ellipsize="marquee"
-                android:maxLines="1"
-                android:paddingStart="8dip"
-                android:paddingEnd="8dip"
-                android:textColor="@color/appwidget_when"
-                android:textSize="12sp" />
+                style="@style/WidgetSummary" />
 
             <TextView
                 android:id="@+id/where"
-                style="?android:attr/textAppearanceSmallInverse"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:ellipsize="marquee"
-                android:maxLines="1"
-                android:paddingStart="8dip"
-                android:paddingEnd="8dip"
-                android:paddingBottom="2dip"
-                android:textColor="@color/appwidget_where"
-                android:textSize="12sp" />
+                style="@style/WidgetSummary" />
         </LinearLayout>
+    </LinearLayout>
 </FrameLayout>

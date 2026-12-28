@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- The widgets' texts. The launcher draws them, so the colours are sent with each text. -->
+<resources>
+    <style name="WidgetText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textColor">@color/escale_on_surface</item>
+    </style>
+
+    <style name="WidgetTitle" parent="WidgetText">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="WidgetRowTitle" parent="WidgetText">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:singleLine">false</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="WidgetSummary" parent="WidgetText">
+        <item name="android:textColor">@color/escale_on_surface_variant</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <!-- The day over its events -->
+    <style name="WidgetDay" parent="WidgetText">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingBottom">6dp</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="WidgetDayName" parent="WidgetText">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <style name="WidgetDayNumber" parent="WidgetText">
+        <item name="android:layout_width">24dp</item>
+        <item name="android:layout_height">18dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:gravity">center</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="WidgetCellEvent">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">13dp</item>
+        <item name="android:layout_marginTop">1dp</item>
+        <item name="android:baselineAligned">false</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <style name="WidgetCellText" parent="WidgetText">
+        <item name="android:layout_height">13dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:paddingStart">2dp</item>
+        <item name="android:paddingEnd">1dp</item>
+        <item name="android:textSize">9sp</item>
+    </style>
+</resources>

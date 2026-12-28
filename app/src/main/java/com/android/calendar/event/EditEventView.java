@@ -426,7 +426,7 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
             mTzPickerUtils = new TimeZonePickerUtils(mActivity);
         }
         CharSequence displayName =
-                mTzPickerUtils.getGmtDisplayName(mActivity, mTimezone, eventStartTime, true);
+                mTzPickerUtils.getGmtDisplayName(mActivity, mTimezone, eventStartTime);
 
         mTimezoneTextView.setText(displayName);
         mTimezoneButton.setText(displayName);

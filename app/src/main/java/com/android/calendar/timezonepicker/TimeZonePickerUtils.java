@@ -18,11 +18,8 @@ package com.android.calendar.timezonepicker;
 
 import android.content.Context;
 import android.content.res.Resources;
-import android.text.Spannable;
-import android.text.Spannable.Factory;
 import android.text.format.DateUtils;
 import android.text.format.Time;
-import android.text.style.ForegroundColorSpan;
 import android.util.Log;
 
 import java.util.Locale;
@@ -33,9 +30,6 @@ import ws.xsoh.etar.R;
 public class TimeZonePickerUtils {
     private static final String TAG = "TimeZonePickerUtils";
 
-    public static final int GMT_TEXT_COLOR = 0xFF888888;
-    public static final int DST_SYMBOL_COLOR = 0xFFBFBFBF;
-    private static final Factory mSpannableFactory = Spannable.Factory.getInstance();
 
     private Locale mDefaultLocale;
     private String[] mOverrideIds;
@@ -60,11 +54,9 @@ public class TimeZonePickerUtils {
      * @param context Context in case the override labels need to be re-cached.
      * @param id The timezone id
      * @param millis The time (daylight savings or not)
-     * @param grayGmt Whether the "GMT+x" part of the returned string should be colored gray.
      * @return The display name of the timezone.
      */
-    public CharSequence getGmtDisplayName(Context context, String id, long millis,
-             boolean grayGmt) {
+    public CharSequence getGmtDisplayName(Context context, String id, long millis) {
         TimeZone timezone = TimeZone.getTimeZone(id);
         if (timezone == null) {
             return null;
@@ -77,10 +69,10 @@ public class TimeZonePickerUtils {
             mDefaultLocale = defaultLocale;
             cacheOverrides(context);
         }
-        return buildGmtDisplayName(timezone, millis, grayGmt);
+        return buildGmtDisplayName(timezone, millis);
     }
 
-    private CharSequence buildGmtDisplayName(TimeZone tz, long timeMillis, boolean grayGmt) {
+    private CharSequence buildGmtDisplayName(TimeZone tz, long timeMillis) {
         Time time = new Time(tz.getID());
         time.set(timeMillis);
 
@@ -91,32 +83,14 @@ public class TimeZonePickerUtils {
 
         sb.append("  ");
         final int gmtOffset = tz.getOffset(timeMillis);
-        int gmtStart = sb.length();
         appendGmtOffset(sb, gmtOffset);
-        int gmtEnd = sb.length();
 
-        int symbolStart = 0;
-        int symbolEnd = 0;
         if (tz.useDaylightTime()) {
             sb.append(" ");
-            symbolStart = sb.length();
             sb.append(getDstSymbol()); // Sun symbol
-            symbolEnd = sb.length();
         }
 
-        // Set the gray colors.
-        Spannable spannableText = mSpannableFactory.newSpannable(sb);
-        if (grayGmt) {
-            spannableText.setSpan(new ForegroundColorSpan(GMT_TEXT_COLOR),
-                    gmtStart, gmtEnd, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
-        if (tz.useDaylightTime()) {
-            spannableText.setSpan(new ForegroundColorSpan(DST_SYMBOL_COLOR),
-                    symbolStart, symbolEnd, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
-
-        CharSequence gmtDisplayName = spannableText;
-        return gmtDisplayName;
+        return sb.toString();
     }
 
     public static void appendGmtOffset(StringBuilder sb, final int gmtOffset) {

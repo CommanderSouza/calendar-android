@@ -30,7 +30,6 @@ import android.util.Log
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
 import androidx.preference.EditTextPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
@@ -116,7 +115,7 @@ class CalendarPreferences : PreferenceFragmentCompat() {
         val visiblePreference = SwitchPreferenceCompat(context).apply {
             key = VISIBLE_KEY
             title = getString(R.string.preferences_calendar_visible)
-            icon = ContextCompat.getDrawable(context, R.drawable.sym_visibility)
+            icon = EscaleShapes.icon(context, R.drawable.sym_visibility)
         }
         val colorPreference = Preference(context).apply {
             key = COLOR_KEY
@@ -131,7 +130,7 @@ class CalendarPreferences : PreferenceFragmentCompat() {
             key = DISPLAY_NAME_KEY
             title = getString(R.string.preferences_calendar_display_name)
             dialogTitle = getString(R.string.preferences_calendar_display_name)
-            icon = ContextCompat.getDrawable(context, R.drawable.sym_edit)
+            icon = EscaleShapes.icon(context, R.drawable.sym_edit)
         }
         displayNamePreference.setOnPreferenceChangeListener { _, newValue ->
             activity?.title = newValue as String
@@ -139,7 +138,7 @@ class CalendarPreferences : PreferenceFragmentCompat() {
         }
         val deletePreference = Preference(context).apply {
             title = getString(R.string.preferences_calendar_delete)
-            icon = ContextCompat.getDrawable(context, R.drawable.sym_delete)
+            icon = EscaleShapes.icon(context, R.drawable.sym_delete)
         }
         deletePreference.setOnPreferenceClickListener {
             deleteCalendar()
@@ -148,7 +147,7 @@ class CalendarPreferences : PreferenceFragmentCompat() {
         val exportPreference = Preference(context).apply {
             title = getString(R.string.cal_export_calendar_title)
             summary = getString(R.string.cal_export_calendar_summary)
-            icon = ContextCompat.getDrawable(context, R.drawable.sym_upload)
+            icon = EscaleShapes.icon(context, R.drawable.sym_upload)
         }
         exportPreference.setOnPreferenceClickListener {
             startExport()
@@ -156,7 +155,7 @@ class CalendarPreferences : PreferenceFragmentCompat() {
         }
         val configurePreference = Preference(context).apply {
             title = getString(R.string.preferences_calendar_configure_account, authenticatorInfo?.label)
-            icon = ContextCompat.getDrawable(context, R.drawable.sym_settings)
+            icon = EscaleShapes.icon(context, R.drawable.sym_settings)
             intent = authenticatorInfo?.intent
         }
 
@@ -166,7 +165,7 @@ class CalendarPreferences : PreferenceFragmentCompat() {
 
         val numberOfEventsPreference = Preference(context).apply {
             title = getString(R.string.preferences_calendar_number_of_events, numberOfEvents)
-            icon = ContextCompat.getDrawable(context, R.drawable.sym_event)
+            icon = EscaleShapes.icon(context, R.drawable.sym_event)
             isSelectable = false
         }
         val accountPreference = Preference(context).apply {
@@ -176,12 +175,12 @@ class CalendarPreferences : PreferenceFragmentCompat() {
         }
         val localAccountPreference = Preference(context).apply {
             title = getString(R.string.preferences_calendar_account_local)
-            icon = ContextCompat.getDrawable(context, R.drawable.sym_account_circle)
+            icon = EscaleShapes.icon(context, R.drawable.sym_account_circle)
             isSelectable = false
         }
         val localAccountInfoPreference = Preference(context).apply {
             title = getString(R.string.preferences_list_add_offline_message)
-            icon = ContextCompat.getDrawable(context, R.drawable.sym_info)
+            icon = EscaleShapes.icon(context, R.drawable.sym_info)
             isSelectable = false
         }
 
@@ -190,7 +189,7 @@ class CalendarPreferences : PreferenceFragmentCompat() {
         if(Utils.isOreoOrLater()){
             val notificationPreference = Preference(context).apply {
                 title = getString(R.string.preferences_manage_notifications)
-                icon = ContextCompat.getDrawable(context, R.drawable.sym_notifications)
+                icon = EscaleShapes.icon(context, R.drawable.sym_notifications)
                 intent = Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS).apply {
                     putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
                     putExtra(Settings.EXTRA_CHANNEL_ID, channelId(this@CalendarPreferences.calendarId))

@@ -81,6 +81,8 @@
         <item name="android:maxLines">1</item>
         <item name="android:textAppearance">?attr/textAppearanceLabelMedium</item>
         <item name="android:textColor">@color/month_day_names_color</item>
+        <!-- As the month's own numbers, which do not follow the font size -->
+        <item name="android:textSize">12dp</item>
     </style>
 
     <style name="TextAppearance.EditEvent_Label">
@@ -161,24 +163,6 @@
     <style name="locationIconRounded">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">22dp</item>
-    </style>
-
-    <style name="WidgetDayOfWeekStyle">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginBottom">4dip</item>
-        <item name="android:textSize">12sp</item>
-        <item name="android:gravity">start</item>
-        <item name="android:maxLines">1</item>
-    </style>
-
-    <style name="WidgetDateStyle">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:textSize">24sp</item>
-        <item name="android:gravity">left</item>
-        <item name="android:layout_marginTop">-6dp</item>
-        <item name="android:maxLines">1</item>
     </style>
 
     <style name="NotificationPrimaryText" parent="@android:style/TextAppearance.StatusBar.EventContent.Title" />

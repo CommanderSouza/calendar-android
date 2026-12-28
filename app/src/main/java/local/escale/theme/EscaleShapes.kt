@@ -37,10 +37,17 @@ object EscaleShapes {
         if (shown) setColor(color) else setStroke(dp(2), color)
     }
 
+    /** A symbol of a settings row, in Escale's primary. */
+    @JvmStatic
+    fun icon(context: Context, id: Int): Drawable = context.getDrawable(id)!!.mutate().apply { setTint(context.getColor(R.color.escale_primary)) }
+
     /** One row of a day in the agenda, as a card of that day's group. A ListView has no margins, so they are part of the card. */
     @JvmStatic
     fun agendaRow(view: View, first: Boolean, last: Boolean) {
         fun dp(value: Int) = EscaleCard.dp(view, value)
+        // The insets would become the row's padding, which its layout sets.
+        val padding = Rect(view.paddingLeft, view.paddingTop, view.paddingRight, view.paddingBottom)
         view.background = InsetDrawable(EscaleCard.drawable(view, first, last), dp(12), if (first) 0 else dp(1), dp(12), if (last) 0 else dp(1))
+        view.setPadding(padding.left, padding.top, padding.right, padding.bottom)
     }
 }

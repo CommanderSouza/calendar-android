@@ -38,10 +38,6 @@ import ws.xsoh.etar.R;
 public class AlertAdapter extends ResourceCursorAdapter {
 
     private static AlertActivity alertActivity;
-    private static boolean mFirstTime = true;
-    private static int mTitleColor;
-    private static int mOtherColor; // non-title fields
-    private static int mPastEventColor;
 
     public AlertAdapter(AlertActivity activity, int resource) {
         super(activity, resource, null);
@@ -55,22 +51,9 @@ public class AlertAdapter extends ResourceCursorAdapter {
         TextView titleView = (TextView) view.findViewById(R.id.event_title);
         TextView whenView = (TextView) view.findViewById(R.id.when);
         TextView whereView = (TextView) view.findViewById(R.id.where);
-        if (mFirstTime) {
-            mPastEventColor = res.getColor(R.color.alert_past_event);
-            mTitleColor = res.getColor(R.color.alert_event_title);
-            mOtherColor = res.getColor(R.color.alert_event_other);
-            mFirstTime = false;
-        }
-
-        if (endMillis < System.currentTimeMillis()) {
-            titleView.setTextColor(mPastEventColor);
-            whenView.setTextColor(mPastEventColor);
-            whereView.setTextColor(mPastEventColor);
-        } else {
-            titleView.setTextColor(mTitleColor);
-            whenView.setTextColor(mOtherColor);
-            whereView.setTextColor(mOtherColor);
-        }
+        // What is over is said more quietly
+        titleView.setTextColor(context.getColor(endMillis < System.currentTimeMillis()
+                ? R.color.escale_on_surface_variant : R.color.escale_on_surface));
 
         // What
         if (eventName == null || eventName.length() == 0) {

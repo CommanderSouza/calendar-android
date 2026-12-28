@@ -152,9 +152,6 @@ public class CalendarAppWidgetService extends RemoteViewsService {
             }
         };
         private int mAppWidgetId;
-        private int mDeclinedColor;
-        private int mStandardColor;
-        private int mAllDayColor;
 
         protected CalendarFactory(Context context, Intent intent) {
             mContext = context;
@@ -162,9 +159,6 @@ public class CalendarAppWidgetService extends RemoteViewsService {
             mAppWidgetId = intent.getIntExtra(
                     AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID);
 
-            mDeclinedColor = mResources.getColor(R.color.appwidget_item_declined_color);
-            mStandardColor = mResources.getColor(R.color.appwidget_item_standard_color);
-            mAllDayColor = mResources.getColor(R.color.appwidget_item_allday_color);
         }
 
         public CalendarFactory() {
@@ -320,82 +314,43 @@ public class CalendarAppWidgetService extends RemoteViewsService {
                 views.setTextColor(R.id.date, mContext.getColor(R.color.escale_on_surface_variant));
                 return views;
             } else {
-                RemoteViews views;
+                RemoteViews views = new RemoteViews(mContext.getPackageName(),
+                        R.layout.widget_item);
                 final EventInfo eventInfo = mModel.mEventInfos.get(rowInfo.mIndex);
-                if (eventInfo.allDay) {
-                    views = new RemoteViews(mContext.getPackageName(),
-                            R.layout.widget_all_day_item);
-                } else {
-                    views = new RemoteViews(mContext.getPackageName(), R.layout.widget_item);
-                }
                 int displayColor = Utils.getDisplayColorFromColor(mContext, eventInfo.color);
-                int adaptiveTextColor = Utils.getAdaptiveTextColor(mContext, mStandardColor, displayColor);
-                int adaptiveAllDayTextColor = Utils.getAdaptiveTextColor(mContext, mAllDayColor, displayColor);
+                boolean declined =
+                        eventInfo.selfAttendeeStatus == Attendees.ATTENDEE_STATUS_DECLINED;
+                boolean invited =
+                        eventInfo.selfAttendeeStatus == Attendees.ATTENDEE_STATUS_INVITED;
 
+                // What is going on now has a tinted card
                 final long now = System.currentTimeMillis();
-                if (!eventInfo.allDay && eventInfo.start <= now && now <= eventInfo.end) {
-                    int past_bg_color = R.color.agenda_past_days_bar_background_color;
-                    views.setInt(R.id.widget_row, "setBackgroundColor", mContext.getColor(past_bg_color));
-                } else {
-                    int future_bg_color = DynamicThemeKt.getWidgetBackgroundStyle(mContext);
-                    views.setInt(R.id.widget_row, "setBackgroundColor", mContext.getColor(future_bg_color));
-                }
+                boolean current =
+                        !eventInfo.allDay && eventInfo.start <= now && now <= eventInfo.end;
+                WidgetUtils.styleCard(mContext, views, R.id.widget_row,
+                        R.dimen.escale_corner_small, current ? R.color.escale_secondary_container
+                                : R.color.escale_surface_bright);
 
-                if (!eventInfo.allDay) {
-                    updateTextView(views, R.id.when, eventInfo.visibWhen, eventInfo.when);
-                    updateTextView(views, R.id.where, eventInfo.visibWhere, eventInfo.where);
-                }
                 updateTextView(views, R.id.title, eventInfo.visibTitle, eventInfo.title);
+                updateTextView(views, R.id.when,
+                        eventInfo.allDay ? View.GONE : eventInfo.visibWhen, eventInfo.when);
+                updateTextView(views, R.id.where, eventInfo.visibWhere, eventInfo.where);
+                int titleColor = mContext.getColor(declined ? R.color.escale_on_surface_variant
+                        : R.color.escale_on_surface);
+                int textColor = mContext.getColor(R.color.escale_on_surface_variant);
+                views.setTextColor(R.id.title, withStatusAlpha(titleColor, eventInfo.status));
+                views.setTextColor(R.id.when, withStatusAlpha(textColor, eventInfo.status));
+                views.setTextColor(R.id.where, withStatusAlpha(textColor, eventInfo.status));
 
-                views.setViewVisibility(R.id.agenda_item_color, View.VISIBLE);
-
-                int selfAttendeeStatus = eventInfo.selfAttendeeStatus;
-                if (eventInfo.allDay) {
-                    if (selfAttendeeStatus == Attendees.ATTENDEE_STATUS_INVITED) {
-                        views.setInt(R.id.agenda_item_color, "setImageResource",
-                                R.drawable.widget_chip_not_responded_bg);
-                        views.setInt(R.id.title, "setTextColor", withStatusAlpha(displayColor, eventInfo.status));
-                    } else {
-                        views.setInt(R.id.agenda_item_color, "setImageResource",
-                                R.drawable.widget_chip_responded_bg);
-                        views.setInt(R.id.title, "setTextColor", withStatusAlpha(adaptiveAllDayTextColor, eventInfo.status));
-                    }
-                    if (selfAttendeeStatus == Attendees.ATTENDEE_STATUS_DECLINED) {
-                        // 40% opacity
-                        views.setInt(R.id.agenda_item_color, "setColorFilter",
-                                Utils.getDeclinedColorFromColor(displayColor));
-                    } else {
-                        views.setInt(R.id.agenda_item_color, "setColorFilter", displayColor);
-                    }
-                } else if (selfAttendeeStatus == Attendees.ATTENDEE_STATUS_DECLINED) {
-                    views.setInt(R.id.title, "setTextColor", withStatusAlpha(mDeclinedColor, eventInfo.status));
-                    views.setInt(R.id.when, "setTextColor", withStatusAlpha(mDeclinedColor, eventInfo.status));
-                    views.setInt(R.id.where, "setTextColor", withStatusAlpha(mDeclinedColor, eventInfo.status));
-
-                    views.setInt(R.id.agenda_item_color, "setImageResource",
-                            R.drawable.widget_chip_responded_bg);
-                    // 40% opacity
-                    views.setInt(R.id.agenda_item_color, "setColorFilter",
-                            Utils.getDeclinedColorFromColor(displayColor));
-                } else {
-                    if (selfAttendeeStatus == Attendees.ATTENDEE_STATUS_INVITED) {
-                        views.setInt(R.id.agenda_item_color, "setImageResource",
-                                R.drawable.widget_chip_not_responded_bg);
-                        views.setInt(R.id.title, "setTextColor", withStatusAlpha(displayColor, eventInfo.status));
-                        views.setInt(R.id.when, "setTextColor", withStatusAlpha(displayColor, eventInfo.status));
-                        views.setInt(R.id.where, "setTextColor", withStatusAlpha(displayColor, eventInfo.status));
-                    } else {
-                        views.setInt(R.id.agenda_item_color, "setImageResource",
-                                R.drawable.widget_chip_responded_bg);
-                        views.setInt(R.id.title, "setTextColor", withStatusAlpha(adaptiveTextColor, eventInfo.status));
-                        views.setInt(R.id.when, "setTextColor", withStatusAlpha(adaptiveTextColor, eventInfo.status));
-                        views.setInt(R.id.where, "setTextColor", withStatusAlpha(adaptiveTextColor, eventInfo.status));
-                    }
-                    views.setInt(R.id.agenda_item_color, "setColorFilter", displayColor);
-                }
-
+                // The calendar's colour: only an outline while the invitation has no answer
+                views.setImageViewResource(R.id.agenda_item_color,
+                        invited ? R.drawable.widget_chip_open : R.drawable.widget_chip);
+                views.setInt(R.id.agenda_item_color, "setColorFilter", declined
+                        ? Utils.getDeclinedColorFromColor(displayColor) : displayColor);
                 views.setInt(R.id.agenda_item_color, "setImageAlpha",
                         Utils.getEventStatusAlpha(eventInfo.status, 0xff));
+                WidgetUtils.round(mContext, views, R.id.agenda_item_color,
+                        R.dimen.escale_corner_extra_small);
 
                 if (eventInfo.status == Events.STATUS_CANCELED) {
                     views.setInt(R.id.title, "setPaintFlags", Paint.STRIKE_THRU_TEXT_FLAG);

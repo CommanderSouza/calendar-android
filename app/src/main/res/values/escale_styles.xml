@@ -259,6 +259,9 @@
         <item name="itemActiveIndicatorStyle">@style/EscaleNavigation.Indicator</item>
         <item name="itemIconTint">@color/escale_navigation</item>
         <item name="itemTextColor">@color/escale_navigation_text</item>
+        <!-- Five views fit side by side only with labels of one size -->
+        <item name="labelFontScalingEnabled">false</item>
+        <item name="labelMaxLines">1</item>
         <item name="labelVisibilityMode">labeled</item>
     </style>
 

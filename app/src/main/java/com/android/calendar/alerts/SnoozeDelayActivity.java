@@ -16,66 +16,47 @@
 
 package com.android.calendar.alerts;
 
-import android.app.Activity;
-import android.app.Dialog;
-import android.app.TimePickerDialog;
-import android.content.DialogInterface;
 import android.content.Intent;
-import android.widget.TimePicker;
+import android.os.Bundle;
+
+import androidx.appcompat.app.AppCompatActivity;
 
 import com.android.calendar.Utils;
 import com.android.calendar.settings.GeneralPreferences;
+import com.google.android.material.timepicker.MaterialTimePicker;
+import com.google.android.material.timepicker.TimeFormat;
 
 import ws.xsoh.etar.R;
 
-public class SnoozeDelayActivity extends Activity implements
-        TimePickerDialog.OnTimeSetListener, DialogInterface.OnCancelListener {
-    private static final int DIALOG_DELAY = 1;
+public class SnoozeDelayActivity extends AppCompatActivity {
+    private static final String DIALOG_DELAY = "delay";
 
     @Override
-    protected void onResume() {
-        super.onResume();
-        showDialog(DIALOG_DELAY);
-    }
-
-    @Override
-    protected Dialog onCreateDialog(int id) {
-        if (id == DIALOG_DELAY) {
-            TimePickerDialog d = new TimePickerDialog(this, this, 0, 0, true);
-            d.setTitle(R.string.snooze_delay_dialog_title);
-            d.setCancelable(true);
-            d.setOnCancelListener(this);
-            return d;
-        }
-
-        return super.onCreateDialog(id);
-    }
-
-    @Override
-    protected void onPrepareDialog(int id, Dialog d) {
-        if (id == DIALOG_DELAY) {
-            TimePickerDialog tpd = (TimePickerDialog) d;
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        MaterialTimePicker picker = (MaterialTimePicker) getSupportFragmentManager()
+                .findFragmentByTag(DIALOG_DELAY);
+        if (picker == null) {
             int delayMinutes = (int) (Utils.getDefaultSnoozeDelayMs(this) / (60L * 1000L));
-
             if (delayMinutes < 0) {
                 delayMinutes = GeneralPreferences.SNOOZE_DELAY_DEFAULT_TIME;
             }
-
-            int hours = delayMinutes / 60;
-            int minutes = delayMinutes % 60;
-
-            tpd.updateTime(hours, minutes);
+            picker = new MaterialTimePicker.Builder()
+                    .setTitleText(R.string.snooze_delay_dialog_title)
+                    .setTimeFormat(TimeFormat.CLOCK_24H)
+                    .setInputMode(MaterialTimePicker.INPUT_MODE_KEYBOARD)
+                    .setHour(delayMinutes / 60)
+                    .setMinute(delayMinutes % 60)
+                    .build();
+            picker.show(getSupportFragmentManager(), DIALOG_DELAY);
         }
-        super.onPrepareDialog(id, d);
+        final MaterialTimePicker shown = picker;
+        shown.addOnPositiveButtonClickListener(v -> snooze(shown.getHour(), shown.getMinute()));
+        shown.addOnNegativeButtonClickListener(v -> finish());
+        shown.addOnCancelListener(d -> finish());
     }
 
-    @Override
-    public void onCancel(DialogInterface d) {
-        finish();
-    }
-
-    @Override
-    public void onTimeSet(TimePicker view, int hour, int minute) {
+    private void snooze(int hour, int minute) {
         long delay = (hour * 60 + minute) * 60L * 1000L;
         Intent intent = getIntent();
         intent.setClass(this, SnoozeAlarmsService.class);

@@ -48,8 +48,10 @@ abstract class BaseGridWidgetProvider extends AppWidgetProvider {
             + Instances.SELF_ATTENDEE_STATUS + "!="
             + Attendees.ATTENDEE_STATUS_DECLINED;
 
-    static final int HEADER_HEIGHT_DP = 40;
-    static final int DOW_ROW_HEIGHT_DP = 24;
+    static final int HEADER_HEIGHT_DP = 48;
+    static final int DOW_ROW_HEIGHT_DP = 20;
+    // The widget's padding and the gaps between six rows of days
+    static final int SPACE_DP = 2 * 8 + 5 * 2;
 
     static String getInstancesSelection(Context context) {
         return Utils.getHideDeclinedEvents(context)
@@ -121,7 +123,7 @@ abstract class BaseGridWidgetProvider extends AppWidgetProvider {
         if (widgetHeightDp <= 0) {
             return 0;
         }
-        int availableDp = widgetHeightDp - HEADER_HEIGHT_DP - DOW_ROW_HEIGHT_DP;
+        int availableDp = widgetHeightDp - HEADER_HEIGHT_DP - DOW_ROW_HEIGHT_DP - SPACE_DP;
         if (availableDp <= 0) {
             return 0;
         }
@@ -239,9 +241,7 @@ abstract class BaseGridWidgetProvider extends AppWidgetProvider {
         int firstDayOfWeek = Utils.getFirstDayOfWeekAsCalendar(context);
         String[] dowLabels = Utils.getDayOfWeekLabels(firstDayOfWeek);
 
-        int headerColor = R.color.escale_primary;
-        int backgroundColor = DynamicThemeKt.getWidgetBackgroundStyle(context);
-        int dowTextColor = DynamicThemeKt.getColor(context, "month_day_names_color");
+        int dowTextColor = context.getColor(R.color.escale_on_surface_variant);
 
         int[] dowIds = getDowViewIds();
 
@@ -256,10 +256,10 @@ abstract class BaseGridWidgetProvider extends AppWidgetProvider {
 
             RemoteViews views = new RemoteViews(context.getPackageName(), getWidgetLayoutId());
 
-            views.setInt(getHeaderViewId(), "setBackgroundColor", context.getColor(headerColor));
-            views.setInt(getBackgroundViewId(), "setBackgroundColor", context.getColor(backgroundColor));
-            WidgetUtils.styleHeader(context, views, R.id.grid_widget_settings, getTitleViewId());
-            WidgetUtils.styleAddButton(context, views, R.id.iv_add);
+            WidgetUtils.styleFrame(context, views, getBackgroundViewId(),
+                    R.id.grid_widget_settings, getTitleViewId());
+            views.setInt(R.id.iv_add, "setColorFilter",
+                    context.getColor(R.color.escale_on_surface_variant));
 
             views.setTextViewText(getTitleViewId(), title);
 

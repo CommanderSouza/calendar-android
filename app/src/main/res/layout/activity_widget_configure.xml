@@ -12,9 +12,9 @@
 
     <TextView
         style="@style/EscaleRowSummary"
-        android:paddingStart="28dp"
+        android:paddingStart="16dp"
         android:paddingTop="4dp"
-        android:paddingEnd="28dp"
+        android:paddingEnd="16dp"
         android:paddingBottom="16dp"
         android:text="@string/widget_configure_description" />
 

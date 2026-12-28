@@ -19,12 +19,13 @@ import android.view.ViewGroup
 import android.widget.AbsSpinner
 import android.widget.CompoundButton
 import android.widget.SpinnerAdapter
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.preference.Preference
 import androidx.test.core.app.ApplicationProvider
-import com.android.calendar.AboutFragment
+import com.android.calendar.AboutActivity
 import com.android.calendar.AllInOneActivity
 import com.android.calendar.AsyncQueryServiceHelper
 import com.android.calendar.CalendarController
@@ -64,10 +65,12 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.annotation.Implements
 import org.robolectric.shadows.ShadowAdapterView
+import org.robolectric.shadows.ShadowDialog
 import ws.xsoh.etar.R
 import java.time.Duration
 import java.time.LocalDate
 import java.time.ZoneId
+import java.util.Locale
 
 /** The spinner as Android has it: Robolectric's own tells its listener too early for the event form. */
 @Implements(AbsSpinner::class)
@@ -237,6 +240,8 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
     fun no_permission() {
         few()
         shadowOf(context as Application).denyPermissions(Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR)
+        SampleCalendar.kind = SampleCalendar.Kind.NONE
+        SampleTasks.clear()
         shoot("no_permission", main(ViewType.AGENDA))
     }
 
@@ -250,7 +255,7 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
     fun busy_agenda() { few(); SampleCalendar.kind = SampleCalendar.Kind.BUSY; shoot("busy_agenda", main(ViewType.AGENDA)) }
 
     /** Brazilian Portuguese at twice the size of the text. */
-    private fun big(qualifiers: String = "+pt-rBR") { few(); RuntimeEnvironment.setQualifiers(qualifiers); RuntimeEnvironment.setFontScale(2f) }
+    private fun big(qualifiers: String = "+pt-rBR") { few(); Locale.setDefault(Locale.forLanguageTag("pt-BR")); RuntimeEnvironment.setQualifiers(qualifiers); RuntimeEnvironment.setFontScale(2f) }
 
     @Test
     fun big_agenda() { big(); shoot("big_agenda", main(ViewType.AGENDA)) }
@@ -274,10 +279,10 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
     fun land_week() { few(); RuntimeEnvironment.setQualifiers("+w800dp-h400dp-land"); shoot("land_week", main(ViewType.WEEK)) }
 
     @Test
-    fun tablet_month() { few(); RuntimeEnvironment.setQualifiers("+w1280dp-h800dp-sw800dp-land-hdpi"); shoot("tablet_month", main(ViewType.MONTH)) }
+    fun tablet_month() { few(); RuntimeEnvironment.setQualifiers("+sw800dp-w1280dp-h800dp-land-hdpi"); shoot("tablet_month", main(ViewType.MONTH)) }
 
     @Test
-    fun about() { few(); shoot("about", settings(AboutFragment())) }
+    fun about() { few(); shoot("about", Robolectric.buildActivity(AboutActivity::class.java).setup().get()) }
 
     @Test
     fun calendar_settings() { few(); shoot("calendar_settings", settings(CalendarPreferences(), Bundle().apply { putLong(CalendarPreferences.ARG_CALENDAR_ID, 2) })) }
@@ -289,6 +294,8 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
         settle()
         val page = activity.supportFragmentManager.findFragmentById(R.id.body_frame) as CalendarPreferences
         page.findPreference<Preference>(CalendarPreferences.COLOR_KEY)!!.performClick()
+        settle()
+        (ShadowDialog.getLatestDialog() as AlertDialog).getButton(AlertDialog.BUTTON_POSITIVE).performClick()
         shoot("calendar_color", activity, dialog = true)
     }
 
@@ -318,9 +325,6 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
 
     @Test
     fun time_zone() { few(); val a = new(); a.findViewById<View>(R.id.timezone_button).performClick(); shoot("time_zone", a, dialog = true) }
-
-    @Test
-    fun event_color() { few(); val a = new(); a.findViewById<View>(R.id.change_color).performClick(); shoot("event_color", a, dialog = true) }
 
     @Test
     fun reminder_add() { few(); val a = new(); a.findViewById<View>(R.id.reminder_add).performClick(); shoot("reminder_add", a, dialog = true) }

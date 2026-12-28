@@ -18,12 +18,12 @@
 package com.android.calendar.settings
 
 import android.os.Bundle
-import androidx.appcompat.content.res.AppCompatResources
 import androidx.preference.EditTextPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceScreen
 import com.android.calendar.Utils
+import local.escale.theme.EscaleShapes
 import ws.xsoh.etar.R
 import java.util.*
 
@@ -57,7 +57,7 @@ class QuickResponsePreferences : PreferenceFragmentCompat(), Preference.OnPrefer
             val responsePreference = EditTextPreference(requireActivity()).apply {
                 setDialogTitle(R.string.quick_response_settings_edit_title)
                 title = response
-                icon = AppCompatResources.getDrawable(requireContext(), R.drawable.sym_chat)
+                icon = EscaleShapes.icon(requireContext(), R.drawable.sym_chat)
                 text = response
                 key = i.toString()
                 order = i
