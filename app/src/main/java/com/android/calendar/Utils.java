@@ -56,7 +56,6 @@ import android.util.Log;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.widget.SearchView;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.ColorUtils;
@@ -211,8 +210,11 @@ public class Utils {
     private static boolean mAllowWeekForDetailView = false;
     private static String sVersion = null;
 
-    @RequiresApi(api = Build.VERSION_CODES.S)
+    /** Before Android 12 every app may. */
     public static boolean canScheduleAlarms(Context context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+            return true;
+        }
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         return alarmManager.canScheduleExactAlarms();
     }

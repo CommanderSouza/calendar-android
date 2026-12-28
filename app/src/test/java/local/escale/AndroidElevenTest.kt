@@ -59,4 +59,7 @@ class AndroidElevenTest {
 
     @Test
     fun responses() = opens(QuickResponseActivity::class.java, Intent().putExtra(QuickResponseActivity.EXTRA_EVENT_ID, 2L))
+
+    @Test
+    fun alarms() = org.junit.Assert.assertTrue(com.android.calendar.Utils.canScheduleAlarms(context))
 }
