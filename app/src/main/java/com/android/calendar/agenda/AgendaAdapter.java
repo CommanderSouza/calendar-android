@@ -17,6 +17,7 @@
 package com.android.calendar.agenda;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.content.res.Resources;
 import android.database.Cursor;
 import android.graphics.Paint;
@@ -27,6 +28,7 @@ import android.text.format.DateFormat;
 import android.text.format.DateUtils;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ResourceCursorAdapter;
 import android.widget.TextView;
@@ -40,6 +42,7 @@ import java.util.Formatter;
 import java.util.Locale;
 import java.util.TimeZone;
 
+import local.escale.tasks.Tasks;
 import ws.xsoh.etar.R;
 
 public class AgendaAdapter extends ResourceCursorAdapter {
@@ -58,9 +61,6 @@ public class AgendaAdapter extends ResourceCursorAdapter {
             notifyDataSetChanged();
         }
     };
-    private float mScale;
-    private int COLOR_CHIP_ALL_DAY_HEIGHT;
-    private int COLOR_CHIP_HEIGHT;
 
     public AgendaAdapter(Context context, int resource) {
         super(context, resource, null);
@@ -73,16 +73,6 @@ public class AgendaAdapter extends ResourceCursorAdapter {
         mWhereColor = DynamicThemeKt.getColor(context, "agenda_item_where_text_color");
         mStringBuilder = new StringBuilder(50);
         mFormatter = new Formatter(mStringBuilder, Locale.getDefault());
-
-        COLOR_CHIP_ALL_DAY_HEIGHT = mResources.getInteger(R.integer.color_chip_all_day_height);
-        COLOR_CHIP_HEIGHT = mResources.getInteger(R.integer.color_chip_height);
-        if (mScale == 0) {
-            mScale = mResources.getDisplayMetrics().density;
-            if (mScale != 1) {
-                COLOR_CHIP_ALL_DAY_HEIGHT *= mScale;
-                COLOR_CHIP_HEIGHT *= mScale;
-            }
-        }
 
     }
 
@@ -105,8 +95,8 @@ public class AgendaAdapter extends ResourceCursorAdapter {
             holder.where = (TextView) view.findViewById(R.id.where);
             holder.textContainer = (LinearLayout)
                     view.findViewById(R.id.agenda_item_text_container);
-            holder.selectedMarker = view.findViewById(R.id.selected_marker);
             holder.colorChip = (ColorChipView)view.findViewById(R.id.agenda_item_color);
+            holder.task = view.findViewById(R.id.agenda_item_task);
         }
 
         holder.startTimeMilli = cursor.getLong(AgendaWindowAdapter.INDEX_BEGIN);
@@ -129,16 +119,6 @@ public class AgendaAdapter extends ResourceCursorAdapter {
                 holder.colorChip.setDrawStyle(ColorChipView.DRAW_FULL);
             }
         }
-
-        // Set the size of the color chip
-        ViewGroup.LayoutParams params = holder.colorChip.getLayoutParams();
-        if (allDay) {
-            params.height = COLOR_CHIP_ALL_DAY_HEIGHT;
-        } else {
-            params.height = COLOR_CHIP_HEIGHT;
-
-        }
-        holder.colorChip.setLayoutParams(params);
 
         // Deal with exchange events that the owner cannot respond to
         int canRespond = cursor.getInt(AgendaWindowAdapter.INDEX_CAN_ORGANIZER_RESPOND);
@@ -164,6 +144,11 @@ public class AgendaAdapter extends ResourceCursorAdapter {
         holder.textContainer.setAlpha(statusAlpha);
         holder.colorChip.setAlpha(statusAlpha);
 
+        // A task has a box in its list's colour, ticked when it is done
+        boolean isTask = Tasks.isTask(cursor.getLong(AgendaWindowAdapter.INDEX_EVENT_ID));
+        holder.task.setVisibility(isTask ? View.VISIBLE : View.GONE);
+        holder.colorChip.setVisibility(isTask ? View.GONE : View.VISIBLE);
+
         TextView title = holder.title;
         TextView when = holder.when;
         TextView where = holder.where;
@@ -178,6 +163,12 @@ public class AgendaAdapter extends ResourceCursorAdapter {
         String titleString = cursor.getString(AgendaWindowAdapter.INDEX_TITLE);
         if (titleString == null || titleString.length() == 0) {
             titleString = mNoTitleLabel;
+        }
+        if (isTask) {
+            boolean done = status == Events.STATUS_CANCELED;
+            holder.task.setImageResource(done ? R.drawable.sym_check_box : R.drawable.sym_check_box_outline_blank);
+            holder.task.setImageTintList(ColorStateList.valueOf(color));
+            titleString = Tasks.title(context, titleString, done);
         }
         title.setText(titleString);
 
@@ -199,8 +190,10 @@ public class AgendaAdapter extends ResourceCursorAdapter {
             flags |= DateUtils.FORMAT_24HOUR;
         }
         mStringBuilder.setLength(0);
-        whenString = DateUtils.formatDateRange(context, mFormatter, begin, end, flags, tzString)
-                .toString();
+        // The day is in the title of the group
+        whenString = allDay && end - begin <= DateUtils.DAY_IN_MILLIS
+                ? mResources.getString(R.string.edit_event_all_day_label)
+                : DateUtils.formatDateRange(context, mFormatter, begin, end, flags, tzString).toString();
         if (!allDay && !TextUtils.equals(tzString, eventTz)) {
             String displayName;
             // Figure out if this is in DST
@@ -237,7 +230,7 @@ public class AgendaAdapter extends ResourceCursorAdapter {
         TextView title;
         TextView when;
         TextView where;
-        View selectedMarker;
+        ImageView task;
         LinearLayout textContainer;
         long instanceId;
         ColorChipView colorChip;

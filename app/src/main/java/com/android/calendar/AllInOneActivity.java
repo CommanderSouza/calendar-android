@@ -620,17 +620,6 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
         return timeMillis;
     }
 
-    // Clear buttons used in the agenda view
-    private void clearOptionsMenu() {
-        if (mOptionsMenu == null) {
-            return;
-        }
-        MenuItem cancelItem = mOptionsMenu.findItem(R.id.action_cancel);
-        if (cancelItem != null) {
-            cancelItem.setVisible(false);
-        }
-    }
-
     @Override
     protected void onResume() {
         super.onResume();
@@ -1136,11 +1125,6 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
             mDateRange.setVisibility(View.VISIBLE);
         } else {
             mDateRange.setVisibility(View.GONE);
-        }
-
-        // Clear unnecessary buttons from the option menu when switching from the agenda view
-        if (viewType != ViewType.AGENDA) {
-            clearOptionsMenu();
         }
 
         boolean doCommit = false;

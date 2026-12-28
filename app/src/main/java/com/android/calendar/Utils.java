@@ -1500,8 +1500,12 @@ public class Utils {
      */
     public static String getDayOfWeekString(int julianDay, int todayJulianDay, long millis,
             Context context) {
+        return getDayOfWeekString(julianDay, todayJulianDay, millis, DateUtils.FORMAT_SHOW_WEEKDAY, context);
+    }
+
+    public static String getDayOfWeekString(int julianDay, int todayJulianDay, long millis,
+            int flags, Context context) {
         getTimeZone(context, null);
-        int flags = DateUtils.FORMAT_SHOW_WEEKDAY;
         String dayViewText;
         if (julianDay == todayJulianDay) {
             dayViewText = context.getString(R.string.agenda_today,
@@ -1515,7 +1519,6 @@ public class Utils {
         } else {
             dayViewText = mTZUtils.formatDateRange(context, millis, millis, flags);
         }
-        dayViewText = dayViewText.toUpperCase();
         return dayViewText;
     }
 

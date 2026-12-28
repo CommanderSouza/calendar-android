@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.text.format.DateFormat
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.ArrayAdapter
 import android.widget.TextView
@@ -23,7 +24,6 @@ import com.android.calendar.recurrencepicker.RecurrencePickerDialog
 import com.android.calendar.settings.GeneralPreferences
 import com.android.calendar.theme.applyTheme
 import com.google.android.material.chip.Chip
-import com.google.android.material.chip.ChipGroup
 import com.google.android.material.datepicker.CalendarConstraints
 import com.google.android.material.datepicker.MaterialDatePicker
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -32,8 +32,10 @@ import com.google.android.material.timepicker.TimeFormat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import local.escale.theme.EscaleGroup
 import ws.xsoh.etar.R
 import ws.xsoh.etar.databinding.TaskEditActivityBinding
+import ws.xsoh.etar.databinding.EditReminderItemBinding
 import ws.xsoh.etar.databinding.TaskSubtaskBinding
 import java.time.Instant
 import java.time.LocalDate
@@ -64,10 +66,11 @@ class TaskEditActivity : AppCompatActivity() {
         binding = TaskEditActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setSupportActionBar(binding.include.toolbar)
+        binding.include.toolbar.isTitleCentered = false
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         supportActionBar?.setHomeAsUpIndicator(R.drawable.sym_close)
         val id = intent.data?.lastPathSegment?.toLongOrNull() ?: 0
-        setTitle(if (id == 0L) R.string.task_new else R.string.edit_label)
+        setTitle(if (id == 0L) R.string.task_new else R.string.task_edit)
         onBackPressedDispatcher.addCallback(this) { leave() }
         listen()
         binding.taskForm.isVisible = false
@@ -119,7 +122,7 @@ class TaskEditActivity : AppCompatActivity() {
         }
         taskReminderAdd.setOnClickListener { addReminder() }
         taskRepeat.setOnClickListener { pickRepeat() }
-        taskPriority.setOnCheckedStateChangeListener { _, ids -> if (ready) task = task.copy(priority = PRIORITIES.indexOf(ids.first())) }
+        taskPriority.setOnCheckedChangeListener { _, id -> if (ready) task = task.copy(priority = PRIORITIES.indexOf(id)) }
         taskTag.setOnEditorActionListener { _, action, _ -> (action == EditorInfo.IME_ACTION_DONE).also { if (it) addTag() } }
         taskTag.setOnItemClickListener { _, _, _, _ -> addTag() }
         taskTag.setOnFocusChangeListener { _, focused -> if (!focused && ready) addTag() }
@@ -144,12 +147,12 @@ class TaskEditActivity : AppCompatActivity() {
         taskDue.text = due?.let { TaskText.day(this@TaskEditActivity, it.day) } ?: getString(R.string.task_due)
         taskTime.text = due?.takeIf { !it.allDay }?.let { TaskText.time(this@TaskEditActivity, it.local.toLocalTime()) } ?: getString(R.string.task_time)
         taskDueClear.isVisible = due != null
-        chips(taskReminders, task.reminders, { TaskText.reminder(this@TaskEditActivity, it, due, task.start) }) { task = task.copy(reminders = task.reminders - it) }
+        showReminders()
         val (text, known) = TaskText.repeat(this@TaskEditActivity, task.recurrence, from())
         taskRepeat.text = text
         taskRepeat.isEnabled = known
         taskPriority.check(PRIORITIES[task.priority.coerceIn(0, 3)])
-        chips(taskTags, task.tags, { "#$it" }) { task = task.copy(tags = task.tags - it) }
+        showTags()
         showSubtasks()
         taskForm.isVisible = true
         ready = true
@@ -158,13 +161,28 @@ class TaskEditActivity : AppCompatActivity() {
         loadTags()
     }
 
-    private fun <T> chips(group: ChipGroup, of: List<T>, text: (T) -> String, remove: (T) -> Unit) {
+    // A group's last row adds one more.
+    private fun clear(group: EscaleGroup) = group.removeViews(0, group.childCount - 1)
+    private fun add(group: EscaleGroup, row: View) = group.addView(row, group.childCount - 1)
+
+    private fun showReminders() {
+        clear(binding.taskReminders)
+        for (reminder in task.reminders) {
+            val row = EditReminderItemBinding.inflate(layoutInflater, binding.taskReminders, false)
+            row.reminderValue.text = TaskText.reminder(this, reminder, task.due, task.start)
+            row.reminderRemove.setOnClickListener { change { task = task.copy(reminders = task.reminders - reminder) } }
+            add(binding.taskReminders, row.root)
+        }
+    }
+
+    private fun showTags() {
+        val group = binding.taskTags
         group.removeAllViews()
-        group.isVisible = of.isNotEmpty()
-        for (item in of) group.addView(Chip(this).apply {
-            this.text = text(item)
+        group.isVisible = task.tags.isNotEmpty()
+        for (tag in task.tags) group.addView(Chip(this).apply {
+            text = "#$tag"
             isCloseIconVisible = true
-            setOnCloseIconClickListener { change { remove(item) } }
+            setOnCloseIconClickListener { change { task = task.copy(tags = task.tags - tag) } }
         })
     }
 
@@ -188,9 +206,9 @@ class TaskEditActivity : AppCompatActivity() {
 
     private fun showSubtasks(focusLast: Boolean = false) {
         val group = binding.taskSubtasks
-        group.removeAllViews()
+        clear(group)
         subtasks.forEachIndexed { i, _ ->
-            val row = TaskSubtaskBinding.inflate(layoutInflater, group, true)
+            val row = TaskSubtaskBinding.inflate(layoutInflater, group, false).also { add(group, it.root) }
             // Android would give every row the state of the last one.
             row.subtaskTitle.isSaveEnabled = false
             row.subtaskDone.isSaveEnabled = false

@@ -1,85 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The Tasks page: the lists' tasks, and what the title's menu chose -->
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- The Tasks page: the lists' tasks, and what the title's menu chose. It is one of the calendar's views at the bottom. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/tasks_page"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true">
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
-    <LinearLayout
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        style="@style/EscaleTopBar">
+
+        <TextView
+            android:id="@+id/tasks_title"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:drawablePadding="4dp"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            android:minHeight="48dp"
+            android:textAppearance="?attr/textAppearanceTitleLarge"
+            app:drawableEndCompat="@drawable/sym_expand_more" />
+    </androidx.appcompat.widget.Toolbar>
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/tasks_page"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-        <androidx.appcompat.widget.Toolbar
-            android:id="@+id/toolbar"
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/tasks_list"
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize">
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="88dp"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
-            <TextView
-                android:id="@+id/tasks_title"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:drawablePadding="4dp"
-                android:ellipsize="end"
-                android:gravity="center_vertical"
-                android:maxLines="1"
-                android:textAppearance="?attr/textAppearanceTitleLarge"
-                app:drawableEndCompat="@drawable/sym_expand_more" />
-        </androidx.appcompat.widget.Toolbar>
+        <TextView
+            android:id="@+id/tasks_empty"
+            style="@style/EscaleEmpty"
+            android:text="@string/task_none"
+            android:visibility="gone"
+            app:drawableTopCompat="@drawable/escale_empty_tasks" />
 
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/tasks_new"
+            style="@style/EscaleNewButton"
+            android:contentDescription="@string/task_new" />
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/tasks_list"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:clipToPadding="false"
-                android:paddingBottom="96dp"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
-
-            <LinearLayout
-                android:id="@+id/tasks_empty"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:padding="32dp"
-                android:visibility="gone">
-
-                <ImageView
-                    android:layout_width="64dp"
-                    android:layout_height="64dp"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/sym_task_alt"
-                    app:tint="@color/escale_on_surface_variant" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="@string/task_none"
-                    android:textAppearance="?attr/textAppearanceTitleMedium"
-                    android:textColor="@color/escale_on_surface_variant" />
-            </LinearLayout>
-        </FrameLayout>
-    </LinearLayout>
-
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/tasks_new"
-        android:layout_width="wrap_content"
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/views"
+        style="@style/EscaleNavigation"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_margin="@dimen/fab_margin"
-        android:backgroundTint="@color/escale_primary_container"
-        android:contentDescription="@string/task_new"
-        android:src="@drawable/sym_add"
-        app:borderWidth="0dp"
-        app:tint="@color/escale_on_primary_container" />
-
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+        app:menu="@menu/views" />
+</LinearLayout>

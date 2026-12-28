@@ -117,6 +117,54 @@
         <item name="shapeAppearance">?attr/shapeAppearanceCornerSmall</item>
     </style>
 
+    <!-- A row of a form: an EscaleRowIcon, then what is filled in -->
+    <style name="EscaleFormRow" parent="EscaleRow">
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+
+    <!-- One of several things of a form, with an EscaleRemoveButton at its end -->
+    <style name="EscaleFormItem" parent="EscaleRow">
+        <item name="android:paddingEnd">4dp</item>
+    </style>
+
+    <style name="EscaleFormField" parent="EscaleField">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+    </style>
+
+    <style name="EscaleRemoveButton" parent="Widget.Material3.Button.IconButton">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="icon">@drawable/sym_close</item>
+        <item name="iconTint">@color/escale_on_surface_variant</item>
+        <item name="shapeAppearance">?attr/shapeAppearanceCornerMedium</item>
+    </style>
+
+    <!-- A symbol at the end of a row that does something -->
+    <style name="EscaleRowIconButton">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:scaleType">center</item>
+        <item name="tint">@color/escale_on_surface_variant</item>
+    </style>
+
+    <!-- A choice from a list: a tonal button with an arrow -->
+    <style name="EscaleSpinner">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/escale_spinner</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">36dp</item>
+        <item name="android:popupBackground">@drawable/escale_popup</item>
+        <item name="android:popupElevation">3dp</item>
+        <item name="android:spinnerMode">dropdown</item>
+    </style>
+
     <!-- One answer of a connected group: a RadioButton without its circle -->
     <style name="EscaleChoice">
         <item name="android:layout_width">0dp</item>
@@ -141,6 +189,40 @@
 
     <style name="EscaleChoice.Last">
         <item name="android:background">@drawable/escale_choice_last</item>
+    </style>
+
+    <!-- A day of the week in the repeat dialog: on or off by itself -->
+    <style name="EscaleWeekDay">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_marginStart">1dp</item>
+        <item name="android:layout_marginEnd">1dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/escale_choice</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textAppearance">?attr/textAppearanceLabelLarge</item>
+        <item name="android:textColor">@color/escale_choice_text</item>
+    </style>
+
+    <style name="EscalePickerText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
+        <item name="android:textColor">@color/escale_on_surface</item>
+    </style>
+
+    <!-- A number inside a sentence -->
+    <style name="EscaleNumberField">
+        <item name="android:layout_width">56dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:background">@drawable/escale_search_field</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
+        <item name="android:textColor">@color/escale_on_surface</item>
     </style>
 
     <!-- The filled bar on top of the main pages -->
@@ -192,6 +274,13 @@
         <item name="android:layout_margin">16dp</item>
         <item name="shapeAppearance">?attr/shapeAppearanceCornerLarge</item>
         <item name="srcCompat">@drawable/sym_add</item>
+    </style>
+
+    <!-- The search is the whole top bar: no line of its own -->
+    <style name="EscaleSearch" parent="Widget.AppCompat.SearchView">
+        <item name="queryBackground">@null</item>
+        <item name="submitBackground">@null</item>
+        <item name="searchHintIcon">@null</item>
     </style>
 
     <!-- An empty page: a symbol with a line of text under it -->

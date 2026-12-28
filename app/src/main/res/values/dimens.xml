@@ -40,24 +40,21 @@
     <dimen name="edit_event_view_padding_left">80dip</dimen>
     <dimen name="edit_event_view_padding_right">80dip</dimen>
     <dimen name="edit_reminder_min_size">36dip</dimen>
-    <dimen name="event_info_text_size">14sp</dimen>
-    <dimen name="event_info_desc_margin_left">0dip</dimen>
-    <dimen name="event_info_desc_margin_right">0dip</dimen>
-    <dimen name="event_info_padding">0dip</dimen>
     <dimen name="calendar_controls_width">280dip</dimen>
     <dimen name="min_portrait_calendar_controls_width">300dip</dimen>
     <dimen name="max_portrait_calendar_controls_width">350dip</dimen>
     <dimen name="calendar_controls_height">300dip</dimen>
-    <dimen name="agenda_item_right_margin">4dip</dimen>
     <dimen name="today_icon_text_size">12sp</dimen>
     <dimen name="color_view_touch_area_increase">16dp</dimen>
 
-    <dimen name="recurrence_picker_height">340dp</dimen>
     <dimen name="recurrence_picker_width">300dp</dimen>
 
     <dimen name="fab_margin">16dp</dimen>
 
     <!-- color picker -->
+    <!-- Over the list of a dialog; twice that under it -->
+    <dimen name="dialog_list_space">8dp</dimen>
+
     <dimen name="color_swatch_large">64dip</dimen>
     <dimen name="color_swatch_small">48dip</dimen>
     <dimen name="color_swatch_margins_large">8dip</dimen>
@@ -88,4 +85,6 @@
     <!-- Size of event info dialog box -->
     <dimen name="event_info_dialog_width">500dip</dimen>
     <dimen name="event_info_dialog_height">600dip</dimen>
+    <!-- The symbol of an empty page -->
+    <dimen name="escale_empty_symbol">64dp</dimen>
 </resources>

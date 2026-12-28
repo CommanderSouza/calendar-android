@@ -1,58 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Copyright (C) 2008 The Android Open Source Project
-
-     Licensed under the Apache License, Version 2.0 (the "License");
-     you may not use this file except in compliance with the License.
-     You may obtain a copy of the License at
-
-          http://www.apache.org/licenses/LICENSE-2.0
-
-     Unless required by applicable law or agreed to in writing, software
-     distributed under the License is distributed on an "AS IS" BASIS,
-     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-     See the License for the specific language governing permissions and
-     limitations under the License.
--->
-
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:background="@color/escale_surface"
-    android:orientation="vertical"
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- The title of a day's group. It also stays on top while its events pass under it. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
-    <View
-        android:id="@+id/top_divider_simple"
-        android:layout_height="1px"
-        android:background="@android:color/transparent"
-        android:layout_width="match_parent" />
-    <View
-        android:id="@+id/top_divider_past_present"
-        android:background="@color/agenda_past_present_separator_color"
-        android:visibility="gone"
-        android:layout_height="2dip"
-        android:layout_width="match_parent" />
-    <LinearLayout
-        android:orientation="vertical"
-        android:layout_width="match_parent"
-        android:layout_marginLeft="28dip"
-        android:gravity="center_vertical"
-        android:paddingBottom="8dip"
-        android:layout_height="wrap_content"
-        android:minHeight="48dip">
-        <TextView
-            android:id="@+id/day"
-            android:layout_height="wrap_content"
-            android:layout_width="match_parent"
-            android:layout_marginTop="8dip"
-            android:singleLine="true"
-            android:textColor="@color/escale_secondary"
-            android:textSize="12sp" />
-        <TextView
-            android:id="@+id/date"
-            android:layout_height="wrap_content"
-            android:layout_width="match_parent"
-            android:singleLine="true"
-            android:textColor="@color/escale_on_surface"
-            android:textSize="16sp" />
-    </LinearLayout>
-</LinearLayout>
+    android:layout_height="wrap_content"
+    android:background="@color/escale_surface_container">
+
+    <TextView
+        android:id="@+id/date"
+        style="@style/EscaleSectionTitle" />
+</FrameLayout>

@@ -7,8 +7,7 @@
     android:paddingTop="16dp">
 
     <com.google.android.material.textfield.TextInputLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        style="@style/EscaleField"
         android:hint="@string/task_list_name">
 
         <com.google.android.material.textfield.TextInputEditText

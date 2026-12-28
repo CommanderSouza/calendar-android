@@ -21,6 +21,9 @@ import android.content.AsyncQueryHandler;
 import android.content.ContentResolver;
 import android.content.ContentUris;
 import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.content.Intent;
+import android.provider.Settings;
 import android.content.res.Resources;
 import android.database.Cursor;
 import android.net.Uri;
@@ -39,7 +42,6 @@ import android.view.View.OnClickListener;
 import android.view.ViewGroup;
 import android.widget.AbsListView.OnScrollListener;
 import android.widget.BaseAdapter;
-import android.widget.GridLayout;
 import android.widget.TextView;
 
 import com.android.calendar.CalendarController;
@@ -163,9 +165,6 @@ public class AgendaWindowAdapter extends BaseAdapter
             notifyDataSetChanged();
         }
     };
-    private final int mSelectedItemBackgroundColor;
-    private final int mSelectedItemTextColor;
-    private final float mItemRightMargin;
     boolean mCleanQueryInitiated = false;
     // Used to stop a fling motion if the ListView is set to a specific position
     int mListViewScrollState = OnScrollListener.SCROLL_STATE_IDLE;
@@ -218,10 +217,6 @@ public class AgendaWindowAdapter extends BaseAdapter
             AgendaListView agendaListView, boolean showEventOnStart) {
         mContext = context;
         mResources = context.getResources();
-        mSelectedItemBackgroundColor = mResources
-                .getColor(R.color.agenda_selected_background_color);
-        mSelectedItemTextColor = mResources.getColor(R.color.agenda_selected_text_color);
-        mItemRightMargin = mResources.getDimension(R.dimen.agenda_item_right_margin);
         mIsTabletConfig = Utils.getConfigBool(mContext, R.bool.tablet_config);
 
         mTimeZone = Utils.getTimeZone(context, mTZUpdater);
@@ -367,21 +362,6 @@ public class AgendaWindowAdapter extends BaseAdapter
             v = info.dayAdapter.getView(offset, convertView,
                     parent);
 
-            // Turn on the past/present separator if the view is a day header
-            // and it is the first day with events after yesterday.
-            if (info.dayAdapter.isDayHeaderView(offset)) {
-                View simpleDivider = v.findViewById(R.id.top_divider_simple);
-                View pastPresentDivider = v.findViewById(R.id.top_divider_past_present);
-                if (info.dayAdapter.isFirstDayAfterYesterday(offset)) {
-                    if (simpleDivider != null && pastPresentDivider != null) {
-                        simpleDivider.setVisibility(View.GONE);
-                        pastPresentDivider.setVisibility(View.VISIBLE);
-                    }
-                } else if (simpleDivider != null && pastPresentDivider != null) {
-                    simpleDivider.setVisibility(View.VISIBLE);
-                    pastPresentDivider.setVisibility(View.GONE);
-                }
-            }
         } else {
             // TODO
             Log.e(TAG, "BUG: getAdapterInfoByPosition returned null!!! " + position);
@@ -400,23 +380,9 @@ public class AgendaWindowAdapter extends BaseAdapter
         if (yy instanceof AgendaAdapter.ViewHolder) {
             AgendaAdapter.ViewHolder vh = (AgendaAdapter.ViewHolder) yy;
             selected = mSelectedInstanceId == vh.instanceId;
-            vh.selectedMarker.setVisibility((selected && mShowEventOnStart) ?
-                    View.VISIBLE : View.GONE);
-            if (mShowEventOnStart) {
-                GridLayout.LayoutParams lp =
-                        (GridLayout.LayoutParams)vh.textContainer.getLayoutParams();
-                if (selected) {
-                    mSelectedVH = vh;
-                    v.setBackgroundColor(mSelectedItemBackgroundColor);
-                    vh.title.setTextColor(mSelectedItemTextColor);
-                    vh.when.setTextColor(mSelectedItemTextColor);
-                    vh.where.setTextColor(mSelectedItemTextColor);
-                    lp.setMargins(0, 0, 0, 0);
-                    vh.textContainer.setLayoutParams(lp);
-                } else {
-                    lp.setMargins(0, 0, (int)mItemRightMargin, 0);
-                    vh.textContainer.setLayoutParams(lp);
-                }
+            if (mShowEventOnStart && selected) {
+                mSelectedVH = vh;
+                v.getBackground().setTint(mContext.getColor(R.color.escale_secondary_container));
             }
         }
 
@@ -849,6 +815,22 @@ public class AgendaWindowAdapter extends BaseAdapter
                 formatDateString(start)));
         mFooterView.setText(mContext.getString(R.string.show_newer_events,
                 formatDateString(end)));
+        boolean empty = mRowCount == 0;
+        if (empty) {
+            mHeaderView.setText(mContext.getString(R.string.agenda_empty) + "\n" + mHeaderView.getText());
+        }
+        setHeaderSymbol(empty ? R.drawable.sym_event_busy : 0);
+    }
+
+    /** With nothing to list, the header says why under a symbol, as every empty page does. */
+    private void setHeaderSymbol(int symbol) {
+        Drawable drawable = symbol == 0 ? null : mContext.getDrawable(symbol).mutate();
+        if (drawable != null) {
+            int size = mResources.getDimensionPixelSize(R.dimen.escale_empty_symbol);
+            drawable.setBounds(0, 0, size, size);
+            drawable.setTint(mContext.getColor(R.color.escale_on_surface_variant));
+        }
+        mHeaderView.setCompoundDrawables(null, drawable, null, null);
     }
 
     public void onResume() {
@@ -1111,6 +1093,10 @@ public class AgendaWindowAdapter extends BaseAdapter
                         ((Activity) mAgendaListView.getContext()).finish();
                     } else {
                         mHeaderView.setText(R.string.calendar_permission_not_granted);
+                        setHeaderSymbol(R.drawable.sym_lock);
+                        mHeaderView.setOnClickListener(v -> mContext.startActivity(
+                                new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                        Uri.fromParts("package", mContext.getPackageName(), null))));
                     }
                 }
                 return;

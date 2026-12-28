@@ -18,7 +18,6 @@ package com.android.calendar.agenda;
 
 import android.content.Context;
 import android.database.Cursor;
-import android.graphics.Typeface;
 import android.text.TextUtils;
 import android.text.format.DateUtils;
 import android.view.LayoutInflater;
@@ -32,10 +31,8 @@ import com.android.calendar.agenda.AgendaWindowAdapter.DayAdapterInfo;
 import com.android.calendar.calendarcommon2.Time;
 
 import java.util.ArrayList;
-import java.util.Formatter;
 import java.util.Iterator;
 import java.util.LinkedList;
-import java.util.Locale;
 
 import ws.xsoh.etar.R;
 
@@ -49,8 +46,6 @@ public class AgendaByDayAdapter extends BaseAdapter {
     private final AgendaAdapter mAgendaAdapter;
     private final LayoutInflater mInflater;
     // Note: Formatter is not thread safe. Fine for now as it is only used by the main thread.
-    private final Formatter mFormatter;
-    private final StringBuilder mStringBuilder;
     private ArrayList<RowInfo> mRowInfo;
     private int mTodayJulianDay;
     private Time mTmpTime;
@@ -68,8 +63,6 @@ public class AgendaByDayAdapter extends BaseAdapter {
         mContext = context;
         mAgendaAdapter = new AgendaAdapter(context, R.layout.agenda_item);
         mInflater = (LayoutInflater) mContext.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-        mStringBuilder = new StringBuilder(50);
-        mFormatter = new Formatter(mStringBuilder, Locale.getDefault());
         mTimeZone = Utils.getTimeZone(context, mTZUpdater);
         mTmpTime = new Time(mTimeZone);
     }
@@ -193,7 +186,6 @@ public class AgendaByDayAdapter extends BaseAdapter {
                 // views w/o calling findViewById()
                 holder = new ViewHolder();
                 agendaDayView = mInflater.inflate(R.layout.agenda_day, parent, false);
-                holder.dayView = (TextView) agendaDayView.findViewById(R.id.day);
                 holder.dateView = (TextView) agendaDayView.findViewById(R.id.date);
                 holder.julianDay = row.mDay;
                 holder.grayed = false;
@@ -210,31 +202,16 @@ public class AgendaByDayAdapter extends BaseAdapter {
                 mTmpTime = new Time(tz);
             }
 
-            // Build the text for the day of the week.
-            // Should be yesterday/today/tomorrow (if applicable) + day of the week
-
-            final Time date = mTmpTime;
-            final long millis = date.setJulianDay(row.mDay);
-            int flags = DateUtils.FORMAT_SHOW_WEEKDAY;
-            mStringBuilder.setLength(0);
-
-            String dayViewText = Utils.getDayOfWeekString(row.mDay, mTodayJulianDay, millis,
-                    mContext);
-
-            // Build text for the date
-            // Format should be month day
-
-            mStringBuilder.setLength(0);
-            flags = DateUtils.FORMAT_SHOW_DATE;
-            String dateViewText = DateUtils.formatDateRange(mContext, mFormatter, millis, millis,
-                    flags, mTimeZone).toString();
-
+            // "Today, Monday, December 28"; today is also told by its colour.
+            final long millis = mTmpTime.setJulianDay(row.mDay);
+            String dateViewText = Utils.getDayOfWeekString(row.mDay, mTodayJulianDay, millis,
+                    DateUtils.FORMAT_SHOW_WEEKDAY | DateUtils.FORMAT_SHOW_DATE, mContext);
             if (AgendaWindowAdapter.BASICLOG) {
-                dayViewText += " P:" + position;
                 dateViewText += " P:" + position;
             }
-            holder.dayView.setText(dayViewText);
             holder.dateView.setText(dateViewText);
+            holder.dateView.setTextColor(mContext.getColor(row.mDay == mTodayJulianDay
+                    ? R.color.escale_primary : R.color.escale_secondary));
 
             holder.grayed = row.mDay <= mTodayJulianDay;
             return agendaDayView;
@@ -253,13 +230,12 @@ public class AgendaByDayAdapter extends BaseAdapter {
                 title.setText(title.getText());
             }
 
-            // if event in the past or started already, un-bold the title
+            // if event in the past or started already, dim the title
             if ((!allDay && row.mEventStartTimeMilli <= System.currentTimeMillis()) ||
                     (allDay && row.mDay <= mTodayJulianDay)) {
-                title.setTypeface(Typeface.DEFAULT);
+                title.setTextColor(mContext.getColor(R.color.escale_on_surface_variant));
                 holder.grayed = true;
             } else {
-                title.setTypeface(Typeface.DEFAULT_BOLD);
                 holder.grayed = false;
             }
             holder.julianDay = row.mDay;
@@ -618,7 +594,6 @@ public class AgendaByDayAdapter extends BaseAdapter {
     }
 
     static class ViewHolder {
-        TextView dayView;
         TextView dateView;
         int julianDay;
         boolean grayed;

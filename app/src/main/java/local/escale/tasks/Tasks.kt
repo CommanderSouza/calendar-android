@@ -74,6 +74,10 @@ object Tasks {
     @JvmStatic
     fun taskId(eventId: Long) = eventId - Long.MIN_VALUE
 
+    /** The name of a task without the sign it has as an event, for lists that draw its box. */
+    @JvmStatic
+    fun title(context: Context, title: String, done: Boolean) = title.removePrefix(context.getString(if (done) R.string.task_done else R.string.task_open, ""))
+
     // ---- Tasks as rows of events ----
 
     /**

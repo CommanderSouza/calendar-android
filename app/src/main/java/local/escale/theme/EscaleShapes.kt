@@ -2,14 +2,12 @@
 package local.escale.theme
 
 import android.content.Context
-import android.content.res.ColorStateList
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Rect
+import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.InsetDrawable
-import android.graphics.drawable.RippleDrawable
-import android.util.TypedValue
 import android.view.View
 import ws.xsoh.etar.R
 
@@ -25,30 +23,24 @@ object EscaleShapes {
         paint.isAntiAlias = smooth
     }
 
-    /** The event's name, time and place: a card in the event's colour. */
-    @JvmStatic
-    fun headline(view: View, color: Int) = fill(view, color, R.dimen.escale_corner_medium)
-
     /** The small square with a calendar's colour. */
     @JvmStatic
-    fun chip(view: View, color: Int) = fill(view, color, R.dimen.escale_corner_extra_small)
-
-    private fun fill(view: View, color: Int, corner: Int) {
-        view.background = GradientDrawable().apply { setColor(color); cornerRadius = view.resources.getDimension(corner) }
+    fun chip(view: View, color: Int) {
+        view.background = GradientDrawable().apply { setColor(color); cornerRadius = view.resources.getDimension(R.dimen.escale_corner_extra_small) }
     }
 
-    /** One row of a day in the agenda, as a card of that day's group. */
+    /** The icon of a calendar: a 24 dp square of its colour, or only its outline when it is hidden. */
+    fun calendar(context: Context, color: Int, shown: Boolean): Drawable = GradientDrawable().apply {
+        fun dp(value: Int) = (value * context.resources.displayMetrics.density).toInt()
+        setSize(dp(24), dp(24))
+        cornerRadius = context.resources.getDimension(R.dimen.escale_corner_extra_small)
+        if (shown) setColor(color) else setStroke(dp(2), color)
+    }
+
+    /** One row of a day in the agenda, as a card of that day's group. A ListView has no margins, so they are part of the card. */
     @JvmStatic
     fun agendaRow(view: View, first: Boolean, last: Boolean) {
-        val res = view.resources
-        fun dp(v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), res.displayMetrics).toInt()
-        val outer = res.getDimension(R.dimen.escale_corner_medium)
-        val inner = res.getDimension(R.dimen.escale_corner_extra_small)
-        val radii = FloatArray(8) { if (if (it < 4) first else last) outer else inner }
-        fun shape(color: Int) = GradientDrawable().apply { setColor(color); cornerRadii = radii }
-        val value = TypedValue().also { view.context.theme.resolveAttribute(android.R.attr.colorControlHighlight, it, true) }
-        val ripple = if (value.resourceId != 0) view.context.getColorStateList(value.resourceId) else ColorStateList.valueOf(value.data)
-        val card = RippleDrawable(ripple, shape(view.context.getColor(R.color.escale_surface_container)), shape(-1))
-        view.background = InsetDrawable(card, dp(12), if (first) 0 else dp(1), dp(12), if (last) dp(8) else dp(1))
+        fun dp(value: Int) = EscaleCard.dp(view, value)
+        view.background = InsetDrawable(EscaleCard.drawable(view, first, last), dp(12), if (first) 0 else dp(1), dp(12), if (last) 0 else dp(1))
     }
 }

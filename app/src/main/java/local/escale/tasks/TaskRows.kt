@@ -100,7 +100,7 @@ class TaskAdapter(private val open: (Task) -> Unit, private val tick: (Task) -> 
         val context = view.root.context
         EscaleShapes.agendaRow(view.root, row.first, row.last)
         view.root.setOnClickListener { open(task) }
-        view.taskContent.updatePaddingRelative(start = ((4 + 28 * minOf(row.depth, 4)) * context.resources.displayMetrics.density).toInt())
+        view.taskContent.updatePaddingRelative(start = ((8 + 28 * minOf(row.depth, 4)) * context.resources.displayMetrics.density).toInt())
         view.taskDone.isChecked = task.done
         view.taskDone.isEnabled = task.list !in readOnly
         view.taskDone.contentDescription = context.getString(if (task.done) R.string.task_not_done else R.string.task_complete)

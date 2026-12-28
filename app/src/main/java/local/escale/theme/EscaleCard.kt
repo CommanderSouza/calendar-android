@@ -33,17 +33,21 @@ object EscaleCard {
             if (row.background !== drawn.background) row.background = drawn.background
             return
         }
-        val outer = row.resources.getDimension(R.dimen.escale_corner_medium)
-        val inner = row.resources.getDimension(R.dimen.escale_corner_extra_small)
-        val top = if (first) outer else inner
-        val bottom = if (last) outer else inner
-        fun shape(color: Int) = GradientDrawable().apply { setColor(color); cornerRadii = floatArrayOf(top, top, top, top, bottom, bottom, bottom, bottom) }
-        val card = Card(first, last, RippleDrawable(ripple(row.context), shape(row.context.getColor(R.color.escale_surface_bright)), shape(Color.WHITE)))
+        val card = Card(first, last, drawable(row, first, last))
         // A background brings its own padding, none here, which would replace the row's.
         val padding = Rect(row.paddingLeft, row.paddingTop, row.paddingRight, row.paddingBottom)
         row.background = card.background
         row.setPadding(padding.left, padding.top, padding.right, padding.bottom)
         row.setTag(R.id.escale_card, card)
+    }
+
+    fun drawable(row: View, first: Boolean, last: Boolean): RippleDrawable {
+        val outer = row.resources.getDimension(R.dimen.escale_corner_medium)
+        val inner = row.resources.getDimension(R.dimen.escale_corner_extra_small)
+        val top = if (first) outer else inner
+        val bottom = if (last) outer else inner
+        fun shape(color: Int) = GradientDrawable().apply { setColor(color); cornerRadii = floatArrayOf(top, top, top, top, bottom, bottom, bottom, bottom) }
+        return RippleDrawable(ripple(row.context), shape(row.context.getColor(R.color.escale_surface_bright)), shape(Color.WHITE))
     }
 
     private fun ripple(context: Context): ColorStateList {

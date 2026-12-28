@@ -18,6 +18,7 @@ import androidx.core.content.edit
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
+import com.android.calendar.AllInOneActivity
 import com.android.calendar.settings.GeneralPreferences
 import com.android.calendar.theme.applyTheme
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -27,6 +28,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import local.escale.theme.EscaleShapes
+import local.escale.theme.showIcons
 import ws.xsoh.etar.R
 import ws.xsoh.etar.databinding.TaskListDialogBinding
 import ws.xsoh.etar.databinding.TasksActivityBinding
@@ -54,9 +57,16 @@ class TasksActivity : AppCompatActivity() {
         binding = TasksActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setSupportActionBar(binding.toolbar)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
         supportActionBar?.setDisplayShowTitleEnabled(false)
         binding.tasksTitle.setOnClickListener { chooseList() }
+        binding.views.selectedItemId = R.id.view_tasks
+        binding.views.setOnItemSelectedListener {
+            if (it.itemId != R.id.view_tasks) {
+                startActivity(AllInOneActivity.showView(this, it.itemId))
+                finish()
+            }
+            true
+        }
         binding.tasksList.adapter = adapter
         binding.tasksNew.setOnClickListener { startActivity(TaskEditActivity.create(this, list = shown)) }
     }
@@ -110,7 +120,7 @@ class TasksActivity : AppCompatActivity() {
             if (task.done || before.isEmpty()) return@launch
             val moved = after?.takeIf { !it.done }?.due
             val message = if (moved == null) getString(R.string.task_done_message) else getString(R.string.task_moved_message, TaskText.date(this@TasksActivity, moved))
-            Snackbar.make(binding.root, message, Snackbar.LENGTH_LONG).setAnchorView(binding.tasksNew).setAction(R.string.task_undo) {
+            Snackbar.make(binding.tasksPage, message, Snackbar.LENGTH_LONG).setAnchorView(binding.tasksNew).setAction(R.string.task_undo) {
                 lifecycleScope.launch {
                     withContext(Dispatchers.IO) { store.restore(before) }
                     Tasks.changed(this@TasksActivity)
@@ -141,12 +151,13 @@ class TasksActivity : AppCompatActivity() {
     /** The colour of a list, as big as an icon. */
     private fun dot(color: Int): android.graphics.drawable.Drawable {
         val density = resources.displayMetrics.density
-        val circle = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(color or 0xFF000000.toInt()); setSize((16 * density).toInt(), (16 * density).toInt()) }
-        return android.graphics.drawable.InsetDrawable(circle, (4 * density).toInt())
+        val square = GradientDrawable().apply { setColor(color or 0xFF000000.toInt()); setSize((16 * density).toInt(), (16 * density).toInt()); cornerRadius = resources.getDimension(R.dimen.escale_corner_extra_small) }
+        return android.graphics.drawable.InsetDrawable(square, (4 * density).toInt())
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.tasks, menu)
+        showIcons(menu)
         return true
     }
 
@@ -173,11 +184,6 @@ class TasksActivity : AppCompatActivity() {
         return true
     }
 
-    override fun onSupportNavigateUp(): Boolean {
-        finish()
-        return true
-    }
-
     /** Names a list and gives it a colour; a new one without [list]. */
     private fun editList(list: TaskList?) {
         val view = TaskListDialogBinding.inflate(layoutInflater)
@@ -185,7 +191,7 @@ class TasksActivity : AppCompatActivity() {
         val size = (32 * resources.displayMetrics.density).toInt()
         val swatches = (COLORS + color).distinct().take(COLORS.size + 1).map { choice ->
             choice to ImageView(this).apply {
-                background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(choice) }
+                EscaleShapes.chip(this, choice)
                 scaleType = ImageView.ScaleType.CENTER
                 contentDescription = getString(R.string.preferences_calendar_color)
                 setColorFilter(0xFFFFFFFF.toInt())

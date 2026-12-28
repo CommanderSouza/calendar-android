@@ -139,49 +139,6 @@
     </style>
 
 
-    <!-- A date, time or zone of the event form: the shape of a content button -->
-    <style name="EscaleFieldButton" parent="Widget.Material3.Button.OutlinedButton">
-        <item name="shapeAppearance">?attr/shapeAppearanceCornerMedium</item>
-        <item name="android:textColor">@color/escale_on_surface</item>
-    </style>
-
-    <!-- The buttons of the main toolbar, narrow enough for all of them and the date -->
-    <style name="ThemeOverlay.Calendar.MainToolbar" parent="">
-        <item name="actionButtonStyle">@style/Widget.Calendar.MainToolbarButton</item>
-    </style>
-
-    <style name="Widget.Calendar.MainToolbarButton" parent="Widget.AppCompat.ActionButton">
-        <item name="android:minWidth">40dp</item>
-        <item name="android:paddingLeft">8dp</item>
-        <item name="android:paddingRight">8dp</item>
-    </style>
-
-    <!-- A row of the task form, and the icon at its start -->
-    <style name="TaskField">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginStart">12dp</item>
-        <item name="android:layout_marginEnd">24dp</item>
-        <item name="android:orientation">horizontal</item>
-        <item name="android:baselineAligned">false</item>
-    </style>
-
-    <style name="TaskFieldIcon">
-        <item name="android:layout_width">24dp</item>
-        <item name="android:layout_height">24dp</item>
-        <item name="android:layout_marginTop">14dp</item>
-        <item name="android:layout_marginEnd">12dp</item>
-        <item name="android:importantForAccessibility">no</item>
-    </style>
-
-    <!-- The small title over a group, as in Escale's settings -->
-    <style name="EscaleSectionLabel">
-        <item name="android:textAppearance">?attr/textAppearanceTitleSmall</item>
-        <item name="android:textColor">@color/escale_secondary</item>
-        <item name="android:paddingTop">16dp</item>
-        <item name="android:paddingBottom">8dp</item>
-    </style>
-
     <style name="EditEventSeparator">
         <item name="android:layout_height">1dp</item>
         <item name="android:layout_width">0dp</item>
@@ -229,30 +186,6 @@
     <style name="NotificationSecondaryText" parent="@android:style/TextAppearance.Holo">
         <item name="android:textColor">?android:attr/textColorSecondary</item>
     </style>
-
-    <style name="TextAppearance.RecurrencePickerStyle">
-        <item name="android:textSize">15sp</item>
-    </style>
-
-    <style name="RecurrenceDayOfWeekStyle">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">4dip</item>
-        <item name="android:layout_marginBottom">4dip</item>
-        <item name="android:layout_marginLeft">8dip</item>
-        <item name="android:layout_marginRight">8dip</item>
-        <item name="android:layout_weight">1</item>
-        <item name="android:textColor">@color/recurrence_bubble_text_color</item>
-        <item name="android:textAllCaps">true</item>
-        <item name="android:textSize">12sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:singleLine">true</item>
-        <item name="android:background">@drawable/recurrence_bubble_fill</item>
-        <item name="android:paddingLeft">4dp</item>
-        <item name="android:paddingRight">4dp</item>
-        <item name="android:paddingTop">4dp</item>
-        <item name="android:paddingBottom">4dp</item>
-        </style>
 
     <style name="RecipientEditTextViewBase">
         <item name="android:layout_width">match_parent</item>
@@ -305,8 +238,8 @@
         <item name="android:ellipsize">middle</item>
         <item name="android:singleLine">true</item>
         <item name="android:textAlignment">viewStart</item>
-        <item name="android:textColor">@color/colorAccent</item>
-        <item name="android:textSize">16sp</item>
+        <item name="android:textAppearance">?attr/textAppearanceTitleMedium</item>
+        <item name="android:textColor">@color/escale_on_surface</item>
     </style>
 
     <style name="ChipSubtitleStyle">
@@ -316,8 +249,8 @@
         <item name="android:ellipsize">middle</item>
         <item name="android:singleLine">true</item>
         <item name="android:textAlignment">viewStart</item>
-        <item name="android:textColor">@drawable/list_item_font_secondary</item>
-        <item name="android:textSize">14sp</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyMedium</item>
+        <item name="android:textColor">@color/escale_on_surface_variant</item>
     </style>
 
     <style name="ChipIndicatorTextStyle" parent="@style/ChipSubtitleStyle">
@@ -332,8 +265,8 @@
         <item name="android:layout_gravity">center_vertical</item>
         <item name="android:layout_weight">1</item>
         <item name="android:textAlignment">viewStart</item>
-        <item name="android:textColor">@color/chips_dropdown_permission_text</item>
-        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/escale_primary</item>
+        <item name="android:textAppearance">?attr/textAppearanceTitleMedium</item>
         <item name="android:text">@string/chips_permission_text</item>
     </style>
 

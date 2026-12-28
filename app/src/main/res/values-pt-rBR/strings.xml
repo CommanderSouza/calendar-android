@@ -10,7 +10,7 @@
     <string name="no_title_label">(Sem título)</string>
     <string name="calendar_refresh">Atualizar</string>
     <string name="show_day_view">Mostrar dia</string>
-    <string name="agenda_view">Compromissos</string>
+    <string name="agenda_view">Agenda</string>
     <string name="day_view">Dia</string>
     <string name="week_view">Semana</string>
     <string name="month_view">Mês</string>
@@ -77,6 +77,10 @@
     <string name="agenda_yesterday">Ontem, <xliff:g id="date">%1$s</xliff:g></string>
     <string name="agenda_tomorrow">Amanhã, <xliff:g id="date">%1$s</xliff:g></string>
     <string name="loading">Carregando…</string>
+    <string name="calendar_of_event">Agenda</string>
+    <string name="organizer_of_event">Organizador</string>
+    <string name="event_more_text">Mostrar mais ou menos do texto</string>
+    <string name="agenda_empty">Nenhum evento</string>
     <string name="show_older_events">Toque para ver os eventos antes de <xliff:g id="oldest_search_range">%1$s</xliff:g></string>
     <string name="show_newer_events">Toque para ver os eventos depois de <xliff:g id="newest_search_range">%1$s</xliff:g></string>
     <string name="search_title">Pesquisar minhas agendas</string>
@@ -386,6 +390,7 @@
     <string name="task_list_name">Nome</string>
     <string name="task_list_delete_message">Isso também exclui as tarefas dela.</string>
     <string name="task_none">Nenhuma tarefa</string>
+    <string name="task_edit">Editar tarefa</string>
     <string name="task_done_message">Tarefa concluída</string>
     <string name="task_moved_message">Movida para %1$s</string>
     <string name="task_deleted_message">Tarefa excluída</string>

@@ -49,8 +49,9 @@ import com.android.calendar.theme.DynamicThemeKt;
 import com.android.calendar.calendarcommon2.Time;
 
 import local.escale.tasks.Tasks;
+import local.escale.theme.EscaleCardKt;
 import ws.xsoh.etar.R;
-import ws.xsoh.etar.databinding.SimpleFrameLayoutMaterialBinding;
+import ws.xsoh.etar.databinding.SearchActivityBinding;
 
 public class SearchActivity extends AppCompatActivity implements CalendarController.EventHandler,
         SearchView.OnQueryTextListener, MenuItemCompat.OnActionExpandListener {
@@ -107,9 +108,9 @@ public class SearchActivity extends AppCompatActivity implements CalendarControl
         mShowEventDetailsWithAgenda =
             Utils.getConfigBool(this, R.bool.show_event_details_with_agenda);
 
-        SimpleFrameLayoutMaterialBinding binding = SimpleFrameLayoutMaterialBinding.inflate(getLayoutInflater());
+        SearchActivityBinding binding = SearchActivityBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        setSupportActionBar(binding.include.toolbar);
+        setSupportActionBar(binding.toolbar);
 
         setDefaultKeyMode(DEFAULT_KEYS_SEARCH_LOCAL);
 
@@ -244,6 +245,7 @@ public class SearchActivity extends AppCompatActivity implements CalendarControl
     public boolean onCreateOptionsMenu(Menu menu) {
         super.onCreateOptionsMenu(menu);
         getMenuInflater().inflate(R.menu.search_title_bar, menu);
+        EscaleCardKt.showIcons(menu);
 
         // replace the default top layer drawable of the today icon with a custom drawable
         // that shows the day of the month of today

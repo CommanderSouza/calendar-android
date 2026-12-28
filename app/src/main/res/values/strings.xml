@@ -333,6 +333,12 @@
     <!-- This is shown while the calendar events are being loading to the screen. -->
     <string name="loading">Loading\u2026</string>
     <!-- This is shown at the top of the agenda view showing the beginning of the searched range. If the user taps on this string and Calendar will find events older than what is visible and display them to the user -->
+    <!-- Under the name of the calendar that an event is in -->
+    <string name="calendar_of_event">Calendar</string>
+    <!-- Under the name of who made an event -->
+    <string name="organizer_of_event">Organizer</string>
+    <string name="event_more_text">Show more or less of the text</string>
+    <string name="agenda_empty">No events</string>
     <string name="show_older_events">Touch to view events before <xliff:g id="oldest_search_range">%1$s</xliff:g></string>
     <!-- This is shown at the bottom of the agenda view showing the end of the searched range. If the user taps on this string and Calendar will find events later/newer than what is visible and display them to the user -->
     <string name="show_newer_events">Touch to view events after <xliff:g id="newest_search_range">%1$s</xliff:g></string>
@@ -912,6 +918,7 @@
     <string name="task_list_name">Name</string>
     <string name="task_list_delete_message">This also deletes its tasks.</string>
     <string name="task_none">No tasks</string>
+    <string name="task_edit">Edit task</string>
     <string name="task_done_message">Task completed</string>
     <string name="task_moved_message">Moved to %1$s</string>
     <string name="task_deleted_message">Task deleted</string>

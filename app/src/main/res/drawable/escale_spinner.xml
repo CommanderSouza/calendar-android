@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- A tonal button that opens a list -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/colorControlHighlight">
+    <item>
+        <layer-list>
+            <item>
+                <shape>
+                    <corners android:radius="@dimen/escale_corner_medium" />
+                    <solid android:color="@color/escale_secondary_container" />
+                </shape>
+            </item>
+            <item
+                android:width="24dp"
+                android:height="24dp"
+                android:drawable="@drawable/escale_spinner_arrow"
+                android:end="8dp"
+                android:gravity="end|center_vertical" />
+        </layer-list>
+    </item>
+</ripple>

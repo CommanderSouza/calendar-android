@@ -4,14 +4,17 @@
     <item
         android:id="@+id/tasks_show_done"
         android:checkable="true"
+        android:icon="@drawable/sym_task_alt"
         android:title="@string/preferences_tasks_completed_title"
         app:showAsAction="never" />
     <item
         android:id="@+id/tasks_list_edit"
+        android:icon="@drawable/sym_edit"
         android:title="@string/task_list_edit"
         app:showAsAction="never" />
     <item
         android:id="@+id/tasks_list_delete"
+        android:icon="@drawable/sym_delete"
         android:title="@string/task_list_delete"
         app:showAsAction="never" />
 </menu>
