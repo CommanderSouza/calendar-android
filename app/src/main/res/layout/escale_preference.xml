@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A row of the settings. Its background is the card, see EscaleGroups -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/EscaleRow">
+
+    <FrameLayout
+        android:id="@+id/icon_frame"
+        android:layout_width="48dp"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@android:id/icon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="4dp"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+
+    <LinearLayout
+        style="@style/EscaleRowText"
+        android:paddingVertical="12dp">
+
+        <TextView
+            android:id="@android:id/title"
+            style="@style/EscaleRowTitle" />
+
+        <TextView
+            android:id="@android:id/summary"
+            style="@style/EscaleRowSummary" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@android:id/widget_frame"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical|end"
+        android:orientation="vertical"
+        android:paddingStart="16dp" />
+</LinearLayout>

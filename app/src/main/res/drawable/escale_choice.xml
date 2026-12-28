@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/colorControlHighlight">
+    <item>
+        <shape>
+            <corners
+                android:bottomLeftRadius="@dimen/escale_corner_small"
+                android:bottomRightRadius="@dimen/escale_corner_small"
+                android:topLeftRadius="@dimen/escale_corner_small"
+                android:topRightRadius="@dimen/escale_corner_small" />
+            <solid android:color="@color/escale_choice_fill" />
+        </shape>
+    </item>
+</ripple>

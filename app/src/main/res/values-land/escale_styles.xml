@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A phone on its side has little height: only the symbols -->
+    <style name="EscaleNavigation" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@color/escale_surface_container</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="elevation">0dp</item>
+        <item name="itemActiveIndicatorStyle">@style/EscaleNavigation.Indicator</item>
+        <item name="itemIconTint">@color/escale_navigation</item>
+        <item name="itemPaddingTop">8dp</item>
+        <item name="itemPaddingBottom">8dp</item>
+        <item name="labelVisibilityMode">unlabeled</item>
+    </style>
+</resources>

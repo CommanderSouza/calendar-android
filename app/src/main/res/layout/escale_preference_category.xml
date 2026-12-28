@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The title over a group of settings, 12 dp from the screen's edges by EscaleGroups -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/title"
+    style="@style/EscaleSectionTitle"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp" />

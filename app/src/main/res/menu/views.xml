@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The bottom navigation of the main screen and the Tasks page -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/view_agenda"
+        android:icon="@drawable/sym_view_agenda"
+        android:title="@string/agenda_view" />
+    <item
+        android:id="@+id/view_day"
+        android:icon="@drawable/sym_calendar_view_day"
+        android:title="@string/day_view" />
+    <item
+        android:id="@+id/view_week"
+        android:icon="@drawable/sym_calendar_view_week"
+        android:title="@string/week_view" />
+    <item
+        android:id="@+id/view_month"
+        android:icon="@drawable/sym_calendar_view_month"
+        android:title="@string/month_view" />
+    <item
+        android:id="@+id/view_tasks"
+        android:icon="@drawable/sym_task_alt"
+        android:title="@string/preferences_tasks_category" />
+</menu>

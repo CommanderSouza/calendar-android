@@ -36,18 +36,18 @@
         <item name="colorSurfaceContainerHigh">@color/escale_surface_container_high</item>
         <item name="colorSurfaceContainerHighest">@color/escale_surface_container_highest</item>
         <item name="colorSurfaceVariant">@color/escale_surface_variant</item>
-        <item name="android:colorBackground">@color/escale_background</item>
+        <item name="android:colorBackground">@color/escale_surface_container</item>
         <item name="colorOnBackground">@color/escale_on_background</item>
-        <item name="colorPrimaryDark">@color/escale_surface</item>
+        <item name="colorPrimaryDark">@color/escale_surface_container</item>
         <item name="colorAccent">@color/escale_primary</item>
-        <item name="android:statusBarColor">@color/escale_surface</item>
+        <item name="android:statusBarColor">@color/escale_surface_container</item>
         <item name="android:navigationBarColor">@color/escale_surface_container</item>
         <item name="shapeCornerSizeExtraSmall">@dimen/escale_corner_extra_small</item>
         <item name="shapeCornerSizeSmall">@dimen/escale_corner_small</item>
         <item name="shapeCornerSizeMedium">@dimen/escale_corner_medium</item>
         <item name="shapeCornerSizeLarge">@dimen/escale_corner_large</item>
         <item name="shapeCornerSizeExtraLarge">@dimen/escale_corner_extra_large</item>
-        <item name="android:windowBackground">@color/escale_background</item>
+        <item name="android:windowBackground">@color/escale_surface_container</item>
         <item name="android:forceDarkAllowed">false</item>
         <item name="autoCompleteTextViewStyle">@style/actionbar_cursor</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.Calendar.Alert</item>
@@ -66,10 +66,33 @@
 
     <!-- Settings with Material 3 switches -->
     <style name="ThemeOverlay.Calendar.Preference" parent="PreferenceThemeOverlay">
+        <!-- The icons of the rows -->
+        <item name="colorControlNormal">@color/escale_primary</item>
+        <item name="preferenceCategoryStyle">@style/Preference.Calendar.Category</item>
+        <item name="preferenceStyle">@style/Preference.Calendar</item>
+        <item name="dialogPreferenceStyle">@style/Preference.Calendar.Dialog</item>
+        <item name="editTextPreferenceStyle">@style/Preference.Calendar.EditText</item>
         <item name="switchPreferenceCompatStyle">@style/Preference.Calendar.Switch</item>
     </style>
 
+    <style name="Preference.Calendar" parent="Preference.Material">
+        <item name="android:layout">@layout/escale_preference</item>
+    </style>
+
+    <style name="Preference.Calendar.Category" parent="Preference.Category.Material">
+        <item name="android:layout">@layout/escale_preference_category</item>
+    </style>
+
+    <style name="Preference.Calendar.Dialog" parent="Preference.DialogPreference.Material">
+        <item name="android:layout">@layout/escale_preference</item>
+    </style>
+
+    <style name="Preference.Calendar.EditText" parent="Preference.DialogPreference.EditTextPreference.Material">
+        <item name="android:layout">@layout/escale_preference</item>
+    </style>
+
     <style name="Preference.Calendar.Switch" parent="Preference.SwitchPreferenceCompat.Material">
+        <item name="android:layout">@layout/escale_preference</item>
         <item name="android:widgetLayout">@layout/escale_preference_switch</item>
     </style>
 
@@ -111,11 +134,11 @@
         <item name="colorSurfaceContainerHigh">@color/escale_surface_container_high</item>
         <item name="colorSurfaceContainerHighest">@color/escale_surface_container_highest</item>
         <item name="colorSurfaceVariant">@color/escale_surface_variant</item>
-        <item name="android:colorBackground">@color/escale_background</item>
+        <item name="android:colorBackground">@color/escale_surface_container</item>
         <item name="colorOnBackground">@color/escale_on_background</item>
-        <item name="colorPrimaryDark">@color/escale_surface</item>
+        <item name="colorPrimaryDark">@color/escale_surface_container</item>
         <item name="colorAccent">@color/escale_primary</item>
-        <item name="android:statusBarColor">@color/escale_surface</item>
+        <item name="android:statusBarColor">@color/escale_surface_container</item>
         <item name="android:navigationBarColor">@color/escale_surface_container</item>
         <item name="shapeCornerSizeExtraSmall">@dimen/escale_corner_extra_small</item>
         <item name="shapeCornerSizeSmall">@dimen/escale_corner_small</item>

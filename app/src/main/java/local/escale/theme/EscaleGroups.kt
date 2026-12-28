@@ -1,12 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package local.escale.theme
 
-import android.content.Context
-import android.graphics.Canvas
-import android.graphics.Paint
-import android.graphics.Path
+import android.annotation.SuppressLint
 import android.graphics.Rect
-import android.graphics.RectF
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
@@ -18,63 +14,64 @@ import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroupAdapter
 import androidx.recyclerview.widget.RecyclerView
-import ws.xsoh.etar.R
 
 /**
- * Draws a preference list as Escale's settings: the rows of each category become one group of
- * cards (`medium` corners at its ends, `extraSmall` between rows, 2 dp apart, 12 dp from the
- * screen's edges) and the divider lines go. Upstream's preference screens stay as they are.
+ * Draws a list as Escale's settings: the rows between two titles become one group of cards
+ * ([EscaleCard]), 12 dp from the screen's edges. [isRow] tells rows from titles by their position.
  */
-class EscaleGroups(context: Context) : RecyclerView.ItemDecoration() {
-    private val density = context.resources.displayMetrics.density
-    private val outer = context.resources.getDimension(R.dimen.escale_corner_medium)
-    private val inner = context.resources.getDimension(R.dimen.escale_corner_extra_small)
-    private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = context.getColor(R.color.escale_surface_container) }
-    private val path = Path()
-    private val rect = RectF()
-
-    private fun card(parent: RecyclerView, position: Int): Boolean {
-        val adapter = parent.adapter as? PreferenceGroupAdapter ?: return false
-        if (position !in 0 until adapter.itemCount) return false
-        return adapter.getItem(position).let { it != null && it !is PreferenceCategory }
-    }
+class EscaleGroups(private val isRow: (Int) -> Boolean) : RecyclerView.ItemDecoration() {
+    private fun card(list: RecyclerView, position: Int) = position in 0 until (list.adapter?.itemCount ?: 0) && isRow(position)
 
     override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
         val position = parent.getChildAdapterPosition(view)
+        val side = EscaleCard.dp(view, 12)
+        outRect.set(side, 0, side, 0)
         if (position == RecyclerView.NO_POSITION || !card(parent, position)) return
-        val side = (12 * density).toInt()
-        outRect.set(side, if (card(parent, position - 1)) (2 * density).toInt() else 0, side, if (card(parent, position + 1)) 0 else (8 * density).toInt())
-    }
-
-    override fun onDraw(canvas: Canvas, parent: RecyclerView, state: RecyclerView.State) {
-        for (i in 0 until parent.childCount) {
-            val child = parent.getChildAt(i)
-            val position = parent.getChildAdapterPosition(child)
-            if (position == RecyclerView.NO_POSITION || !card(parent, position)) continue
-            val top = if (card(parent, position - 1)) inner else outer
-            val bottom = if (card(parent, position + 1)) inner else outer
-            rect.set(child.left + child.translationX, child.top + child.translationY, child.right + child.translationX, child.bottom + child.translationY)
-            path.reset()
-            path.addRoundRect(rect, floatArrayOf(top, top, top, top, bottom, bottom, bottom, bottom), Path.Direction.CW)
-            canvas.drawPath(path, paint)
-        }
+        val first = !card(parent, position - 1)
+        val last = !card(parent, position + 1)
+        if (!first) outRect.top = EscaleCard.dp(view, 2) else if (position == 0) outRect.top = EscaleCard.dp(view, 8)
+        if (last) outRect.bottom = EscaleCard.dp(view, 8)
+        EscaleCard.shape(view, first, last)
     }
 
     companion object {
+        /** Groups the rows of [list], whose adapter must be set. */
+        fun attach(list: RecyclerView, isRow: (Int) -> Boolean) {
+            list.addItemDecoration(EscaleGroups(isRow))
+            // A row's corners depend on its neighbours, which a change does not measure again.
+            list.adapter?.registerAdapterDataObserver(object : RecyclerView.AdapterDataObserver() {
+                override fun onChanged() { list.post { list.invalidateItemDecorations() } }
+                override fun onItemRangeInserted(positionStart: Int, itemCount: Int) = onChanged()
+                override fun onItemRangeRemoved(positionStart: Int, itemCount: Int) = onChanged()
+                override fun onItemRangeMoved(fromPosition: Int, toPosition: Int, itemCount: Int) = onChanged()
+            })
+        }
+
         private fun all(group: PreferenceGroup): List<Preference> =
             (0 until group.preferenceCount).flatMap { val p = group.getPreference(it); listOf(p) + if (p is PreferenceGroup) all(p) else emptyList() }
 
-        /** Gives every preference screen of [activity] Escale's groups. */
+        /** Gives every preference screen of [activity] Escale's groups. Upstream's screens stay as they are. */
         fun follow(activity: FragmentActivity) {
             activity.supportFragmentManager.registerFragmentLifecycleCallbacks(object : FragmentManager.FragmentLifecycleCallbacks() {
                 override fun onFragmentViewCreated(fm: FragmentManager, f: Fragment, v: View, savedInstanceState: Bundle?) {
-                    if (f !is PreferenceFragmentCompat) return
-                    f.setDivider(null)
-                    // Without icons the rows start at the card's edge, as Escale's do.
-                    f.preferenceScreen?.let { screen -> if (all(screen).none { it.icon != null }) all(screen).forEach { it.isIconSpaceReserved = false } }
-                    f.listView.addItemDecoration(EscaleGroups(activity))
+                    if (f is PreferenceFragmentCompat) group(f)
                 }
             }, true)
+        }
+
+        @SuppressLint("RestrictedApi") // Only the adapter tells a row from a title.
+        private fun group(fragment: PreferenceFragmentCompat) {
+            fragment.setDivider(null)
+            // Without icons the rows start at the card's edge, as Escale's do.
+            fragment.preferenceScreen?.let { screen ->
+                val preferences = all(screen)
+                val icons = preferences.any { it !is PreferenceCategory && it.icon != null }
+                preferences.forEach { it.isIconSpaceReserved = icons && it !is PreferenceCategory }
+            }
+            val list = fragment.listView
+            list.clipToPadding = false
+            list.setPadding(0, 0, 0, EscaleCard.dp(list, 12))
+            attach(list) { position -> (list.adapter as? PreferenceGroupAdapter)?.getItem(position).let { it != null && it !is PreferenceCategory } }
         }
     }
 }
