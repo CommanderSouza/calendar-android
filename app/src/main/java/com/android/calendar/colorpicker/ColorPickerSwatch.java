@@ -17,11 +17,15 @@
 package com.android.calendar.colorpicker;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
+
+import com.android.calendar.Utils;
 
 import ws.xsoh.etar.R;
 
@@ -67,6 +71,8 @@ public class ColorPickerSwatch extends FrameLayout implements View.OnClickListen
 
     private void setChecked(boolean checked) {
         if (checked) {
+            mCheckmarkImage.setImageTintList(ColorStateList.valueOf(
+                    Utils.getAdaptiveTextColor(getContext(), Color.WHITE, mColor)));
             mCheckmarkImage.setVisibility(View.VISIBLE);
         } else {
             mCheckmarkImage.setVisibility(View.GONE);

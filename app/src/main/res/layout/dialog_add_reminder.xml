@@ -1,42 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<RadioGroup xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/reminder_time_radiogroup"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:paddingStart="24dp"
-    android:paddingTop="16dp"
-    android:paddingEnd="24dp"
-    android:paddingBottom="8dp">
+    android:paddingHorizontal="16dp"
+    android:paddingTop="8dp">
 
-    <RadioGroup
-        android:id="@+id/reminder_time_radiogroup"
+    <RadioButton
+        android:id="@+id/time_5_min"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:minHeight="48dp" />
 
-        <RadioButton
-            android:id="@+id/time_5_min"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+    <RadioButton
+        android:id="@+id/time_10_min"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:checked="true" />
 
-        <RadioButton
-            android:id="@+id/time_10_min"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:checked="true" />
+    <RadioButton
+        android:id="@+id/time_30_min"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp" />
 
-        <RadioButton
-            android:id="@+id/time_30_min"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
-
-        <RadioButton
-            android:id="@+id/time_custom"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/custom_reminder_label" />
-
-    </RadioGroup>
-
-</LinearLayout>
+    <RadioButton
+        android:id="@+id/time_custom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:text="@string/custom_reminder_label" />
+</RadioGroup>

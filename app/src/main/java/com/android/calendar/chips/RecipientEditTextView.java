@@ -898,7 +898,7 @@ public class RecipientEditTextView extends AppCompatMultiAutoCompleteTextView im
             // Draw the default chip background
             mWorkPaint.reset();
             mWorkPaint.setColor(backgroundColor);
-            final float radius = height / 2;
+            final float radius = getResources().getDimension(R.dimen.escale_corner_small);
             canvas.drawRoundRect(new RectF(0, 0, width, height), radius, radius,
                     mWorkPaint);
         }

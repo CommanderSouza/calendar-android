@@ -26,6 +26,8 @@ import android.view.WindowManager;
 
 import androidx.fragment.app.DialogFragment;
 
+import ws.xsoh.etar.R;
+
 public class TimeZonePickerDialog extends DialogFragment implements
         TimeZonePickerView.OnTimeZoneSetListener {
     public static final String TAG = TimeZonePickerDialog.class.getSimpleName();
@@ -96,6 +98,7 @@ public class TimeZonePickerDialog extends DialogFragment implements
     public Dialog onCreateDialog(Bundle savedInstanceState) {
         Dialog dialog = super.onCreateDialog(savedInstanceState);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.getWindow().setBackgroundDrawableResource(R.drawable.escale_dialog);
         dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         return dialog;
     }

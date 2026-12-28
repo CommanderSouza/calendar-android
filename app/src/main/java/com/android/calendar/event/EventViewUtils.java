@@ -25,15 +25,12 @@ import android.view.View;
 import android.widget.AdapterView.OnItemSelectedListener;
 import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
-import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
 import android.widget.TextView;
 
-import androidx.constraintlayout.widget.ConstraintLayout;
-import androidx.constraintlayout.widget.ConstraintSet;
 
 import com.android.calendar.CalendarEventModel.ReminderEntry;
 
@@ -179,12 +176,12 @@ public class EventViewUtils {
     }
 
     public static ArrayList<ReminderEntry> reminderItemsToReminders(
-            ArrayList<ConstraintLayout> reminderItems, ArrayList<Integer> reminderMinuteValues,
+            ArrayList<LinearLayout> reminderItems, ArrayList<Integer> reminderMinuteValues,
             ArrayList<Integer> reminderMethodValues) {
         int len = reminderItems.size();
         ArrayList<ReminderEntry> reminders = new ArrayList<ReminderEntry>(len);
         for (int index = 0; index < len; index++) {
-            ConstraintLayout layout = reminderItems.get(index);
+            LinearLayout layout = reminderItems.get(index);
             Object tag = layout.getTag();
             if (tag instanceof ReminderEntry) {
                 reminders.add((ReminderEntry) tag);
@@ -252,18 +249,14 @@ public class EventViewUtils {
         }
     }
 
-    public static void setReminderSpinnerLabels(Activity activity, Spinner spinner,
-            ArrayList<String> labels) {
-        Resources res = activity.getResources();
-        spinner.setPrompt(res.getString(R.string.reminders_label));
-        int resource = android.R.layout.simple_spinner_item;
-        ArrayAdapter<String> adapter = new ArrayAdapter<String>(activity, resource, labels);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinner.setAdapter(adapter);
+    /** Takes the reminders out of their group, whose last row adds one more. */
+    public static void clearReminders(View view) {
+        LinearLayout parent = view.findViewById(R.id.reminder_items_container);
+        parent.removeViews(0, parent.getChildCount() - 1);
     }
 
     public static boolean addReminder(Activity activity, View view, View.OnClickListener listener,
-            ArrayList<ConstraintLayout> items, ArrayList<Integer> minuteValues,
+            ArrayList<LinearLayout> items, ArrayList<Integer> minuteValues,
             ArrayList<String> minuteLabels, ArrayList<Integer> methodValues,
             ArrayList<String> methodLabels, ReminderEntry newReminder, int maxReminders,
             OnItemSelectedListener onItemSelected) {
@@ -278,13 +271,12 @@ public class EventViewUtils {
             return false;
         }
 
-        parent.setVisibility(View.VISIBLE);
-
-        ConstraintLayout reminderItem = (ConstraintLayout) inflater.inflate(R.layout.edit_reminder_item, parent, false);
+        LinearLayout reminderItem = (LinearLayout) inflater.inflate(R.layout.edit_reminder_item, parent, false);
         reminderItem.setTag(newReminder);
-        parent.addView(reminderItem);
+        // The last row of the group adds one more.
+        parent.addView(reminderItem, parent.getChildCount() - 1);
 
-        ImageButton reminderRemoveButton = reminderItem.findViewById(R.id.reminder_remove);
+        View reminderRemoveButton = reminderItem.findViewById(R.id.reminder_remove);
         if (reminderRemoveButton != null) {
             reminderRemoveButton.setOnClickListener(listener);
         }
@@ -310,7 +302,7 @@ public class EventViewUtils {
     }
 
     public static void showAddReminderDialog(final Activity activity, final View view,
-            final View.OnClickListener removeListener, final ArrayList<ConstraintLayout> items,
+            final View.OnClickListener removeListener, final ArrayList<LinearLayout> items,
             final ArrayList<Integer> minuteValues, final ArrayList<String> minuteLabels,
             final ArrayList<Integer> methodValues, final ArrayList<String> methodLabels,
             final int maxReminders, final OnItemSelectedListener onItemSelected) {
@@ -383,7 +375,7 @@ public class EventViewUtils {
     }
 
     public static void showCustomReminderDialog(final Activity activity, final View view,
-            final View.OnClickListener removeListener, final ArrayList<ConstraintLayout> items,
+            final View.OnClickListener removeListener, final ArrayList<LinearLayout> items,
             final ArrayList<Integer> minuteValues, final ArrayList<String> minuteLabels,
             final ArrayList<Integer> methodValues, final ArrayList<String> methodLabels,
             final int maxReminders, final OnItemSelectedListener onItemSelected) {
@@ -407,6 +399,7 @@ public class EventViewUtils {
         if (methodValues != null && methodLabels != null) {
             for (int i = 0; i < methodValues.size(); i++) {
                 RadioButton rb = new RadioButton(activity);
+                rb.setMinHeight((int) (48 * activity.getResources().getDisplayMetrics().density));
                 rb.setId(View.generateViewId());
                 rb.setText(methodLabels.get(i));
                 rb.setTag(methodValues.get(i));
@@ -476,7 +469,7 @@ public class EventViewUtils {
      * Enables/disables the 'add reminder' button depending on the current number of
      * reminders.
      */
-    public static void updateAddReminderButton(View view, ArrayList<ConstraintLayout> reminders,
+    public static void updateAddReminderButton(View view, ArrayList<LinearLayout> reminders,
             int maxReminders) {
         View reminderAddButton = view.findViewById(R.id.reminder_add);
         if (reminderAddButton != null) {
@@ -486,27 +479,6 @@ public class EventViewUtils {
             } else {
                 reminderAddButton.setEnabled(true);
                 reminderAddButton.setVisibility(View.VISIBLE);
-
-                View parentView = (View) reminderAddButton.getParent();
-                if (parentView instanceof ConstraintLayout) {
-                    ConstraintLayout constraintLayout = (ConstraintLayout) parentView;
-                    ConstraintSet constraintSet = new ConstraintSet();
-                    constraintSet.clone(constraintLayout);
-
-                    if (reminders.isEmpty()) {
-                        constraintSet.connect(R.id.reminder_add, ConstraintSet.TOP,
-                                R.id.reminder_icon, ConstraintSet.TOP, 0);
-                        constraintSet.connect(R.id.reminder_add, ConstraintSet.BOTTOM,
-                                R.id.reminder_icon, ConstraintSet.BOTTOM, 0);
-                    } else {
-                        constraintSet.connect(R.id.reminder_add, ConstraintSet.TOP,
-                                R.id.reminder_items_container, ConstraintSet.BOTTOM,
-                                (int) (12 * view.getResources().getDisplayMetrics().density));
-                        constraintSet.clear(R.id.reminder_add, ConstraintSet.BOTTOM);
-                    }
-
-                    constraintSet.applyTo(constraintLayout);
-                }
             }
         }
     }

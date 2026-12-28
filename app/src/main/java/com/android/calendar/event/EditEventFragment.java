@@ -149,7 +149,6 @@ public class EditEventFragment extends Fragment implements EventHandler, OnColor
             onActionBarItemSelected(v.getId());
         }
     };
-    private boolean mUseCustomActionBar;
     private View.OnClickListener mOnColorPickerClicked = new View.OnClickListener() {
 
         @Override
@@ -315,19 +314,13 @@ public class EditEventFragment extends Fragment implements EventHandler, OnColor
         mInputMethodManager = (InputMethodManager)
                 activity.getSystemService(Context.INPUT_METHOD_SERVICE);
 
-        mUseCustomActionBar = !Utils.getConfigBool(mActivity, R.bool.multiple_pane_config);
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
 //        mActivity.requestWindowFeature(Window.FEATURE_INDETERMINATE_PROGRESS);
-        View view;
-        if (mIsReadOnly) {
-            view = inflater.inflate(R.layout.edit_event_single_column, null);
-        } else {
-            view = inflater.inflate(R.layout.edit_event, null);
-        }
+        View view = inflater.inflate(R.layout.edit_event, null);
         mView = new EditEventView(mActivity, view, mOnDone);
 
         if (!Utils.isCalendarPermissionGranted(mActivity, true)) {
@@ -337,27 +330,7 @@ public class EditEventFragment extends Fragment implements EventHandler, OnColor
             startQuery();
         }
 
-        if (mUseCustomActionBar) {
-            View actionBarButtons = inflater.inflate(R.layout.edit_event_custom_actionbar,
-                    new LinearLayout(mActivity), false);
-            View cancelActionView = actionBarButtons.findViewById(R.id.action_cancel);
-            cancelActionView.setOnClickListener(mActionBarListener);
-            View doneActionView = actionBarButtons.findViewById(R.id.action_done);
-            doneActionView.setOnClickListener(mActionBarListener);
-            ActionBar.LayoutParams layout = new ActionBar.LayoutParams(ActionBar.LayoutParams.MATCH_PARENT, ActionBar.LayoutParams.MATCH_PARENT);
-            mActivity.getSupportActionBar().setCustomView(actionBarButtons, layout);
-        }
-
         return view;
-    }
-
-    @Override
-    public void onDestroyView() {
-        super.onDestroyView();
-
-        if (mUseCustomActionBar) {
-            mActivity.getSupportActionBar().setCustomView(null);
-        }
     }
 
     @Override
@@ -399,9 +372,7 @@ public class EditEventFragment extends Fragment implements EventHandler, OnColor
     public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
         super.onCreateOptionsMenu(menu, inflater);
 
-        if (!mUseCustomActionBar) {
-            inflater.inflate(R.menu.edit_event_title_bar, menu);
-        }
+        inflater.inflate(R.menu.edit_event_title_bar, menu);
     }
 
     @Override
@@ -439,9 +410,6 @@ public class EditEventFragment extends Fragment implements EventHandler, OnColor
                 mOnDone.setDoneCode(Utils.DONE_REVERT);
                 mOnDone.run();
             }
-        } else if (itemId == R.id.action_cancel) {
-            mOnDone.setDoneCode(Utils.DONE_REVERT);
-            mOnDone.run();
         }
         return true;
     }

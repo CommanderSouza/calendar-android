@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- What an event is, a card for each kind: on its own page and in a dialog -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ProgressBar
+        android:id="@+id/event_info_loading_msg"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:contentDescription="@string/loading"
+        android:indeterminate="true" />
+
+    <TextView
+        android:id="@+id/event_info_error_msg"
+        style="@style/EscaleEmpty"
+        android:text="@string/event_not_found"
+        app:drawableTopCompat="@drawable/escale_empty_events" />
+
+    <ScrollView
+        android:id="@+id/event_info_scroll_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="8dp">
+
+            <local.escale.theme.EscaleGroup style="@style/EscaleGroup">
+
+                <LinearLayout style="@style/EscaleRow">
+
+                    <View
+                        android:id="@+id/event_color"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginEnd="20dp" />
+
+                    <LinearLayout style="@style/EscaleRowText">
+
+                        <TextView
+                            android:id="@+id/title"
+                            style="@style/EscaleRowTitle"
+                            android:autoLink="all"
+                            android:textAppearance="?attr/textAppearanceTitleLarge"
+                            android:textIsSelectable="true" />
+
+                        <TextView
+                            android:id="@+id/event_status"
+                            style="@style/EscaleRowSummary"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/event_info_buttons_container"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <ImageButton
+                            android:id="@+id/change_color"
+                            style="@style/EscaleRowIconButton"
+                            android:contentDescription="@string/choose_event_color_label"
+                            android:enabled="false"
+                            android:src="@drawable/sym_palette"
+                            android:visibility="gone" />
+
+                        <ImageButton
+                            android:id="@+id/edit"
+                            style="@style/EscaleRowIconButton"
+                            android:contentDescription="@string/edit_label"
+                            android:enabled="false"
+                            android:src="@drawable/sym_edit"
+                            android:visibility="gone" />
+
+                        <ImageButton
+                            android:id="@+id/delete"
+                            style="@style/EscaleRowIconButton"
+                            android:contentDescription="@string/delete_label"
+                            android:enabled="false"
+                            android:src="@drawable/sym_delete"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout style="@style/EscaleRow">
+
+                    <ImageView
+                        style="@style/EscaleRowIcon"
+                        app:srcCompat="@drawable/sym_schedule" />
+
+                    <LinearLayout style="@style/EscaleRowText">
+
+                        <TextView
+                            android:id="@+id/when_datetime"
+                            style="@style/EscaleRowTitle"
+                            android:textIsSelectable="true" />
+
+                        <TextView
+                            android:id="@+id/when_repeat"
+                            style="@style/EscaleRowSummary" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/where_row"
+                    style="@style/EscaleRow">
+
+                    <ImageView
+                        style="@style/EscaleRowIcon"
+                        app:srcCompat="@drawable/sym_location_on" />
+
+                    <LinearLayout style="@style/EscaleRowText">
+
+                        <TextView
+                            android:id="@+id/where"
+                            style="@style/EscaleRowTitle"
+                            android:textIsSelectable="true" />
+                    </LinearLayout>
+                </LinearLayout>
+            </local.escale.theme.EscaleGroup>
+
+            <LinearLayout
+                android:id="@+id/response_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/response_label"
+                    style="@style/EscaleSectionTitle"
+                    android:text="@string/view_event_response_label" />
+
+                <local.escale.theme.EscaleGroup style="@style/EscaleGroup">
+
+                    <LinearLayout style="@style/EscaleFormRow">
+
+                        <RadioGroup
+                            android:id="@+id/response_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <RadioButton
+                                android:id="@+id/response_yes"
+                                style="@style/EscaleChoice.First"
+                                android:text="@string/response_yes" />
+
+                            <RadioButton
+                                android:id="@+id/response_maybe"
+                                style="@style/EscaleChoice"
+                                android:text="@string/response_maybe" />
+
+                            <RadioButton
+                                android:id="@+id/response_no"
+                                style="@style/EscaleChoice.Last"
+                                android:text="@string/response_no" />
+                        </RadioGroup>
+                    </LinearLayout>
+                </local.escale.theme.EscaleGroup>
+            </LinearLayout>
+
+            <local.escale.theme.EscaleGroup style="@style/EscaleGroup">
+
+                <include
+                    android:id="@+id/description"
+                    layout="@layout/expandable_textview" />
+
+                <include
+                    android:id="@+id/url"
+                    layout="@layout/expandable_textview" />
+            </local.escale.theme.EscaleGroup>
+
+            <com.android.calendar.event.AttendeesView
+                android:id="@+id/long_attendee_list"
+                style="@style/EscaleGroup"
+                android:orientation="vertical"
+                android:visibility="gone" />
+
+            <local.escale.theme.EscaleGroup style="@style/EscaleGroup">
+
+                <TextView
+                    android:id="@+id/email_attendees_button"
+                    style="@style/EscaleRowButton"
+                    android:text="@string/email_guests_label"
+                    android:visibility="gone"
+                    app:drawableStartCompat="@drawable/sym_mail" />
+
+                <TextView
+                    android:id="@+id/launch_custom_app_button"
+                    style="@style/EscaleRowButton"
+                    android:visibility="gone" />
+            </local.escale.theme.EscaleGroup>
+
+            <TextView
+                style="@style/EscaleSectionTitle"
+                android:text="@string/event_info_reminders_label" />
+
+            <local.escale.theme.EscaleGroup
+                android:id="@+id/reminder_items_container"
+                style="@style/EscaleGroup">
+
+                <TextView
+                    android:id="@+id/reminder_add"
+                    style="@style/EscaleRowButton"
+                    android:contentDescription="@string/accessibility_add_reminder"
+                    android:text="@string/reminders_label"
+                    app:drawableStartCompat="@drawable/sym_add" />
+            </local.escale.theme.EscaleGroup>
+
+            <local.escale.theme.EscaleGroup style="@style/EscaleGroup">
+
+                <LinearLayout
+                    android:id="@+id/calendar_container"
+                    android:visibility="gone"
+                    style="@style/EscaleRow">
+
+                    <ImageView
+                        style="@style/EscaleRowIcon"
+                        app:srcCompat="@drawable/sym_calendar_month" />
+
+                    <LinearLayout style="@style/EscaleRowText">
+
+                        <TextView
+                            android:id="@+id/calendar_name"
+                            style="@style/EscaleRowTitle"
+                            android:textIsSelectable="true" />
+
+                        <TextView
+                            android:id="@+id/calendar_label"
+                            style="@style/EscaleRowSummary"
+                            android:text="@string/calendar_of_event" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/organizer_container"
+                    android:visibility="gone"
+                    style="@style/EscaleRow">
+
+                    <ImageView
+                        style="@style/EscaleRowIcon"
+                        app:srcCompat="@drawable/sym_account_circle" />
+
+                    <LinearLayout style="@style/EscaleRowText">
+
+                        <TextView
+                            android:id="@+id/organizer"
+                            style="@style/EscaleRowTitle"
+                            android:textIsSelectable="true" />
+
+                        <TextView
+                            android:id="@+id/organizer_label"
+                            style="@style/EscaleRowSummary"
+                            android:text="@string/organizer_of_event" />
+                    </LinearLayout>
+                </LinearLayout>
+            </local.escale.theme.EscaleGroup>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

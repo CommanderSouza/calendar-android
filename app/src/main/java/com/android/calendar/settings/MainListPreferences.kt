@@ -28,6 +28,7 @@ import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceScreen
 import com.android.calendar.persistence.Calendar
+import local.escale.theme.EscaleShapes
 import ws.xsoh.etar.R
 
 
@@ -135,14 +136,8 @@ class MainListPreferences : PreferenceFragmentCompat() {
     }
 
     private fun getCalendarIcon(color: Int, visible: Boolean, syncEvents: Boolean): Drawable {
-        val icon = if (!syncEvents) {
-            ContextCompat.getDrawable(requireContext(), R.drawable.sym_sync_disabled)
-        } else if (visible) {
-            ContextCompat.getDrawable(requireContext(), R.drawable.circle)
-        } else {
-            ContextCompat.getDrawable(requireContext(), R.drawable.circle_outline)
-        }
-
+        if (syncEvents) return EscaleShapes.calendar(requireContext(), color, visible)
+        val icon = ContextCompat.getDrawable(requireContext(), R.drawable.sym_sync_disabled)
         icon!!.mutate().setColorFilter(color, Mode.SRC_IN)
         return icon
     }

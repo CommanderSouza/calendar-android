@@ -52,7 +52,6 @@ public class EditEventActivity extends AbstractCalendarActivity {
     private static final boolean DEBUG = false;
     private static final String BUNDLE_KEY_EVENT_ID = "key_event_id";
 
-    private static boolean mIsMultipane;
     private EditEventFragment mEditFragment;
 
     private ArrayList<ReminderEntry> mReminders;
@@ -79,21 +78,11 @@ public class EditEventActivity extends AbstractCalendarActivity {
 
         mEditFragment = (EditEventFragment) getSupportFragmentManager().findFragmentById(R.id.body_frame);
 
-        mIsMultipane = Utils.getConfigBool(this, R.bool.multiple_pane_config);
-
-        if (mIsMultipane) {
-            getSupportActionBar().setDisplayOptions(
-                    ActionBar.DISPLAY_SHOW_TITLE,
-                    ActionBar.DISPLAY_HOME_AS_UP | ActionBar.DISPLAY_SHOW_HOME
-                            | ActionBar.DISPLAY_SHOW_TITLE);
-            getSupportActionBar().setTitle(
-                    mEventInfo.id == -1 ? R.string.event_create : R.string.event_edit);
-        }
-        else {
-            getSupportActionBar().setDisplayOptions(ActionBar.DISPLAY_SHOW_CUSTOM,
-                    ActionBar.DISPLAY_HOME_AS_UP | ActionBar.DISPLAY_SHOW_HOME|
-                    ActionBar.DISPLAY_SHOW_TITLE | ActionBar.DISPLAY_SHOW_CUSTOM);
-        }
+        binding.include.toolbar.setTitleCentered(false);
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        getSupportActionBar().setHomeAsUpIndicator(R.drawable.sym_close);
+        getSupportActionBar().setHomeActionContentDescription(R.string.discard_label);
+        setTitle(mEventInfo.id == -1 ? R.string.event_create : R.string.event_edit);
 
         if (mEditFragment == null) {
             Intent intent = null;

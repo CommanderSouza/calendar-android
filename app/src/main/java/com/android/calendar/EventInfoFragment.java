@@ -87,6 +87,7 @@ import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemSelectedListener;
 import android.widget.Button;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
@@ -100,7 +101,6 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
-import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.content.FileProvider;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.FragmentManager;
@@ -356,7 +356,7 @@ public class EventInfoFragment extends DialogFragment implements OnCheckedChange
     private static int DIALOG_TOP_MARGIN = 8;
 
 
-    private final ArrayList<ConstraintLayout> mReminderViews = new ArrayList<ConstraintLayout>(0);
+    private final ArrayList<LinearLayout> mReminderViews = new ArrayList<LinearLayout>(0);
     public ArrayList<ReminderEntry> mReminders;
     public ArrayList<ReminderEntry> mOriginalReminders = new ArrayList<ReminderEntry>();
     public ArrayList<ReminderEntry> mUnsupportedReminders = new ArrayList<ReminderEntry>();
@@ -417,9 +417,9 @@ public class EventInfoFragment extends DialogFragment implements OnCheckedChange
     private ExpandableTextView mDesc;
     private ExpandableTextView mUrl;
     private AttendeesView mLongAttendees;
-    private Button emailAttendeesButton;
+    private TextView emailAttendeesButton;
     private Menu mMenu = null;
-    private View mHeadlines;
+    private View mColorChip;
     private ScrollView mScrollView;
     private View mLoadingMsgView;
     private View mErrorMsgView;
@@ -844,7 +844,8 @@ public class EventInfoFragment extends DialogFragment implements OnCheckedChange
 
         mDesc =  mView.findViewById(R.id.description);
         mUrl =  mView.findViewById(R.id.url);
-        mHeadlines = mView.findViewById(R.id.event_info_headline);
+        ((ImageView) mUrl.findViewById(R.id.expandable_icon)).setImageResource(R.drawable.sym_link);
+        mColorChip = mView.findViewById(R.id.event_color);
         mLongAttendees = (AttendeesView) mView.findViewById(R.id.long_attendee_list);
 
         mResponseRadioGroup = (RadioGroup) mView.findViewById(R.id.response_value);
@@ -929,7 +930,7 @@ public class EventInfoFragment extends DialogFragment implements OnCheckedChange
         }
 
         // Create a listener for the email guests button
-        emailAttendeesButton = (Button) mView.findViewById(R.id.email_attendees_button);
+        emailAttendeesButton = mView.findViewById(R.id.email_attendees_button);
         if (emailAttendeesButton != null) {
             emailAttendeesButton.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -1581,7 +1582,7 @@ public class EventInfoFragment extends DialogFragment implements OnCheckedChange
         String description = mEventCursor.getString(EVENT_INDEX_DESCRIPTION);
         String rRule = mEventCursor.getString(EVENT_INDEX_RRULE);
 
-        EscaleShapes.headline(mHeadlines, mCurrentColor);
+        EscaleShapes.chip(mColorChip, mCurrentColor);
 
         // What
         if (eventName != null) {
@@ -1633,15 +1634,11 @@ public class EventInfoFragment extends DialogFragment implements OnCheckedChange
 
         // Where
         if (location == null || location.trim().length() == 0) {
-            setVisibilityCommon(view, R.id.where, View.GONE);
+            setVisibilityCommon(view, R.id.where_row, View.GONE);
         } else {
             final TextView textView = mWhere;
             if (textView != null) {
                 textView.setAutoLinkMask(0);
-                final int textColor = Utils.getAdaptiveTextColor(context,
-                        getResources().getColor(R.color.event_info_headline_color), mCurrentColor);
-                textView.setTextColor(textColor);
-                textView.setLinkTextColor(textColor);
                 textView.setText(location.trim());
                 try {
                     textView.setText(Utils.extendedLinkify(textView.getText().toString(), true));
@@ -1681,8 +1678,6 @@ public class EventInfoFragment extends DialogFragment implements OnCheckedChange
 
         // Launch Custom App
         updateCustomAppButton();
-
-        updateAdaptiveTextAndIconColors();
     }
 
     private void updateExtended() {
@@ -1714,41 +1709,16 @@ public class EventInfoFragment extends DialogFragment implements OnCheckedChange
             displayedDatetime += "  " + displayedTimezone;
             SpannableStringBuilder sb = new SpannableStringBuilder(displayedDatetime);
             ForegroundColorSpan transparentColorSpan = new ForegroundColorSpan(
-                    Utils.getAdaptiveTextColor(context,
-                            context.getResources().getColor(R.color.event_info_headline_transparent_color), mCurrentColor));
+                    context.getColor(R.color.escale_on_surface_variant));
             sb.setSpan(transparentColorSpan, timezoneIndex, displayedDatetime.length(),
                     Spannable.SPAN_INCLUSIVE_INCLUSIVE);
             setTextCommon(view, R.id.when_datetime, sb);
         }
     }
 
-    private void updateAdaptiveTextAndIconColors() {
-        if (Utils.getSharedPreference(mContext, GeneralPreferences.KEY_REAL_EVENT_COLORS, false)) {
-            // TextViews
-            int color = Utils.getAdaptiveTextColor(mContext,
-                    mContext.getResources().getColor(R.color.event_info_headline_color), mCurrentColor);
-
-            mWhenDateTime.setTextColor(color);
-            mTitle.setTextColor(color);
-            mWhere.setTextColor(color);
-            mWhenRepeat.setTextColor(color);
-            color = Utils.getAdaptiveTextColor(mContext,
-                    mContext.getResources().getColor(R.color.event_info_headline_link_color), mCurrentColor);
-            mWhere.setLinkTextColor(color);
-
-            // Icons on Tablet
-            if (mWindowStyle == DIALOG_WINDOW_STYLE) {
-                color = Utils.getAdaptiveTextColor(mContext, Color.WHITE, mCurrentColor);
-                ((ImageButton) mView.findViewById(R.id.edit)).setColorFilter(color);
-                ((ImageButton) mView.findViewById(R.id.delete)).setColorFilter(color);
-                ((ImageButton) mView.findViewById(R.id.change_color)).setColorFilter(color);
-            }
-        }
-    }
-
     private void updateCustomAppButton() {
         buttonSetup: {
-            final Button launchButton = (Button) mView.findViewById(R.id.launch_custom_app_button);
+            final TextView launchButton = mView.findViewById(R.id.launch_custom_app_button);
             if (launchButton == null)
                 break buttonSetup;
 
@@ -1805,17 +1775,17 @@ public class EventInfoFragment extends DialogFragment implements OnCheckedChange
                         startActivityForResult(intent, 0);
                     } catch (ActivityNotFoundException e) {
                         // Shouldn't happen as we checked it already
-                        setVisibilityCommon(mView, R.id.launch_custom_app_container, View.GONE);
+                        setVisibilityCommon(mView, R.id.launch_custom_app_button, View.GONE);
                     }
                 }
             });
 
-            setVisibilityCommon(mView, R.id.launch_custom_app_container, View.VISIBLE);
+            setVisibilityCommon(mView, R.id.launch_custom_app_button, View.VISIBLE);
             return;
 
         }
 
-        setVisibilityCommon(mView, R.id.launch_custom_app_container, View.GONE);
+        setVisibilityCommon(mView, R.id.launch_custom_app_button, View.GONE);
         return;
     }
 
@@ -1988,17 +1958,17 @@ public class EventInfoFragment extends DialogFragment implements OnCheckedChange
         }
 
         if (hasEmailableAttendees()) {
-            setVisibilityCommon(mView, R.id.email_attendees_container, View.VISIBLE);
+            setVisibilityCommon(mView, R.id.email_attendees_button, View.VISIBLE);
             if (emailAttendeesButton != null) {
                 emailAttendeesButton.setText(R.string.email_guests_label);
             }
         } else if (hasEmailableOrganizer()) {
-            setVisibilityCommon(mView, R.id.email_attendees_container, View.VISIBLE);
+            setVisibilityCommon(mView, R.id.email_attendees_button, View.VISIBLE);
             if (emailAttendeesButton != null) {
                 emailAttendeesButton.setText(R.string.email_organizer_label);
             }
         } else {
-            setVisibilityCommon(mView, R.id.email_attendees_container, View.GONE);
+            setVisibilityCommon(mView, R.id.email_attendees_button, View.GONE);
         }
     }
 
@@ -2060,11 +2030,7 @@ public class EventInfoFragment extends DialogFragment implements OnCheckedChange
             return;
         }
 
-        LinearLayout parent = (LinearLayout) mScrollView
-                .findViewById(R.id.reminder_items_container);
-        if (parent != null) {
-            parent.removeAllViews();
-        }
+        EventViewUtils.clearReminders(mScrollView);
         if (mReminderViews != null) {
             mReminderViews.clear();
         }
@@ -2157,10 +2123,6 @@ public class EventInfoFragment extends DialogFragment implements OnCheckedChange
         if (textView == null)
             return;
 
-        final int textColor = Utils.getAdaptiveTextColor(mContext,
-                getResources().getColor(R.color.event_info_headline_color), mCurrentColor);
-        textView.setTextColor(textColor);
-        textView.setLinkTextColor(textColor);
         textView.setText(text);
     }
 
@@ -2276,7 +2238,7 @@ public class EventInfoFragment extends DialogFragment implements OnCheckedChange
     public void onClick(View view) {
 
         // This must be a click on one of the "remove reminder" buttons
-        ConstraintLayout reminderItem = (ConstraintLayout) view.getParent();
+        LinearLayout reminderItem = (LinearLayout) view.getParent();
         LinearLayout parent = (LinearLayout) reminderItem.getParent();
         parent.removeView(reminderItem);
         mReminderViews.remove(reminderItem);
@@ -2413,12 +2375,8 @@ public class EventInfoFragment extends DialogFragment implements OnCheckedChange
     public void onColorSelected(int color) {
         mCurrentColor = color;
         mCurrentColorKey = mDisplayColorKeyMap.get(color);
-        EscaleShapes.headline(mHeadlines, color);
+        EscaleShapes.chip(mColorChip, color);
 
-        updateAdaptiveTextAndIconColors();
-
-        // Update the When text color which needs a rebuild of the string
-        updateWhenTextView(mView);
     }
 
     private class QueryHandler extends AsyncQueryService {

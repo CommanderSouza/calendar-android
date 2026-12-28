@@ -35,6 +35,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 
+import local.escale.theme.EscaleShapes;
 import ws.xsoh.etar.R;
 
 public class TimeZoneResultAdapter extends BaseAdapter implements OnItemClickListener,
@@ -291,11 +292,12 @@ public class TimeZoneResultAdapter extends BaseAdapter implements OnItemClickLis
 
         String location = tzi.mCountry;
         if (location == null) {
-            vh.location.setVisibility(View.INVISIBLE);
+            vh.location.setVisibility(View.GONE);
         } else {
             vh.location.setText(location);
             vh.location.setVisibility(View.VISIBLE);
         }
+        EscaleShapes.agendaRow(v, position == 0, position == getCount() - 1);
 
         return v;
     }

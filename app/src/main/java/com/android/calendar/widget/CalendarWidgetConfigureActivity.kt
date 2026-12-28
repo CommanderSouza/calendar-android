@@ -19,7 +19,6 @@ package com.android.calendar.widget
 import android.appwidget.AppWidgetManager
 import android.content.Intent
 import android.database.Cursor
-import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.provider.CalendarContract.Calendars
 import android.view.LayoutInflater
@@ -34,6 +33,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.android.calendar.Utils
+import com.google.android.material.appbar.MaterialToolbar
+import local.escale.theme.EscaleShapes
 import ws.xsoh.etar.R
 
 class CalendarWidgetConfigureActivity : AppCompatActivity() {
@@ -56,7 +57,7 @@ class CalendarWidgetConfigureActivity : AppCompatActivity() {
         setResult(RESULT_CANCELED)
 
         setContentView(R.layout.activity_widget_configure)
-        setTitle(R.string.widget_configure_title)
+        findViewById<MaterialToolbar>(R.id.toolbar).setTitle(R.string.widget_configure_title)
 
         val rootView = findViewById<View>(R.id.root_view)
         ViewCompat.setOnApplyWindowInsetsListener(rootView) { v, windowInsets ->
@@ -181,11 +182,8 @@ class CalendarWidgetConfigureActivity : AppCompatActivity() {
             accountView.text = item.account
             checkBox.isChecked = item.isChecked
 
-            val drawable = GradientDrawable().apply {
-                shape = GradientDrawable.OVAL
-                setColor(item.color)
-            }
-            colorView.background = drawable
+            EscaleShapes.chip(colorView, item.color)
+            EscaleShapes.agendaRow(view, first = position == 0, last = position == count - 1)
 
             return view
         }

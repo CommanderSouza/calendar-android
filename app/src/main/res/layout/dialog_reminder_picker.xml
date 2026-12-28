@@ -15,7 +15,7 @@
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/reminder_number_layout"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            style="@style/EscaleField"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
@@ -37,27 +37,31 @@
 
             <RadioButton
                 android:id="@+id/unit_minutes"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:minHeight="48dp"
                 android:checked="true"
                 android:text="@string/reminder_unit_minutes" />
 
             <RadioButton
                 android:id="@+id/unit_hours"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:minHeight="48dp"
                 android:text="@string/reminder_unit_hours" />
 
             <RadioButton
                 android:id="@+id/unit_days"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:minHeight="48dp"
                 android:text="@string/reminder_unit_days" />
 
             <RadioButton
                 android:id="@+id/unit_weeks"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:minHeight="48dp"
                 android:text="@string/reminder_unit_weeks" />
 
         </RadioGroup>
@@ -65,26 +69,20 @@
         <!-- AFTER START OF EVENT CHECKBOX -->
         <CheckBox
             android:id="@+id/reminder_after_start"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
             android:layout_marginTop="8dp"
             android:text="@string/after_start_of_event" />
-
-        <!-- TRENNSTRICH (DIVIDER) -->
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="16dp"
-            android:background="?android:attr/listDivider" />
 
         <!-- METHOD SELECTION TITLE -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
             android:text="@string/accessibility_reminder_type"
-            android:textAppearance="?attr/textAppearanceBody2"
-            android:textColor="?android:attr/textColorSecondary" />
+            android:textAppearance="?attr/textAppearanceTitleSmall"
+            android:textColor="@color/escale_secondary" />
 
         <!-- METHOD RADIOGROUP -->
         <RadioGroup

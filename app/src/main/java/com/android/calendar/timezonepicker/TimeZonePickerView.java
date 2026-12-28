@@ -17,12 +17,8 @@
 package com.android.calendar.timezonepicker;
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
 import android.text.Editable;
-import android.text.Spannable;
-import android.text.SpannableStringBuilder;
 import android.text.TextWatcher;
-import android.text.style.ImageSpan;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -35,7 +31,6 @@ import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 
-import androidx.core.content.ContextCompat;
 
 import ws.xsoh.etar.R;
 
@@ -81,7 +76,6 @@ public class TimeZonePickerView extends LinearLayout implements TextWatcher, OnI
         mAutoCompleteTextView.setOnItemClickListener(this);
         mAutoCompleteTextView.setOnClickListener(this);
 
-        updateHint(R.string.hint_time_zone_search, R.drawable.sym_search);
         mClearButton = (ImageButton) findViewById(R.id.clear_search);
         mClearButton.setOnClickListener(new OnClickListener() {
             @Override
@@ -115,17 +109,6 @@ public class TimeZonePickerView extends LinearLayout implements TextWatcher, OnI
 
     public boolean getHideFilterSearchOnStart() {
         return mHideFilterSearchOnStart;
-    }
-
-    private void updateHint(int hintTextId, int imageDrawableId) {
-        String hintText = getResources().getString(hintTextId);
-        Drawable searchIcon = ContextCompat.getDrawable(getContext(), imageDrawableId);
-        SpannableStringBuilder ssb = new SpannableStringBuilder("   "); // for the icon
-        ssb.append(hintText);
-        int textSize = (int) (mAutoCompleteTextView.getTextSize() * 1.25);
-        searchIcon.setBounds(0, 0, textSize, textSize);
-        ssb.setSpan(new ImageSpan(searchIcon), 1, 2, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-        mAutoCompleteTextView.setHint(ssb);
     }
 
     // Implementation of TextWatcher

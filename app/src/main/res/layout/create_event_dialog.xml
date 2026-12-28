@@ -1,88 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Copyright (C) 2012 The Android Open Source Project
-
-     Licensed under the Apache License, Version 2.0 (the "License");
-     you may not use this file except in compliance with the License.
-     You may obtain a copy of the License at
-
-          http://www.apache.org/licenses/LICENSE-2.0
-
-     Unless required by applicable law or agreed to in writing, software
-     distributed under the License is distributed on an "AS IS" BASIS,
-     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-     See the License for the specific language governing permissions and
-     limitations under the License.
--->
-
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingLeft="12dp"
-    android:paddingRight="12dp" >
+    android:paddingHorizontal="24dp"
+    android:paddingTop="16dp">
 
-    <EditText
-        android:id="@+id/event_title"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/EscaleField"
+        android:hint="@string/hint_what">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/event_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textCapSentences|textAutoCorrect"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <LinearLayout
+        style="@style/EscaleRow"
         android:layout_marginTop="8dp"
-        android:background="@drawable/escale_field_outline"
-        android:hint="@string/hint_what"
-        android:paddingHorizontal="16dp"
-        android:textSize="16sp"
-        android:inputType="text" />
+        android:paddingStart="0dp"
+        android:paddingEnd="0dp">
 
-    <TextView
-        android:id="@+id/event_day"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginLeft="4dp"
-        android:layout_marginRight="4dp"
-        android:gravity="center_vertical"
-        android:paddingBottom="4dp"
-        android:paddingTop="4dp"
-        android:singleLine="true"
-        android:textColor="?android:attr/textColorPrimary"
-        android:textSize="16sp" />
+        <ImageView
+            style="@style/EscaleRowIcon"
+            app:srcCompat="@drawable/sym_calendar_today" />
 
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="4dp"
-        android:layout_marginRight="4dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingBottom="8dp"
-        android:paddingTop="4dp" >
+        <TextView
+            android:id="@+id/event_day"
+            style="@style/EscaleRowTitle" />
+    </LinearLayout>
+
+    <LinearLayout
+        style="@style/EscaleRow"
+        android:paddingStart="0dp"
+        android:paddingEnd="0dp">
 
         <View
             android:id="@+id/color"
-            android:layout_width="16dip"
-            android:layout_height="16dip"
-            android:layout_marginRight="8dip"
-            android:layout_marginTop="5dip" />
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="20dp" />
 
-        <TextView
-            android:id="@+id/calendar_name"
-            style="?android:attr/textAppearanceMedium"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_alignParentTop="true"
-            android:layout_toRightOf="@id/color"
-            android:ellipsize="marquee"
-            android:singleLine="true"
-            android:textColor="?android:attr/textColorPrimary" />
+        <LinearLayout style="@style/EscaleRowText">
 
-        <TextView
-            android:id="@+id/account_name"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignLeft="@id/calendar_name"
-            android:layout_below="@id/calendar_name"
-            android:ellipsize="marquee"
-            android:singleLine="true"
-            android:textAppearance="?android:attr/textAppearanceSmall"
-            android:textColor="?android:attr/textColorPrimary" />
-    </RelativeLayout>
+            <TextView
+                android:id="@+id/calendar_name"
+                style="@style/EscaleRowTitle"
+                android:ellipsize="end"
+                android:maxLines="1" />
 
+            <TextView
+                android:id="@+id/account_name"
+                style="@style/EscaleRowSummary"
+                android:ellipsize="end"
+                android:maxLines="1" />
+        </LinearLayout>
+    </LinearLayout>
 </LinearLayout>

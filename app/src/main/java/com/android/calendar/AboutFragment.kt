@@ -23,8 +23,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
-import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import ws.xsoh.etar.R
@@ -43,23 +41,23 @@ class AboutFragment : Fragment() {
         val year = Calendar.getInstance().get(Calendar.YEAR).toString()
         view.findViewById<TextView>(R.id.copyright).text = getString(R.string.app_copyright, year)
 
-        view.findViewById<LinearLayout>(R.id.authorsLayout).setOnClickListener {
+        view.findViewById<View>(R.id.authorsLayout).setOnClickListener {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.app_authors_url))))
         }
 
-        view.findViewById<Button>(R.id.changelog).setOnClickListener {
+        view.findViewById<View>(R.id.changelog).setOnClickListener {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.app_changelog))))
         }
 
-        view.findViewById<Button>(R.id.issues).setOnClickListener {
+        view.findViewById<View>(R.id.issues).setOnClickListener {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.app_issues_url))))
         }
 
-        view.findViewById<LinearLayout>(R.id.licenseLayout).setOnClickListener {
+        view.findViewById<View>(R.id.licenseLayout).setOnClickListener {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.app_license_url))))
         }
 
-        view.findViewById<Button>(R.id.source).setOnClickListener {
+        view.findViewById<View>(R.id.source).setOnClickListener {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.app_source_url))))
         }
     }

@@ -53,7 +53,8 @@ package com.android.calendar.event;
  import java.util.ArrayList;
  import java.util.HashMap;
 
- import ws.xsoh.etar.R;
+ import local.escale.theme.EscaleCard;
+import ws.xsoh.etar.R;
 
 public class AttendeesView extends LinearLayout implements View.OnClickListener {
     private static final String TAG = "AttendeesView";
@@ -122,6 +123,21 @@ public class AttendeesView extends LinearLayout implements View.OnClickListener 
 
     }
 
+    /** The guests with the same answer are one group of cards under it. */
+    @Override
+    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        final int count = getChildCount();
+        for (int i = 0; i < count; i++) {
+            final View child = getChildAt(i);
+            if (child instanceof TextView) continue;
+            final boolean first = i == 0 || getChildAt(i - 1) instanceof TextView;
+            EscaleCard.shape(child, first, i == count - 1 || getChildAt(i + 1) instanceof TextView);
+            ((MarginLayoutParams) child.getLayoutParams()).topMargin = first ? 0
+                    : (int) (2 * getResources().getDisplayMetrics().density);
+        }
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+    }
+
     // Disable/enable removal of attendings
     @Override
     public void setEnabled(boolean enabled) {
@@ -162,7 +178,7 @@ public class AttendeesView extends LinearLayout implements View.OnClickListener 
      * the constructed View object. The object is also stored in {@link AttendeeItem#mView}.
      */
     private View constructAttendeeView(AttendeeItem item) {
-        item.mView = mInflater.inflate(R.layout.contact_item, null);
+        item.mView = mInflater.inflate(R.layout.contact_item, this, false);
         return updateAttendeeView(item);
     }
 
@@ -190,7 +206,7 @@ public class AttendeesView extends LinearLayout implements View.OnClickListener 
             button.setImageResource(R.drawable.sym_add);
             button.setContentDescription(mContext.getString(R.string.accessibility_add_attendee));
         } else {
-            button.setImageResource(R.drawable.sym_remove);
+            button.setImageResource(R.drawable.sym_close);
             button.setContentDescription(mContext.
                     getString(R.string.accessibility_remove_attendee));
         }
@@ -227,7 +243,8 @@ public class AttendeesView extends LinearLayout implements View.OnClickListener 
         } else {
             badgeView.assignContactFromEmail(item.mAttendee.mEmail, true);
         }
-        badgeView.setMaxHeight(60);
+        badgeView.setOverlay(null);
+        badgeView.setClipToOutline(true);
 
         return view;
     }
@@ -277,14 +294,12 @@ public class AttendeesView extends LinearLayout implements View.OnClickListener 
         final AttendeeItem item = new AttendeeItem(attendee, mDefaultBadge);
         final int status = attendee.mStatus;
         final int index;
-        boolean firstAttendeeInCategory = false;
         switch (status) {
             case Attendees.ATTENDEE_STATUS_ACCEPTED: {
                 final int startIndex = 0;
                 updateDividerViewLabel(mDividerForYes, mEntries[1], mYes + 1);
                 if (mYes == 0) {
                     addView(mDividerForYes, startIndex);
-                    firstAttendeeInCategory = true;
                 }
                 mYes++;
                 index = startIndex + mYes;
@@ -295,7 +310,6 @@ public class AttendeesView extends LinearLayout implements View.OnClickListener 
                 updateDividerViewLabel(mDividerForNo, mEntries[3], mNo + 1);
                 if (mNo == 0) {
                     addView(mDividerForNo, startIndex);
-                    firstAttendeeInCategory = true;
                 }
                 mNo++;
                 index = startIndex + mNo;
@@ -306,7 +320,6 @@ public class AttendeesView extends LinearLayout implements View.OnClickListener 
                 updateDividerViewLabel(mDividerForMaybe, mEntries[2], mMaybe + 1);
                 if (mMaybe == 0) {
                     addView(mDividerForMaybe, startIndex);
-                    firstAttendeeInCategory = true;
                 }
                 mMaybe++;
                 index = startIndex + mMaybe;
@@ -318,7 +331,6 @@ public class AttendeesView extends LinearLayout implements View.OnClickListener 
                 updateDividerViewLabel(mDividerForNoResponse, mEntries[0], mNoResponse + 1);
                 if (mNoResponse == 0) {
                     addView(mDividerForNoResponse, startIndex);
-                    firstAttendeeInCategory = true;
                 }
                 mNoResponse++;
                 index = startIndex + mNoResponse;
@@ -329,17 +341,6 @@ public class AttendeesView extends LinearLayout implements View.OnClickListener 
         final View view = constructAttendeeView(item);
         view.setTag(item);
         addView(view, index);
-        // Show separator between Attendees
-        if (!firstAttendeeInCategory) {
-            View prevItem = getChildAt(index - 1);
-            if (prevItem != null) {
-                View Separator = prevItem.findViewById(R.id.contact_separator);
-                if (Separator != null) {
-                    Separator.setVisibility(View.VISIBLE);
-                }
-            }
-        }
-
         Uri uri;
         String selection = null;
         String[] selectionArgs = null;

@@ -426,6 +426,7 @@ public class RecurrencePickerDialog extends DialogFragment implements OnItemSele
         mRecurrence.wkst = EventRecurrence.timeDay2Day(Utils.getFirstDayOfWeek(getActivity()));
 
         getDialog().getWindow().requestFeature(Window.FEATURE_NO_TITLE);
+        getDialog().getWindow().setBackgroundDrawableResource(R.drawable.escale_dialog);
 
         boolean endCountHasFocus = false;
         if (savedInstanceState != null) {

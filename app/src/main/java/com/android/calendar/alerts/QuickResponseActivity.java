@@ -21,6 +21,7 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemClickListener;
 import android.widget.ArrayAdapter;
@@ -31,6 +32,7 @@ import com.android.calendar.theme.DynamicThemeKt;
 
 import java.util.Arrays;
 
+import local.escale.theme.EscaleShapes;
 import ws.xsoh.etar.R;
 
 /**
@@ -62,6 +64,12 @@ public class QuickResponseActivity extends ListActivity implements OnItemClickLi
             return;
         }
 
+        getListView().setDivider(null);
+        getListView().setSelector(android.R.color.transparent);
+        getListView().setClipToPadding(false);
+        int space = getResources().getDimensionPixelSize(R.dimen.dialog_list_space);
+        getListView().setPadding(0, space, 0, 2 * space);
+
         // Set listener
         getListView().setOnItemClickListener(QuickResponseActivity.this);
 
@@ -77,7 +85,14 @@ public class QuickResponseActivity extends ListActivity implements OnItemClickLi
         }
         mResponses[i] = getResources().getString(R.string.quick_response_custom_msg);
 
-        setListAdapter(new ArrayAdapter<String>(this, R.layout.quick_response_item, mResponses));
+        setListAdapter(new ArrayAdapter<String>(this, R.layout.quick_response_item, mResponses) {
+            @Override
+            public View getView(int position, View convertView, ViewGroup parent) {
+                View view = super.getView(position, convertView, parent);
+                EscaleShapes.agendaRow(view, position == 0, position == getCount() - 1);
+                return view;
+            }
+        });
     }
 
     // implements OnItemClickListener

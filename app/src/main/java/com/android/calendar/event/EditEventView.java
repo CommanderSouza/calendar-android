@@ -64,7 +64,6 @@ import android.widget.TextView.OnEditorActionListener;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
-import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.FragmentManager;
 
 import com.android.calendar.CalendarEventModel;
@@ -107,6 +106,7 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.TimeZone;
 
+import local.escale.theme.EscaleShapes;
 import ws.xsoh.etar.R;
 
 public class EditEventView implements View.OnClickListener, DialogInterface.OnCancelListener,
@@ -139,7 +139,7 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
     Button mEndDateButton;
     Button mStartTimeButton;
     Button mEndTimeButton;
-    Button mTimezoneButton;
+    TextView mTimezoneButton;
     View mColorPicker;
     View mTimezoneRow;
     TextView mStartTimeHome;
@@ -148,7 +148,7 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
     TextView mEndDateHome;
     SwitchCompat mAllDayCheckBox;
     Spinner mCalendarsSpinner;
-    Button mRruleButton;
+    TextView mRruleButton;
     Spinner mAvailabilitySpinner;
     Spinner mAccessLevelSpinner;
     Spinner mEventStatusSpinner;
@@ -171,7 +171,6 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
     View mAttendeesGroup;
     View mStartHomeGroup;
     View mEndHomeGroup;
-    private int[] mOriginalPadding = new int[4];
     private ProgressDialog mLoadingCalendarsDialog;
     private AlertDialog mNoCalendarsDialog;
 
@@ -222,7 +221,7 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
     private boolean mAllDay = false;
     private int mModification = EditEventHelper.MODIFY_UNINITIALIZED;
     private EventRecurrence mEventRecurrence = new EventRecurrence();
-    private ArrayList<ConstraintLayout> mReminderItems = new ArrayList<ConstraintLayout>(0);
+    private ArrayList<LinearLayout> mReminderItems = new ArrayList<LinearLayout>(0);
     private ArrayList<ReminderEntry> mUnsupportedReminders = new ArrayList<ReminderEntry>();
     private String mRrule;
 
@@ -248,20 +247,20 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
         mTimezoneTextView = (TextView) mView.findViewById(R.id.timezone_textView);
         mStartTimeButton = (Button) view.findViewById(R.id.start_time);
         mEndTimeButton = (Button) view.findViewById(R.id.end_time);
-        mTimezoneButton = (Button) view.findViewById(R.id.timezone_button);
+        mTimezoneButton = view.findViewById(R.id.timezone_button);
         mTimezoneButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 showTimezoneDialog();
             }
         });
-        mTimezoneRow = view.findViewById(R.id.timezone_button_row);
+        mTimezoneRow = mTimezoneButton;
         mStartTimeHome = (TextView) view.findViewById(R.id.start_time_home_tz);
         mStartDateHome = (TextView) view.findViewById(R.id.start_date_home_tz);
         mEndTimeHome = (TextView) view.findViewById(R.id.end_time_home_tz);
         mEndDateHome = (TextView) view.findViewById(R.id.end_date_home_tz);
         mAllDayCheckBox = view.findViewById(R.id.is_all_day);
-        mRruleButton = (Button) view.findViewById(R.id.rrule);
+        mRruleButton = view.findViewById(R.id.rrule);
         mAvailabilitySpinner = (Spinner) view.findViewById(R.id.availability);
         mAccessLevelSpinner = (Spinner) view.findViewById(R.id.visibility);
         mEventStatusSpinner = (Spinner) view.findViewById(R.id.event_status);
@@ -279,8 +278,6 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
 
         mColorPicker = view.findViewById(R.id.change_color);
 
-        mTitleTextView.setTag(mTitleTextView.getBackground());
-        mLocationTextView.setTag(mLocationTextView.getBackground());
         mLocationAdapter = new EventLocationAdapter(activity);
         mLocationTextView.setAdapter(mLocationAdapter);
         mLocationTextView.setOnEditorActionListener(new OnEditorActionListener() {
@@ -328,13 +325,6 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
                 });
 
 
-        mDescriptionTextView.setTag(mDescriptionTextView.getBackground());
-        mUrlTextView.setTag(mUrlTextView.getBackground());
-        mAttendeesList.setTag(mAttendeesList.getBackground());
-        mOriginalPadding[0] = mLocationTextView.getPaddingLeft();
-        mOriginalPadding[1] = mLocationTextView.getPaddingTop();
-        mOriginalPadding[2] = mLocationTextView.getPaddingRight();
-        mOriginalPadding[3] = mLocationTextView.getPaddingBottom();
         mEditViewList.add(mTitleTextView);
         mEditViewList.add(mLocationTextView);
         mEditViewList.add(mDescriptionTextView);
@@ -555,11 +545,10 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
         }
 
         // This must be a click on one of the "remove reminder" buttons
-        ConstraintLayout reminderItem = (ConstraintLayout) view.getParent();
+        LinearLayout reminderItem = (LinearLayout) view.getParent();
         LinearLayout parent = (LinearLayout) reminderItem.getParent();
         parent.removeView(reminderItem);
         mReminderItems.remove(reminderItem);
-        updateRemindersVisibility(mReminderItems.size());
         EventViewUtils.updateAddReminderButton(mView, mReminderItems, mModel.mCalendarMaxReminders);
     }
 
@@ -853,7 +842,6 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
             }
         }
 
-        updateRemindersVisibility(numReminders);
         EventViewUtils.updateAddReminderButton(mView, mReminderItems, mModel.mCalendarMaxReminders);
     }
 
@@ -1064,7 +1052,7 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
     }
 
     private void setSpinnerBackgroundColor(int displayColor) {
-        mCalendarSelectorGroupBackground.setBackgroundColor(displayColor);
+        EscaleShapes.chip(mCalendarSelectorGroupBackground, displayColor);
     }
 
     private void setTitleFocus() {
@@ -1235,7 +1223,6 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
             }
             for (View v : mEditViewList) {
                 v.setEnabled(false);
-                v.setBackgroundDrawable(null);
             }
             mRruleButton.setEnabled(false);
             if (EditEventHelper.canAddReminders(mModel)) {
@@ -1262,17 +1249,11 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
             }
             for (View v : mEditViewList) {
                 v.setEnabled(true);
-                if (v.getTag() != null) {
-                    v.setBackgroundDrawable((Drawable) v.getTag());
-                    v.setPadding(mOriginalPadding[0], mOriginalPadding[1], mOriginalPadding[2],
-                            mOriginalPadding[3]);
-                }
             }
             if (mModel.mOriginalSyncId == null) {
                 mRruleButton.setEnabled(true);
             } else {
                 mRruleButton.setEnabled(false);
-                mRruleButton.setBackgroundDrawable(null);
             }
             mRemindersGroup.setVisibility(View.VISIBLE);
 
@@ -1361,14 +1342,6 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
         }
     }
 
-    private void updateRemindersVisibility(int numReminders) {
-        if (numReminders == 0) {
-            mRemindersGroup.setVisibility(View.GONE);
-        } else {
-            mRemindersGroup.setVisibility(View.VISIBLE);
-        }
-    }
-
     /**
      * Add a new reminder when the user hits the "add reminder" button.  We use the default
      * reminder time and method.
@@ -1378,7 +1351,6 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
                 mReminderMinuteValues, mReminderMinuteLabels,
                 mReminderMethodValues, mReminderMethodLabels,
                 mModel.mCalendarMaxReminders, null);
-        updateRemindersVisibility(mReminderItems.size());
     }
 
     // From com.google.android.gm.ComposeActivity
@@ -1562,9 +1534,7 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
 
         // Update the UI elements.
         mReminderItems.clear();
-        LinearLayout reminderLayout =
-            (LinearLayout) mScrollView.findViewById(R.id.reminder_items_container);
-        reminderLayout.removeAllViews();
+        EventViewUtils.clearReminders(mScrollView);
 
         prepareReminders();
         prepareAvailability();
@@ -1798,7 +1768,7 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
             int nameColumn = cursor.getColumnIndexOrThrow(Calendars.CALENDAR_DISPLAY_NAME);
             int ownerColumn = cursor.getColumnIndexOrThrow(Calendars.OWNER_ACCOUNT);
             if (colorBar != null) {
-                colorBar.setBackgroundColor(Utils.getDisplayColorFromColor(context,
+                EscaleShapes.chip(colorBar, Utils.getDisplayColorFromColor(context,
                         cursor.getInt(colorColumn)));
             }
 

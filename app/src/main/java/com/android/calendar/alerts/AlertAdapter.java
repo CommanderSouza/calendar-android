@@ -32,6 +32,7 @@ import com.android.calendar.calendarcommon2.Time;
 import java.util.Locale;
 import java.util.TimeZone;
 
+import local.escale.theme.EscaleShapes;
 import ws.xsoh.etar.R;
 
 public class AlertAdapter extends ResourceCursorAdapter {
@@ -117,7 +118,8 @@ public class AlertAdapter extends ResourceCursorAdapter {
     public void bindView(View view, Context context, Cursor cursor) {
         View square = view.findViewById(R.id.color_square);
         int color = Utils.getDisplayColorFromColor(context, cursor.getInt(AlertActivity.INDEX_COLOR));
-        square.setBackgroundColor(color);
+        EscaleShapes.chip(square, color);
+        EscaleShapes.agendaRow(view, cursor.isFirst(), cursor.isLast());
 
         // Repeating info
         View repeatContainer = view.findViewById(R.id.repeat_icon);
