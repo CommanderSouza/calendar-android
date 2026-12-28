@@ -88,7 +88,7 @@
         android:id="@+id/mini_month"
         android:layout_alignParentTop="true"
         android:layout_alignParentEnd="true"
-        android:layout_height="262dip"
+        android:layout_height="274dip"
         android:layout_width="@dimen/calendar_controls_width" />
 
     <FrameLayout

@@ -38,6 +38,7 @@ import com.android.calendar.theme.DynamicThemeKt;
 import com.android.calendar.Utils;
 import com.android.calendar.selectcalendars.CalendarColorCache.OnCalendarColorsLoadedListener;
 
+import local.escale.theme.EscaleShapes;
 import ws.xsoh.etar.R;
 
 public class SelectCalendarsSimpleAdapter extends BaseAdapter implements ListAdapter,
@@ -48,15 +49,13 @@ public class SelectCalendarsSimpleAdapter extends BaseAdapter implements ListAda
     private static final int IS_TOP = 1 << 1;
     private static final int IS_BOTTOM = 1 << 2;
     private static final int IS_BELOW_SELECTED = 1 << 3;
-    private static int BOTTOM_ITEM_HEIGHT = 64;
-    private static int NORMAL_ITEM_HEIGHT = 48;
-    private static float mScale = 0;
     Resources mRes;
     private CalendarColorPickerDialog mColorPickerDialog;
     private LayoutInflater mInflater;
     private int mLayout;
     private int mOrientation;
     private CalendarRow[] mData;
+    private final Context mContext;
     private Cursor mCursor;
     private int mRowCount = 0;
     private FragmentManager mFragmentManager;
@@ -71,8 +70,6 @@ public class SelectCalendarsSimpleAdapter extends BaseAdapter implements ListAda
     private int mAccountTypeColumn;
     private int mColorCalendarVisible;
     private int mColorCalendarHidden;
-    private int mColorCalendarSecondaryVisible;
-    private int mColorCalendarSecondaryHidden;
 
     private CalendarColorCache mCache;
 
@@ -81,19 +78,12 @@ public class SelectCalendarsSimpleAdapter extends BaseAdapter implements ListAda
         mLayout = layout;
         mOrientation = context.getResources().getConfiguration().orientation;
         initData(c);
+        mContext = context;
         mInflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
         mRes = context.getResources();
 
         mColorCalendarVisible = DynamicThemeKt.getColor(context, "calendar_visible");
         mColorCalendarHidden = DynamicThemeKt.getColor(context, "calendar_hidden");
-        mColorCalendarSecondaryVisible = DynamicThemeKt.getColor(context, "calendar_secondary_visible");
-        mColorCalendarSecondaryHidden = DynamicThemeKt.getColor(context, "calendar_secondary_hidden");
-
-        if (mScale == 0) {
-            mScale = mRes.getDisplayMetrics().density;
-            BOTTOM_ITEM_HEIGHT *= mScale;
-            NORMAL_ITEM_HEIGHT *= mScale;
-        }
 
         mCache = new CalendarColorCache(context, this);
 
@@ -182,7 +172,7 @@ public class SelectCalendarsSimpleAdapter extends BaseAdapter implements ListAda
         calendarName.setText(name);
 
         View colorView = view.findViewById(R.id.color);
-        colorView.setBackgroundColor(color);
+        colorView.setBackground(EscaleShapes.INSTANCE.calendar(mContext, color, selected));
         colorView.setOnClickListener(new OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -204,24 +194,10 @@ public class SelectCalendarsSimpleAdapter extends BaseAdapter implements ListAda
             }
         });
 
-        int textColor;
-        if (selected) {
-            textColor = mColorCalendarVisible;
-        } else {
-            textColor = mColorCalendarHidden;
-        }
-        calendarName.setTextColor(textColor);
-
-
-        // Tablet layout
-        view.findViewById(R.id.color).setEnabled(selected && hasMoreColors(position));
-        ViewGroup.LayoutParams newParams = view.getLayoutParams();
-        newParams.height = NORMAL_ITEM_HEIGHT;
-        view.setLayoutParams(newParams);
-        CheckBox visibleCheckBox = view.findViewById(R.id.visible_check_box);
-        if (visibleCheckBox != null) {
-            visibleCheckBox.setChecked(selected);
-        }
+        calendarName.setTextColor(selected ? mColorCalendarVisible : mColorCalendarHidden);
+        colorView.setEnabled(selected && hasMoreColors(position));
+        ((CheckBox) view.findViewById(R.id.visible_check_box)).setChecked(selected);
+        EscaleShapes.agendaRow(view, position == 0, position == mRowCount - 1);
         view.invalidate();
         return view;
     }

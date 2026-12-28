@@ -43,6 +43,7 @@ import java.util.Locale;
 import java.util.TimeZone;
 
 import local.escale.tasks.Tasks;
+import local.escale.theme.EscaleShapes;
 import ws.xsoh.etar.R;
 
 public class AgendaAdapter extends ResourceCursorAdapter {
@@ -167,7 +168,7 @@ public class AgendaAdapter extends ResourceCursorAdapter {
         if (isTask) {
             boolean done = status == Events.STATUS_CANCELED;
             holder.task.setImageResource(done ? R.drawable.sym_check_box : R.drawable.sym_check_box_outline_blank);
-            holder.task.setImageTintList(ColorStateList.valueOf(color));
+            holder.task.setImageTintList(ColorStateList.valueOf(EscaleShapes.line(context, color)));
             titleString = Tasks.title(context, titleString, done);
         }
         title.setText(titleString);

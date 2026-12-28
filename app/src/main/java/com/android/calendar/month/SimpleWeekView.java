@@ -38,6 +38,9 @@ import java.security.InvalidParameterException;
 import java.text.NumberFormat;
 import java.util.HashMap;
 
+import local.escale.theme.EscaleShapes;
+import ws.xsoh.etar.R;
+
 
 /**
  * <p>
@@ -99,7 +102,6 @@ public class SimpleWeekView extends View {
 
     protected static int MINI_DAY_NUMBER_TEXT_SIZE = 14;
     protected static int MINI_WK_NUMBER_TEXT_SIZE = 12;
-    protected static int MINI_TODAY_NUMBER_TEXT_SIZE = 18;
     protected static int MINI_TODAY_OUTLINE_WIDTH = 2;
     protected static int WEEK_NUM_MARGIN_BOTTOM = 4;
 
@@ -185,7 +187,6 @@ public class SimpleWeekView extends View {
                 DEFAULT_HEIGHT *= mScale;
                 MIN_HEIGHT *= mScale;
                 MINI_DAY_NUMBER_TEXT_SIZE *= mScale;
-                MINI_TODAY_NUMBER_TEXT_SIZE *= mScale;
                 MINI_TODAY_OUTLINE_WIDTH *= mScale;
                 WEEK_NUM_MARGIN_BOTTOM *= mScale;
                 DAY_SEPARATOR_WIDTH *= mScale;
@@ -448,14 +449,19 @@ public class SimpleWeekView extends View {
                 isFocusMonth = mFocusDay[i];
                 mMonthNumPaint.setColor(isFocusMonth ? mFocusMonthColor : mOtherMonthColor);
             }
+            int x = (2 * i + 1) * (mWidth - mPadding * 2) / (divisor) + mPadding;
             if (mHasToday && mToday == i) {
-                mMonthNumPaint.setTextSize(MINI_TODAY_NUMBER_TEXT_SIZE);
+                int half = Math.min(mHeight, (mWidth - mPadding * 2) / nDays) / 2 - DAY_SEPARATOR_WIDTH * 3;
+                r.set(x - half, mHeight / 2 - half, x + half, mHeight / 2 + half);
+                p.setStyle(Style.FILL);
+                p.setColor(getContext().getColor(R.color.escale_primary));
+                EscaleShapes.drawEvent(getContext(), canvas, r, p);
+                mMonthNumPaint.setColor(getContext().getColor(R.color.escale_on_primary));
                 mMonthNumPaint.setFakeBoldText(true);
             }
-            int x = (2 * i + 1) * (mWidth - mPadding * 2) / (divisor) + mPadding;
             canvas.drawText(mDayNumbers[i], x, y, mMonthNumPaint);
             if (mHasToday && mToday == i) {
-                mMonthNumPaint.setTextSize(MINI_DAY_NUMBER_TEXT_SIZE);
+                mMonthNumPaint.setColor(isFocusMonth ? mFocusMonthColor : mOtherMonthColor);
                 mMonthNumPaint.setFakeBoldText(false);
             }
         }

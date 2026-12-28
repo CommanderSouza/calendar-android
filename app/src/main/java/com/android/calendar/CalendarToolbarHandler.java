@@ -170,12 +170,12 @@ public class CalendarToolbarHandler {
     /** The month in full where it fits, else short. */
     private CharSequence buildMonthYearDate() {
         String date = buildMonthYearDate(0);
-        return fit(date, 22) >= 1 ? date : fitted(buildMonthYearDate(DateUtils.FORMAT_ABBREV_MONTH), 22);
+        return fit(date, 22, 224) >= 1 ? date : fitted(buildMonthYearDate(DateUtils.FORMAT_ABBREV_MONTH), 22);
     }
 
     /** The title, made smaller rather than cut when the font is large. */
     private CharSequence fitted(String title, int size) {
-        float fit = fit(title, size);
+        float fit = fit(title, size, 248);
         if (fit >= 1) {
             return title;
         }
@@ -185,13 +185,13 @@ public class CalendarToolbarHandler {
         return smaller;
     }
 
-    /** How much of the title's width there is: the icon and the three actions take 248 dp. */
-    private float fit(String title, int size) {
+    /** How much of the title's width there is, once the icon and the three actions have taken theirs, in dp. */
+    private float fit(String title, int size, int taken) {
         DisplayMetrics metrics = mContext.getResources().getDisplayMetrics();
         TextPaint paint = new TextPaint();
         paint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, size, metrics));
         int width = mToolbar.getWidth() > 0 ? mToolbar.getWidth() : metrics.widthPixels;
-        return (width - 248 * metrics.density) / paint.measureText(title);
+        return (width - taken * metrics.density) / paint.measureText(title);
     }
 
     private String buildMonthYearDate(int flags) {

@@ -85,8 +85,6 @@
 
     <color name="calendar_visible">@color/escale_on_surface</color>
     <color name="calendar_hidden">@color/escale_outline</color>
-    <color name="calendar_secondary_visible">@color/escale_on_surface_variant</color>
-    <color name="calendar_secondary_hidden">@color/escale_outline</color>
     <color name="calendar_item_disabled">@color/escale_outline</color>
 
     <!-- Text color of the date in the Calendar widget -->
@@ -152,7 +150,6 @@
     <color name="chips_dropdown_text_activated">@color/escale_on_secondary_container</color>
 
     <!-- Tablet specific colors -->
-    <color name="divider_select_calendars">@color/escale_outline_variant</color>
 
 
 

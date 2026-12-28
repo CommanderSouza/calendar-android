@@ -9,6 +9,7 @@ import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.InsetDrawable
 import android.view.View
+import androidx.core.graphics.ColorUtils
 import ws.xsoh.etar.R
 
 /** Escale's shapes for the parts of the calendar that draw themselves. */
@@ -34,7 +35,15 @@ object EscaleShapes {
         fun dp(value: Int) = (value * context.resources.displayMetrics.density).toInt()
         setSize(dp(24), dp(24))
         cornerRadius = context.resources.getDimension(R.dimen.escale_corner_extra_small)
-        if (shown) setColor(color) else setStroke(dp(2), color)
+        if (shown) setColor(color) else setStroke(dp(2), line(context, color))
+    }
+
+    /** [color] for thin lines on a card: nearer to the text's colour until it stands out from the card. */
+    @JvmStatic
+    fun line(context: Context, color: Int): Int {
+        val card = context.getColor(R.color.escale_surface_bright)
+        val text = context.getColor(R.color.escale_on_surface)
+        return (0..10).map { ColorUtils.blendARGB(color or 0xFF000000.toInt(), text, it / 10f) }.firstOrNull { ColorUtils.calculateContrast(it, card) >= 3 } ?: text
     }
 
     /** A symbol of a settings row, in Escale's primary. */

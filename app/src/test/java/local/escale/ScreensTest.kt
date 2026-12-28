@@ -282,6 +282,9 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
     fun tablet_month() { few(); RuntimeEnvironment.setQualifiers("+sw800dp-w1280dp-h800dp-land-hdpi"); shoot("tablet_month", main(ViewType.MONTH)) }
 
     @Test
+    fun tablet_week() { few(); RuntimeEnvironment.setQualifiers("+sw800dp-w1280dp-h800dp-land-hdpi"); shoot("tablet_week", main(ViewType.WEEK)) }
+
+    @Test
     fun about() { few(); shoot("about", Robolectric.buildActivity(AboutActivity::class.java).setup().get()) }
 
     @Test
